@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loss_Reason__c</fullName>
+    <label>Loss Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Price</fullName>
+                <default>false</default>
+                <label>Price</label>
+            </value>
+            <value>
+                <fullName>Cost</fullName>
+                <default>false</default>
+                <label>Cost</label>
+            </value>
+            <value>
+                <fullName>Personnel</fullName>
+                <default>false</default>
+                <label>Personnel</label>
+            </value>
+            <value>
+                <fullName>Client Preference</fullName>
+                <default>false</default>
+                <label>Client Preference</label>
+            </value>
+            <value>
+                <fullName>Qualifications</fullName>
+                <default>false</default>
+                <label>Qualifications</label>
+            </value>
+            <value>
+                <fullName>Competitor Selected</fullName>
+                <default>false</default>
+                <label>Competitor Selected</label>
+            </value>
+            <value>
+                <fullName>Project Cancelled</fullName>
+                <default>false</default>
+                <label>Project Cancelled</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Relationship Issue</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Relationship Issue</label>
+            </value>
+            <value>
+                <fullName>Spec Issue</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Spec Issue</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

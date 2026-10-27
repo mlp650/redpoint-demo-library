@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>true</sorted>
+    <standardValue>
+        <fullName>Architect Referral</fullName>
+        <default>false</default>
+        <label>Architect Referral</label>
+    </standardValue>
+    <standardValue>
+        <fullName>ConstructConnect</fullName>
+        <default>false</default>
+        <label>ConstructConnect</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Dodge</fullName>
+        <default>false</default>
+        <label>Dodge</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Existing Relationship</fullName>
+        <default>false</default>
+        <label>Existing Relationship</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Internal / Field Intelligence</fullName>
+        <default>false</default>
+        <label>Internal / Field Intelligence</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Owner / Client Referral</fullName>
+        <default>false</default>
+        <label>Owner / Client Referral</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Partner</fullName>
+        <default>false</default>
+        <label>Partner</label>
+    </standardValue>
+</StandardValueSet>

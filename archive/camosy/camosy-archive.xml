@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Camosy archive: everything Camosy v1/v2 built or changed, plus the IET base it was built on.
+     Built from the camosy-sdo vs vanilla SDO comparison, 27 Oct 2026.
+     Reports and dashboards are added once their folder names are confirmed. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <!-- Camosy v1 -->
+        <members>Opportunity.Awarded_Bidder__c</members>
+        <members>Opportunity.Delivery_Method__c</members>
+        <members>Opportunity.Expected_RFP_Date__c</members>
+        <members>Opportunity.Interview_Date__c</members>
+        <members>Opportunity.Kantiv__c</members>
+        <members>Opportunity.Project_Address__c</members>
+        <members>Opportunity.Project_Sector__c</members>
+        <members>Opportunity.Proposal_Submitted_Date__c</members>
+        <members>Opportunity.RFP_Received_Date__c</members>
+        <members>Opportunity.Square_Footage__c</members>
+        <members>Opportunity.SDO_Sales_Winning_Competitor__c</members>
+        <members>Account.Organization_Type__c</members>
+        <!-- Camosy v2: team planning -->
+        <members>Opportunity.Construction_Start__c</members>
+        <members>Opportunity.Construction_End__c</members>
+        <members>Opportunity.Project_Manager__c</members>
+        <members>Opportunity.Superintendent__c</members>
+        <members>Opportunity.Assignment_Status__c</members>
+        <members>Contact.Camosy_Role__c</members>
+        <!-- Camosy v2: Easy Gantt helper fields -->
+        <members>Opportunity.Gantt_Row__c</members>
+        <members>Opportunity.Project_Manager_Name__c</members>
+        <members>Opportunity.Superintendent_Name__c</members>
+        <members>Opportunity.Schedule_Start__c</members>
+        <members>Opportunity.Schedule_End__c</members>
+        <members>Opportunity.Schedule_Hover__c</members>
+        <members>Opportunity.Schedule_Status__c</members>
+        <members>Opportunity.Show_on_Team_Schedule__c</members>
+        <members>Contact.Show_as_PM__c</members>
+        <members>Contact.Schedule_Start__c</members>
+        <members>Contact.Schedule_End__c</members>
+        <!-- IET base that Camosy reused -->
+        <members>Opportunity.Bid_Due_Date__c</members>
+        <members>Opportunity.Estimated_Completion__c</members>
+        <members>Opportunity.Loss_Reason__c</members>
+        <members>Opportunity.Loss_Reason_Notes__c</members>
+        <members>Opportunity.NetSuite_ID__c</members>
+        <members>Opportunity.NetSuite_Status__c</members>
+        <members>Opportunity.Procore_ID__c</members>
+        <members>Opportunity.Project_Status__c</members>
+        <members>Opportunity.ApprovalStatus__c</members>
+        <members>Opportunity.Last_Modified_Date__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Opportunity.Camosey_Contruction_Record</members>
+        <members>Account.Camosey_Account_Record</members>
+        <members>Contact.Camosey_Contact_Record</members>
+        <members>Contact.Camosy_Staff</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>Opportunity.Camosey Construction</members>
+        <members>Opportunity.IET Demo</members>
+        <name>BusinessProcess</name>
+    </types>
+    <types>
+        <members>OpportunityStage</members>
+        <members>LeadSource</members>
+        <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Camosey_Construction_Path</members>
+        <members>IET_Demo_Path</members>
+        <name>PathAssistant</name>
+    </types>
+    <types>
+        <members>New_Project_Alert</members>
+        <name>CustomNotificationType</name>
+    </types>
+    <types>
+        <members>Opportunity.Assign_Team</members>
+        <name>QuickAction</name>
+    </types>
+    <types>
+        <members>Assign_Project_Team</members>
+        <members>Camosy_New_Project_Intake</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>Opportunity-Camosey Construction</members>
+        <members>Account-Camosey Account Record</members>
+        <members>Contact-Camosey Contact</members>
+        <members>Contact-Camosy Staff</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Opportunity.Opportunity_Layout</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>Opportunity_Record_Page</members>
+        <members>IET_Homepage</members>
+        <members>IET_Systems_Home_Page</members>
+        <members>Team_Schedule</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Opportunity.IET_Systems_Projects</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>Projects_with_Accounts</members>
+        <name>ReportType</name>
+    </types>
+    <types>
+        <members>standard__LightningSales</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>CamosyConstructionDemo</members>
+        <members>CamosyConstructionDemo/Active_Pursuits_by_Stage_p68</members>
+        <members>CamosyConstructionDemo/New_Projects_Last_30_Days_vlc</members>
+        <members>CamosyConstructionDemo/No_Activity_30_Days_TG8</members>
+        <members>CamosyConstructionDemo/Open_Tasks_MRm</members>
+        <members>CamosyConstructionDemo/PM_Workload_pUZ</members>
+        <members>CamosyConstructionDemo/Pipeline_Wisconsin_vs_Illinois_XTL</members>
+        <members>CamosyConstructionDemo/Puruits_by_Horizon_78w</members>
+        <members>CamosyConstructionDemo/Pursuits_Awaiting_Go_NoGo_B1D</members>
+        <members>CamosyConstructionDemo/Pursuits_by_Client_Organization_nF7</members>
+        <members>CamosyConstructionDemo/Superintendent_Schedule_QpA</members>
+        <members>CamosyConstructionDemo/Upcoming_Bid_Next_30_Days_j0V</members>
+        <members>unfiled$public/WinLoss_Ratio_ijV</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>CamoseyDashboards</members>
+        <members>CamoseyDashboards/lUizTFBtbimOvVaaMQttRDXvgarHta</members>
+        <name>Dashboard</name>
+    </types>
+</Package>
