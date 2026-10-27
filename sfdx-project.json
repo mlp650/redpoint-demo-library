@@ -1,0 +1,10 @@
+{
+  "name": "redpoint-demo-library",
+  "packageDirectories": [
+    { "path": "foundation", "default": true },
+    { "path": "demo-types/construction" },
+    { "path": "demo-types/logistics" },
+    { "path": "demo-types/residential-contractor" },
+    { "path": "demo-types/commercial-services" }
+  ]
+}
