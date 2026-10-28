@@ -1,0 +1,22 @@
+{
+  "note": "CLI is mocked; these checks do not contact Salesforce.",
+  "results": [
+    {
+      "test": "Validation shell wrapper with mocked CLI",
+      "mockExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
+      "test": "Validation shell wrapper with mocked CLI",
+      "mockExit": 1,
+      "actualExit": 1,
+      "passed": true
+    },
+    {
+      "test": "Live-deploy guard without --apply",
+      "actualExit": 2,
+      "passed": true
+    }
+  ]
+}

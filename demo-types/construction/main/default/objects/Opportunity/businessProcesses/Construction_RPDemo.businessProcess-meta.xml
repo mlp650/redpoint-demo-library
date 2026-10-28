@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Construction_RPDemo</fullName>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Awarded</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Closed Lost</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Estimating</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Go %2F No Go Decision</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Identified</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Proposal Submitted</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Qualification</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>RFP Received</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Shortlisted%2FInterview</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

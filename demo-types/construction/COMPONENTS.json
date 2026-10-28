@@ -1,0 +1,79 @@
+{
+  "BusinessProcess": [
+    "Opportunity.Construction_RPDemo"
+  ],
+  "CustomApplication": [
+    "Construction_RPDemo"
+  ],
+  "CustomField": [
+    "Account.RPDemo_Key__c",
+    "Contact.RPDemo_Key__c",
+    "Opportunity.RPDemo_Key__c",
+    "Opportunity.Bid_Due_Date_RPDemo__c",
+    "Opportunity.Expected_RFP_Date_RPDemo__c",
+    "Opportunity.RFP_Received_Date_RPDemo__c",
+    "Opportunity.Proposal_Submitted_Date_RPDemo__c",
+    "Opportunity.Interview_Date_RPDemo__c",
+    "Opportunity.Construction_Start_RPDemo__c",
+    "Opportunity.Construction_End_RPDemo__c",
+    "Opportunity.Project_Sector_RPDemo__c",
+    "Opportunity.Delivery_Method_RPDemo__c",
+    "Opportunity.Square_Footage_RPDemo__c",
+    "Opportunity.Project_Address_RPDemo__c",
+    "Opportunity.Awarded_Bidder_RPDemo__c",
+    "Opportunity.Loss_Reason_RPDemo__c",
+    "Opportunity.Loss_Reason_Notes_RPDemo__c",
+    "Opportunity.Procore_ID_RPDemo__c",
+    "Opportunity.Procore_Status_RPDemo__c",
+    "Opportunity.Project_Manager_RPDemo__c",
+    "Opportunity.Superintendent_RPDemo__c",
+    "Opportunity.Assignment_Status_RPDemo__c",
+    "Account.Organization_Type_RPDemo__c",
+    "Contact.Construction_Role_RPDemo__c"
+  ],
+  "FlexiPage": [
+    "Construction_Account_RPDemo",
+    "Construction_Contact_RPDemo",
+    "Construction_Opportunity_RPDemo"
+  ],
+  "Layout": [
+    "Opportunity-Construction (RPDemo)",
+    "Account-Construction (RPDemo)",
+    "Contact-Construction (RPDemo)"
+  ],
+  "PathAssistant": [
+    "Construction_Path_RPDemo"
+  ],
+  "PermissionSet": [
+    "Construction_Access_RPDemo"
+  ],
+  "Profile": [
+    "Admin"
+  ],
+  "RecordType": [
+    "Account.Construction_RPDemo",
+    "Contact.Construction_RPDemo",
+    "Opportunity.Construction_RPDemo"
+  ],
+  "Report": [
+    "Construction_RPDemo/Active_Projects_by_Stage_RPDemo",
+    "Construction_RPDemo/New_Projects_Last_30_Days_RPDemo",
+    "Construction_RPDemo/No_Activity_30_Days_RPDemo",
+    "Construction_RPDemo/Open_Tasks_RPDemo",
+    "Construction_RPDemo/PM_Workload_RPDemo",
+    "Construction_RPDemo/Pipeline_WI_vs_IL_RPDemo",
+    "Construction_RPDemo/Projects_by_Horizon_RPDemo",
+    "Construction_RPDemo/Projects_Awaiting_Go_NoGo_RPDemo",
+    "Construction_RPDemo/Projects_by_Client_Org_RPDemo",
+    "Construction_RPDemo/Superintendent_Schedule_RPDemo",
+    "Construction_RPDemo/Upcoming_Bids_Next_30_Days_RPDemo",
+    "Construction_RPDemo/Win_Loss_Ratio_RPDemo"
+  ],
+  "ReportFolder": [
+    "Construction_RPDemo"
+  ],
+  "StandardValueSet": [
+    "OpportunityStage",
+    "LeadSource"
+  ]
+}

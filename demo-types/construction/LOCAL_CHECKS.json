@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": [
+    "53 metadata XML files parse successfully",
+    "Every supplied baseline value retains its complete definition",
+    "All 21 retained fields, 3 foundation keys and 12 reports are included",
+    "No excluded client/package/flow dependency in generated metadata",
+    "All retained and key fields appear on the corresponding layout",
+    "Record-page region links and identifiers are consistent",
+    "Admin profile contains only 3 layout and 3 record-type assignments",
+    "Overlay contains no archive replacement or project-config replacement",
+    "Merged lists contain 13 stage values and 17 Lead Sources"
+  ],
+  "errors": [],
+  "metadataComponents": 53,
+  "counts": {
+    "BusinessProcess": 1,
+    "CustomApplication": 1,
+    "CustomField": 24,
+    "FlexiPage": 3,
+    "Layout": 3,
+    "PathAssistant": 1,
+    "PermissionSet": 1,
+    "Profile": 1,
+    "RecordType": 3,
+    "Report": 12,
+    "ReportFolder": 1,
+    "StandardValueSet": 2
+  },
+  "salesforceServerValidation": "NOT RUN",
+  "liveDeployment": "NOT RUN",
+  "dataLoad": "NOT RUN",
+  "githubWrite": "NOT RUN"
+}

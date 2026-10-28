@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Construction_RPDemo</fullName>
+    <active>true</active>
+    <label>Construction (RPDemo)</label>
+    <picklistValues>
+        <picklist>Construction_Role_RPDemo__c</picklist>
+        <values>
+            <fullName>Project Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Superintendent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,41 @@
+{
+  "patch": "Construction validation fix 01",
+  "base_archive_sha256": "a3c415bd76d51e0fd8a4e901bbea2f3a0fcaaea39c5531008f9c2dd9751021e9",
+  "salesforce_validation_run_here": false,
+  "changed_metadata_files": [
+    {
+      "path": "demo-types/construction/main/default/flexipages/Construction_Account_RPDemo.flexipage-meta.xml",
+      "before_sha256": "688722eb99270ba2ac3acb77d6cc5752eaf10729a576e825f5b770bdf10e2a9e",
+      "after_sha256": "fc588314b1724583cd255913f78e812744d8de740bf8568b7be1f7739cd82f5a"
+    },
+    {
+      "path": "demo-types/construction/main/default/flexipages/Construction_Contact_RPDemo.flexipage-meta.xml",
+      "before_sha256": "5f2fe51a46a5c3d214c25e3d9f52ef4b15158d4b1c2bd164d204b8f143cf1009",
+      "after_sha256": "a9ba47b0d72d40e56310826b146951cd9b6494c355656a8d85aa2fc42b52b2a3"
+    },
+    {
+      "path": "demo-types/construction/main/default/flexipages/Construction_Opportunity_RPDemo.flexipage-meta.xml",
+      "before_sha256": "70d579fb81a668ed30ac80d3ccc7e9182dd02f190831e8135fbb0632db4f5f8b",
+      "after_sha256": "adaaa494038196f76a354e376724532356b46c453e66eb0ca7e6e09b37d68ac1"
+    },
+    {
+      "path": "demo-types/construction/main/default/layouts/Contact-Construction (RPDemo).layout-meta.xml",
+      "before_sha256": "9b1c9868e8e455b23d216af26ec80f8e080e51a17366ed7be313f18e74f39e6c",
+      "after_sha256": "58cb3e1e6bcf42ecba92ce8ca7beeda86a0a399289dde3b0f38364a6013273d2"
+    },
+    {
+      "path": "demo-types/construction/main/default/profiles/Admin.profile-meta.xml",
+      "before_sha256": "9a26670ef30a56f881c47108d5b5ffc3e7b5ec9d9ee8705e26a5ba8511b74519",
+      "after_sha256": "234d8e05ec0f8c427ab55c68986402dc0282b8d99bbd2e976137a69dafaccc64"
+    }
+  ],
+  "local_checks": {
+    "xml_files_parsed_in_combined_package": 56,
+    "changed_metadata_files": 5,
+    "other_metadata_files_unchanged": true,
+    "admin_layout_assignments_retained": 3,
+    "construction_record_types_granted_by_unchanged_permission_set": 3,
+    "explicit_new_default_record_type": false,
+    "archive_git_and_project_config_untouched": true
+  }
+}

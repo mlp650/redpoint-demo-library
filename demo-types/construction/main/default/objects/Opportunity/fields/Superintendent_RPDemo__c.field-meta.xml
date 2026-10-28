@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Superintendent_RPDemo__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Superintendent (RPDemo)</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Projects (Superintendent; RPDemo)</relationshipLabel>
+    <relationshipName>Superintendent_Projects_RPDemo</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

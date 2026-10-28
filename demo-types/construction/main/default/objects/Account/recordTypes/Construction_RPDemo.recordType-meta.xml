@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Construction_RPDemo</fullName>
+    <active>true</active>
+    <label>Construction (RPDemo)</label>
+    <picklistValues>
+        <picklist>Organization_Type_RPDemo__c</picklist>
+        <values>
+            <fullName>Architecture Firm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Developer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Firm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Municipality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>School District</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

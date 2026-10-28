@@ -1,0 +1,55 @@
+{
+  "source": "build-sdo-baseline.zip",
+  "sourceApiVersion": "68.0",
+  "targetAlias": "build-sdo",
+  "targetUsername": "marc@redpointcrm.com2026_10_27_12-51-12.demo",
+  "stageCount": 13,
+  "leadSourceCount": 17,
+  "preservedStageDefinitions": [
+    "Qualification",
+    "Discovery",
+    "Proposal/Quote",
+    "Negotiation",
+    "Closed Won",
+    "Closed Lost"
+  ],
+  "preservedLeadSources": [
+    "Cold Call",
+    "Community",
+    "Data.com",
+    "Inbound Call",
+    "Marketing Event",
+    "Partner",
+    "Referral",
+    "Salesforce IoT",
+    "Social Media",
+    "Website"
+  ],
+  "newStageValues": [
+    "Identified",
+    "Go / No Go Decision",
+    "RFP Received",
+    "Estimating",
+    "Proposal Submitted",
+    "Shortlisted/Interview",
+    "Awarded"
+  ],
+  "newLeadSourceValues": [
+    "Architect Referral",
+    "ConstructConnect",
+    "Dodge",
+    "Existing Relationship",
+    "Internal / Field Intelligence",
+    "Other",
+    "Owner / Client Referral"
+  ],
+  "overlapResolution": [
+    {
+      "value": "Qualification",
+      "targetProbability": 20,
+      "sourceArchiveProbability": 30,
+      "selectedProbability": 20,
+      "reason": "Preserve the current build-sdo definition; no global probability change."
+    }
+  ]
+}
