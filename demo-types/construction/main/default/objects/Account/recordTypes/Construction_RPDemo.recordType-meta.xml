@@ -2,7 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Construction_RPDemo</fullName>
     <active>true</active>
-    <label>Construction (RPDemo)</label>
+    <label>Construction</label>
     <picklistValues>
         <picklist>Organization_Type_RPDemo__c</picklist>
         <values>

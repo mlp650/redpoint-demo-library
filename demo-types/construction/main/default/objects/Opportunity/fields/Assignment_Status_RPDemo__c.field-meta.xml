@@ -7,7 +7,7 @@
   IMAGE("/img/samples/color_yellow.gif", "Proposed", 12, 65) &amp; " Proposed"
 )</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
-    <label>Assignment Status (RPDemo)</label>
+    <label>Assignment Status</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
     <type>Text</type>

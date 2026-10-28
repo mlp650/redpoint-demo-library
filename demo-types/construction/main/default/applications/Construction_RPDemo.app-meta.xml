@@ -5,7 +5,7 @@
     <formFactors>Small</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
-    <label>Construction (RPDemo)</label>
+    <label>Construction</label>
     <navType>Standard</navType>
     <profileActionOverrides>
         <actionName>View</actionName>

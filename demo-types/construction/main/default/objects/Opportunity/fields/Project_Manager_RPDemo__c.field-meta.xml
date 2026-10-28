@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Project_Manager_RPDemo__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <label>Project Manager (RPDemo)</label>
+    <label>Project Manager</label>
     <referenceTo>Contact</referenceTo>
-    <relationshipLabel>Opportunities (Project Manager; RPDemo)</relationshipLabel>
+    <relationshipLabel>Opportunities (Project Manager)</relationshipLabel>
     <relationshipName>PM_Projects_RPDemo</relationshipName>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

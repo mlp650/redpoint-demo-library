@@ -3,7 +3,7 @@
     <fullName>Construction_RPDemo</fullName>
     <active>true</active>
     <businessProcess>Construction_RPDemo</businessProcess>
-    <label>Construction (RPDemo)</label>
+    <label>Construction</label>
     <picklistValues>
         <picklist>Delivery_Method_RPDemo__c</picklist>
         <values>

@@ -3,7 +3,7 @@
     <fullName>Procore_ID_RPDemo__c</fullName>
     <caseSensitive>false</caseSensitive>
     <externalId>false</externalId>
-    <label>Procore ID (RPDemo)</label>
+    <label>Procore ID</label>
     <length>10</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

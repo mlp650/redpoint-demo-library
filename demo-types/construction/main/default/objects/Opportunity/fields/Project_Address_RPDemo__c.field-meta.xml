@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Project_Address_RPDemo__c</fullName>
-    <label>Project Address (RPDemo)</label>
+    <label>Project Address</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
     <type>Address</type>

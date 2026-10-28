@@ -17,12 +17,12 @@ echo "VALIDATE ONLY: Construction metadata against build-sdo."
 echo "No Salesforce metadata or data changes are applied by this dry run."
 set +e
 sf project deploy start --target-org build-sdo --manifest "$MANIFEST" --dry-run --wait 20 2>&1 | tee demo-types/construction/logs/validation.txt
-status=${PIPESTATUS[0]}
 set -e
-if [[ $status -ne 0 ]]; then
-  echo "Validation did not finish successfully. Review the output above. Do not deploy."
-  echo "If the CLI reports an in-progress job, check that job rather than submitting another."
-  exit "$status"
+# Judge by the status Salesforce reports, not the CLI exit code (unreliable through tee on Windows).
+if grep -q "Status: Succeeded" demo-types/construction/logs/validation.txt; then
+  echo "VALIDATION SUCCEEDED. Safe to deploy: bash demo-types/construction/scripts/deploy.sh --apply"
+else
+  echo "VALIDATION FAILED. Review the Component Failures table above. Do not deploy."
+  exit 1
 fi
-echo "Review the Salesforce result: success requires Status: Succeeded and no component errors."
 echo "Log: demo-types/construction/logs/validation.txt"
