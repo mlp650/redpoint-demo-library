@@ -1,0 +1,1 @@
+SELECT Id, Subject, StartDateTime, EndDateTime, Location, WhatId, What.Name, WhoId, Who.Name, Description, Owner.Name, CreatedDate FROM Event WHERE WhatId IN (SELECT Id FROM Account WHERE RecordType.DeveloperName = 'Camosey_Account_Record')

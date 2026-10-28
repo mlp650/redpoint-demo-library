@@ -1,0 +1,1 @@
+SELECT Id, FirstName, LastName, Title, Email, Phone, MobilePhone, AccountId, Account.Name, RecordType.DeveloperName, Camosy_Role__c, Show_as_PM__c, Schedule_Start__c, Schedule_End__c, MailingStreet, MailingCity, MailingState, MailingPostalCode, Description, External_ID__c, Owner.Name FROM Contact WHERE RecordType.DeveloperName IN ('Camosey_Contact_Record', 'Camosy_Staff')

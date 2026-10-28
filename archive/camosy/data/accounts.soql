@@ -1,0 +1,1 @@
+SELECT Id, Name, RecordType.DeveloperName, Type, Industry, Organization_Type__c, Phone, Website, BillingStreet, BillingCity, BillingState, BillingPostalCode, BillingCountry, ParentId, Description, External_ID__c, CurrencyIsoCode, Owner.Name FROM Account WHERE RecordType.DeveloperName = 'Camosey_Account_Record'

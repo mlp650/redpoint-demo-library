@@ -1,0 +1,231 @@
+Id,OpportunityId,Opportunity.Name,ContactId,Contact.Name,Role,IsPrimary
+00KHo00000FLlBPMA1,006Ho00000dIRXHIA4,Nippersink / Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnDKIA1,Emily Carter,,true
+00KHo00000FLlBQMA1,006Ho00000dIRXIIA4,Barrington Community Unit School District 220 - Public Safety Facility,003Ho00002FQnKGIA1,Christopher Russell,,true
+00KHo00000FLlBRMA1,006Ho00000dIRXJIA4,Community Unit School District 300 - Energy Modernization Program,003Ho00002FQnDXIA1,Megan Griffin,,true
+00KHo00000FLlBSMA1,006Ho00000dIRXKIA4,Village of Glenview - Elementary School Addition,003Ho00002FQnFDIA1,Rachel Hughes,,true
+00KHo00000FLlBTMA1,006Ho00000dIRXLIA4,Nippersink School District 2 - High School Science Wing,003Ho00002FQnDLIA1,Daniel Hayes,,true
+00KHo00000FLlBUMA1,006Ho00000dIRXMIA4,Village of Schaumburg - Public Works Campus Expansion,003Ho00002FQnEaIAL,Steven Owens,,true
+00KHo00000FLlBVMA1,006Ho00000dIRXNIA4,Village of Arlington Heights - Fire Station Replacement,003Ho00002FQnEnIAL,Natalie Butler,,true
+00KHo00000FLlBWMA1,006Ho00000dIRXOIA4,Village of Mundelein - Police Headquarters Renovation,003Ho00002FQnDkIAL,Matthew Fisher,,true
+00KHo00000FLlBXMA1,006Ho00000dIRXPIA4,Village of Hoffman Estates - Community Recreation Center,003Ho00002FQnEAIA1,Laura Turner,,true
+00KHo00000FLlBYMA1,006Ho00000dIRXQIA4,Community Unit School District 300 - Operations Building,003Ho00002FQnDYIA1,Brian Graham,,true
+00KHo00000FLlBZMA1,006Ho00000dIRXRIA4,Village of Glenview - Secure Entry Program,003Ho00002FQnFEIA1,Kevin Richardson,,true
+00KHo00000FLlBaMAL,006Ho00000dIRXSIA4,Village of Libertyville - Roof and HVAC Renewal,003Ho00002FQnFqIAL,David Diaz,,true
+00KHo00000FLlBbMAL,006Ho00000dIRXTIA4,Village of Hoffman Estates - Transportation Facility,003Ho00002FQnEBIA1,Karen Gray,,true
+00KHo00000FLlBcMAL,006Ho00000dIRXUIA4,Nippersink School District 2 - Aquatic Center Improvements,003Ho00002FQnDMIA1,Laura Evans,,true
+00KHo00000FLlBdMAL,006Ho00000dIRXVIA4,Village of Glenview - Administration Building Renovation,003Ho00002FQnFFIA1,Melissa Jenkins,,true
+00KHo00000FLlBeMAL,006Ho00000dIRXWIA4,City of Highland Park - Fleet Maintenance Facility,003Ho00002FQnDxIAL,Monica Ross,,true
+00KHo00000FLlBfMAL,006Ho00000dIRXXIA4,Village of Schaumburg - Library Expansion,003Ho00002FQnEbIAL,Allison Reed,,true
+00KHo00000FLlBgMAL,006Ho00000dIRXYIA4,City of Highland Park - Emergency Operations Center,003Ho00002FQnDyIAL,Ryan Barnes,,true
+00KHo00000FLlBhMAL,006Ho00000dIRXZIA4,Village of Arlington Heights - Athletic Facility Improvements,003Ho00002FQnEoIAL,Scott Jordan,,true
+00KHo00000FLlBiMAL,006Ho00000dIRXaIAO,City of Crystal Lake - District-Wide Mechanical Upgrades,003Ho00002FQnGGIA1,Eric Powell,,true
+00KHo00000FLlBjMAL,006Ho00000dIRXbIAO,Village of Mundelein - Public Safety Facility,003Ho00002FQnDlIAL,Rebecca Russell,,true
+00KHo00000FLlBkMAL,006Ho00000dIRXcIAO,Community Unit School District 300 - Energy Modernization Program,003Ho00002FQnDZIA1,Kelly Collins,,true
+00KHo00000FLlBlMAL,006Ho00000dIRXdIAO,City of Woodstock - Elementary School Addition,003Ho00002FQnJGIA1,Robert Chen,,true
+00KHo00000FLlBmMAL,006Ho00000dIRXeIAO,Village of Mundelein - High School Science Wing,003Ho00002FQnDmIAL,Steven Hamilton,,true
+00KHo00000FLlBnMAL,006Ho00000dIRXfIAO,City of Crystal Lake - Public Works Campus Expansion,003Ho00002FQnGHIA1,Christine Fisher,,true
+00KHo00000FLlBoMAL,006Ho00000dIRXgIAO,Community Unit School District 300 - Fire Station Replacement,003Ho00002FQnDaIAL,Andrew Parker,,true
+00KHo00000FLlBpMAL,006Ho00000dIRXhIAO,City of Highland Park - Police Headquarters Renovation,003Ho00002FQnDzIAL,Natalie Bryant,,true
+00KHo00000FLlBqMAL,006Ho00000dIRXiIAO,Village of Vernon Hills - Community Recreation Center,003Ho00002FQnG3IAL,Melissa Henderson,,true
+00KHo00000FLlBrMAL,006Ho00000dIRXjIAO,Village of Arlington Heights - Operations Building,003Ho00002FQnEpIAL,Angela Foster,,true
+00KHo00000FLlBsMAL,006Ho00000dIRXkIAO,Nippersink School District 2 - Roof and HVAC Renewal,003Ho00002FQnDNIA1,Karen Powell,,true
+00KHo00000FLlBtMAL,006Ho00000dIRXlIAO,Northstar Development Partners - Transportation Facility,003Ho00002FQnM1IAL,James Ward,,true
+00KHo00000FLlBuMAL,006Ho00000dIRXmIAO,Village of Bensenville - Aquatic Center Improvements,003Ho00002FQnENIA1,Kelly Miller,,true
+00KHo00000FLlBvMAL,006Ho00000dIRXnIAO,Village of Arlington Heights - Fleet Maintenance Facility,003Ho00002FQnEqIAL,Peter Sullivan,,true
+00KHo00000FLlBwMAL,006Ho00000dIRXoIAO,Village of Schaumburg - Library Expansion,003Ho00002FQnEcIAL,Jonathan Ramirez,,true
+00KHo00000FLlBxMAL,006Ho00000dIRXpIAO,Deerfield Public Schools District 109 - Emergency Operations Center,003Ho00002FQnKeIAL,Kevin Cooper,,true
+00KHo00000FLlByMAL,006Ho00000dIRXqIAO,Village of Hoffman Estates - Athletic Facility Improvements,003Ho00002FQnECIA1,Michael Wood,,true
+00KHo00000FLlBzMAL,006Ho00000dIRXrIAO,Barrington Community Unit School District 220 - District-Wide Mechanical Upgrades,003Ho00002FQnKHIA1,Erin Hamilton,,true
+00KHo00000FLlC0MAL,006Ho00000dIRXsIAO,Village of Buffalo Grove - Municipal Center Renovation,003Ho00002FQnF0IAL,Michael Bailey,,true
+00KHo00000FLlC1MAL,006Ho00000dIRXtIAO,City of Highland Park - Public Safety Facility,003Ho00002FQnE0IAL,Scott Reynolds,,true
+00KHo00000FLlC2MAL,006Ho00000dIRXuIAO,Nippersink School District 2 - Elementary School Addition,003Ho00002FQnDOIA1,Michael Fisher,,true
+00KHo00000FLlC3MAL,006Ho00000dIRXvIAO,Village of Hoffman Estates - High School Science Wing,003Ho00002FQnEDIA1,Sarah Simmons,,true
+00KHo00000FLlC4MAL,006Ho00000dIRXwIAO,Township High School District 214 - Public Works Campus Expansion,003Ho00002FQnK4IAL,Robert Chen,,true
+00KHo00000FLlC5MAL,006Ho00000dIRXxIAO,Deerfield Public Schools District 109 - Fire Station Replacement,003Ho00002FQnKfIAL,Melissa Coleman,,true
+00KHo00000FLlC6MAL,006Ho00000dIRXyIAO,Northstar Development Partners - Police Headquarters Renovation,003Ho00002FQnM2IAL,Thomas Perry,,true
+00KHo00000FLlC7MAL,006Ho00000dIRXzIAO,Community Unit School District 300 - Community Recreation Center,003Ho00002FQnDbIAL,Rachel Ross,,true
+00KHo00000FLlC8MAL,006Ho00000dIRY0IAO,Village of Algonquin - Operations Building,003Ho00002FQnJsIAL,Jeffrey Gray,,true
+00KHo00000FLlC9MAL,006Ho00000dIRY1IAO,Village of Bensenville - Secure Entry Program,003Ho00002FQnEOIA1,Andrew Murphy,,true
+00KHo00000FLlCAMA1,006Ho00000dIRY2IAO,Village of Schaumburg - Roof and HVAC Renewal,003Ho00002FQnEdIAL,Kimberly Ward,,true
+00KHo00000FLlCBMA1,006Ho00000dIRY3IAO,Township High School District 214 - Transportation Facility,003Ho00002FQnK5IAL,Amanda Turner,,true
+00KHo00000FLlCCMA1,006Ho00000dIRY4IAO,Village of Arlington Heights - Aquatic Center Improvements,003Ho00002FQnErIAL,Caroline Hughes,,true
+00KHo00000FLlCDMA1,006Ho00000dIRY5IAO,Barrington Community Unit School District 220 - Administration Building Renovation,003Ho00002FQnKIIA1,Jason Chen,,true
+00KHo00000FLlCEMA1,006Ho00000dIRY6IAO,Community Unit School District 300 - Fleet Maintenance Facility,003Ho00002FQnDcIAL,Kevin Barnes,,true
+00KHo00000FLlCFMA1,006Ho00000dIRY7IAO,Village of Schaumburg - Library Expansion,003Ho00002FQnEeIAL,Eric Bailey,,true
+00KHo00000FLlCGMA1,006Ho00000dIRY8IAO,Community Unit School District 300 - Emergency Operations Center,003Ho00002FQnDdIAL,Melissa Bryant,,true
+00KHo00000FLlCHMA1,006Ho00000dIRY9IAO,Village of Deerfield - Athletic Facility Improvements,003Ho00002FQnFdIAL,Angela Brooks,,true
+00KHo00000FLlCIMA1,006Ho00000dIRYAIA4,City of Highland Park - District-Wide Mechanical Upgrades,003Ho00002FQnE1IAL,Angela Miller,,true
+00KHo00000FLlCJMA1,006Ho00000dIRYBIA4,City of McHenry - Municipal Center Renovation,003Ho00002FQnGTIA1,Caroline Parker,,true
+00KHo00000FLlCKMA1,006Ho00000dIRYCIA4,Community Unit School District 300 - Public Safety Facility,003Ho00002FQnDeIAL,Christopher Reynolds,,true
+00KHo00000FLlCLMA1,006Ho00000dIRYDIA4,City of Highland Park - Energy Modernization Program,003Ho00002FQnE2IAL,Peter Murphy,,true
+00KHo00000FLlCMMA1,006Ho00000dIRYEIA4,Deerfield Public Schools District 109 - Elementary School Addition,003Ho00002FQnKgIAL,Christopher Diaz,,true
+00KHo00000FLlCNMA1,006Ho00000dIRYFIA4,Village of Mundelein - Public Works Campus Expansion,003Ho00002FQnDnIAL,Allison Chen,,true
+00KHo00000FLlCOMA1,006Ho00000dIRYGIA4,Nippersink School District 2 - Fire Station Replacement,003Ho00002FQnDPIA1,Sarah Russell,,true
+00KHo00000FLlCPMA1,006Ho00000dIRYHIA4,City of McHenry - Police Headquarters Renovation,003Ho00002FQnGUIA1,Jeffrey Ross,,true
+00KHo00000FLlCQMA1,006Ho00000dIRYIIA4,Village of Mundelein - Community Recreation Center,003Ho00002FQnDoIAL,Jonathan Turner,,true
+00KHo00000FLlCRMA1,006Ho00000dIRYJIA4,Village of Libertyville - Operations Building,003Ho00002FQnFrIAL,Jennifer Carter,,true
+00KHo00000FLlCSMA1,006Ho00000dIRYKIA4,Nippersink School District 2 - Secure Entry Program,003Ho00002FQnDQIA1,David Hamilton,,true
+00KHo00000FLlCTMA1,006Ho00000dIRYLIA4,Village of Hoffman Estates - Roof and HVAC Renewal,003Ho00002FQnEEIA1,David Owens,,true
+00KHo00000FLlCUMA1,006Ho00000dIRYMIA4,Village of Vernon Hills - Transportation Facility,003Ho00002FQnG4IAL,Christopher Griffin,,true
+00KHo00000FLlCVMA1,006Ho00000dIRYNIA4,Village of Hoffman Estates - Aquatic Center Improvements,003Ho00002FQnEFIA1,Jennifer Reed,,true
+00KHo00000FLlCWMA1,006Ho00000dIRYOIA4,Village of Schaumburg - Administration Building Renovation,003Ho00002FQnEfIAL,Christine Perry,,true
+00KHo00000FLlCXMA1,006Ho00000dIRYPIA4,Village of Arlington Heights - Fleet Maintenance Facility,003Ho00002FQnEsIAL,Jeffrey Richardson,,true
+00KHo00000FLlCYMA1,006Ho00000dIRYQIA4,Village of Deerfield - Library Expansion,003Ho00002FQnFeIAL,Peter Bennett,,true
+00KHo00000FLlCZMA1,006Ho00000dIRYRIA4,Village of Bensenville - Emergency Operations Center,003Ho00002FQnEPIA1,Rachel Peterson,,true
+00KHo00000FLlCaMAL,006Ho00000dIRYSIA4,Village of Arlington Heights - Athletic Facility Improvements,003Ho00002FQnEtIAL,Diana Jenkins,,true
+00KHo00000FLlCbMAL,006Ho00000dIRYTIA4,Village of Arlington Heights - District-Wide Mechanical Upgrades,003Ho00002FQnEuIAL,Timothy Bell,,true
+00KHo00000FLlCcMAL,006Ho00000dIRYUIA4,Village of Hoffman Estates - Municipal Center Renovation,003Ho00002FQnEGIA1,Robert Ramirez,,true
+00KHo00000FLlCdMAL,006Ho00000dIRYVIA4,Village of Bensenville - Public Safety Facility,003Ho00002FQnEQIA1,Kevin Price,,true
+00KHo00000FLlCeMAL,006Ho00000dIRYWIA4,Village of Vernon Hills - Energy Modernization Program,003Ho00002FQnG5IAL,Erin Graham,,true
+00KHo00000FLlCfMAL,006Ho00000dIRYXIA4,Village of Bensenville - Elementary School Addition,003Ho00002FQnERIA1,Melissa Butler,,true
+00KHo00000FLlCgMAL,006Ho00000dIRYYIA4,Village of Hoffman Estates - High School Science Wing,003Ho00002FQnEHIA1,Amanda Ward,,true
+00KHo00000FLlChMAL,006Ho00000dIRYZIA4,Village of Mundelein - Public Works Campus Expansion,003Ho00002FQnDpIAL,Kimberly Gray,,true
+00KHo00000FLlCiMAL,006Ho00000dIRYaIAO,Community Unit School District 300 - Fire Station Replacement,003Ho00002FQnDfIAL,Erin Miller,,true
+00KHo00000FLlCjMAL,006Ho00000dIRYbIAO,Village of Schaumburg - Police Headquarters Renovation,003Ho00002FQnEgIAL,Adam West,,true
+00KHo00000FLlCkMAL,006Ho00000dIRYcIAO,City of Woodstock - Community Recreation Center,003Ho00002FQnJHIA1,Amanda Turner,,true
+00KHo00000FLlClMAL,006Ho00000dIRYdIAO,Village of Schaumburg - Operations Building,003Ho00002FQnEhIAL,Heather Mitchell,,true
+00KHo00000FLlCmMAL,006Ho00000dIRYeIAO,Nippersink School District 2 - Secure Entry Program,003Ho00002FQnDRIA1,Jennifer Chen,,true
+00KHo00000FLlCnMAL,006Ho00000dIRYfIAO,Village of Arlington Heights - Roof and HVAC Renewal,003Ho00002FQnEvIAL,Vanessa Brooks,,true
+00KHo00000FLlCoMAL,006Ho00000dIRYgIAO,Village of Northbrook - Transportation Facility,003Ho00002FQnFQIA1,Jonathan Weber,,true
+00KHo00000FLlCpMAL,006Ho00000dIRYhIAO,Village of Barrington - Aquatic Center Improvements,003Ho00002FQnJTIA1,Erin Reynolds,,true
+00KHo00000FLlCqMAL,006Ho00000dIRYiIAO,Village of Buffalo Grove - Administration Building Renovation,003Ho00002FQnF1IAL,Sarah Perry,,true
+00KHo00000FLlCrMAL,006Ho00000dIRYjIAO,Nippersink School District 2 - Fleet Maintenance Facility,003Ho00002FQnDSIA1,Robert Turner,,true
+00KHo00000FLlCsMAL,006Ho00000dIRYkIAO,City of McHenry - Emergency Operations Center,003Ho00002FQnGVIA1,Diana Barnes,,true
+00KHo00000FLlCuMAL,006Ho00000dIRYmIAO,Village of Algonquin - District-Wide Mechanical Upgrades,003Ho00002FQnJtIAL,Diana Wood,,true
+00KHo00000FLlCvMAL,006Ho00000dIRYnIAO,Township High School District 214 - Municipal Center Renovation,003Ho00002FQnK6IAL,James Gray,,true
+00KHo00000FLlCwMAL,006Ho00000dIRYoIAO,City of Crystal Lake - Public Safety Facility,003Ho00002FQnGIIA1,Adam Russell,Awarded Bidder,true
+00KHo00000FLlCxMAL,006Ho00000dIRYpIAO,City of Highland Park - Elementary School Addition,003Ho00002FQnE3IAL,Caroline Peterson,,true
+00KHo00000FLlCyMAL,006Ho00000dIRYqIAO,Nippersink School District 2 - High School Science Wing,003Ho00002FQnDTIA1,Amanda Gray,,true
+00KHo00000FLlCzMAL,006Ho00000dIRYrIAO,Village of Schaumburg - Public Works Campus Expansion,003Ho00002FQnEiIAL,Mark Weber,,true
+00KHo00000FLlD0MAL,006Ho00000dIRYsIAO,Village of Barrington - Fire Station Replacement,003Ho00002FQnJUIA1,Jason Miller,,true
+00KHo00000FLlD1MAL,006Ho00000dIRYtIAO,Village of Arlington Heights - Police Headquarters Renovation,003Ho00002FQnEwIAL,Emily Bennett,,true
+00KHo00000FLlD2MAL,006Ho00000dIRYuIAO,Village of Cary - Community Recreation Center,003Ho00002FQnJgIAL,Adam Simmons,,true
+00KHo00000FLlD3MAL,006Ho00000dIRYvIAO,Village of Schaumburg - Operations Building,003Ho00002FQnEjIAL,Stephanie Kelly,,true
+00KHo00000FLlD4MAL,006Ho00000dIRYwIAO,City of Highland Park - Secure Entry Program,003Ho00002FQnE4IAL,Jeffrey Price,,true
+00KHo00000FLlCtMAL,006Ho00000dIRYlIAO,Village of Hoffman Estates - Athletic Facility Improvements,003Ho00002FQnEIIA1,James Bailey,,true
+00KHo00000FLlD5MAL,006Ho00000dIRYxIAO,Village of Deerfield - Roof and HVAC Renewal,003Ho00002FQnFfIAL,Caroline Morgan,,true
+00KHo00000FLlD6MAL,006Ho00000dIRYyIAO,Village of Buffalo Grove - Transportation Facility,003Ho00002FQnF2IAL,David West,,true
+00KHo00000FLlD7MAL,006Ho00000dIRYzIAO,Village of Mundelein - Aquatic Center Improvements,003Ho00002FQnDqIAL,Eric Wood,,true
+00KHo00000FLlD8MAL,006Ho00000dIRZ0IAO,Nippersink School District 2 - Administration Building Renovation,003Ho00002FQnDUIA1,James Wood,,true
+00KHo00000FLlD9MAL,006Ho00000dIRZ1IAO,City of Woodstock - Fleet Maintenance Facility,003Ho00002FQnJIIA1,James Gray,,true
+00KHo00000FLlDAMA1,006Ho00000dIRZ2IAO,Village of Arlington Heights - Library Expansion,003Ho00002FQnExIAL,Daniel Morgan,,true
+00KHo00000FLlDBMA1,006Ho00000dIRZ3IAO,City of Highland Park - Emergency Operations Center,003Ho00002FQnE5IAL,Diana Butler,,true
+00KHo00000FLlDCMA1,006Ho00000dIRZ4IAO,Village of Mundelein - District-Wide Mechanical Upgrades,003Ho00002FQnDrIAL,Christine Simmons,,true
+00KHo00000FLlDDMA1,006Ho00000dIRZ5IAO,Community High School District 128 - Municipal Center Renovation,003Ho00002FQnKSIA1,Peter Hayes,,true
+00KHo00000FLlDEMA1,006Ho00000dIRZ6IAO,Village of Cary - Public Safety Facility,003Ho00002FQnJhIAL,Heather Owens,,true
+00KHo00000FLlDFMA1,006Ho00000dIRZ7IAO,Community Unit School District 300 - Elementary School Addition,003Ho00002FQnDgIAL,Jason Murphy,,true
+00KHo00000FLlDGMA1,006Ho00000dIRZ8IAO,Village of Mundelein - High School Science Wing,003Ho00002FQnDsIAL,Adam Owens,,true
+00KHo00000FLlDHMA1,006Ho00000dIRZ9IAO,Village of Mundelein - Public Works Campus Expansion,003Ho00002FQnDtIAL,Heather Reed,,true
+00KHo00000FLlDIMA1,006Ho00000dIRZAIA4,Village of Glenview - Fire Station Replacement,003Ho00002FQnFGIA1,Christopher Bell,,true
+00KHo00000FLlDJMA1,006Ho00000dIRZBIA4,Village of Cary - Police Headquarters Renovation,003Ho00002FQnJiIAL,Mark Reed,,true
+00KHo00000FLlDKMA1,006Ho00000dIRZCIA4,Village of Libertyville - Community Recreation Center,003Ho00002FQnFsIAL,Robert Hayes,,true
+00KHo00000FLlDLMA1,006Ho00000dIRZDIA4,Village of Bensenville - Operations Building,003Ho00002FQnESIA1,Christopher Jordan,,true
+00KHo00000FLlDMMA1,006Ho00000dIRZEIA4,Community High School District 128 - Secure Entry Program,003Ho00002FQnKTIA1,Caroline Evans,,true
+00KHo00000FLlDNMA1,006Ho00000dIRZFIA4,Village of Algonquin - Roof and HVAC Renewal,003Ho00002FQnJuIAL,Timothy Simmons,,true
+00KHo00000FLlDOMA1,006Ho00000dIRZGIA4,Village of Northbrook - Transportation Facility,003Ho00002FQnFRIA1,Kimberly Kelly,,true
+00KHo00000FLlDPMA1,006Ho00000dIRZHIA4,Village of Buffalo Grove - Aquatic Center Improvements,003Ho00002FQnF3IAL,Jennifer Mitchell,,true
+00KHo00000FLlDQMA1,006Ho00000dIRZIIA4,Village of Hoffman Estates - Administration Building Renovation,003Ho00002FQnEJIA1,Nicole Perry,,true
+00KHo00000FLlDRMA1,006Ho00000dIRZJIA4,Community High School District 128 - Fleet Maintenance Facility,003Ho00002FQnKUIA1,Jeffrey Powell,,true
+00KHo00000FLlDSMA1,006Ho00000dIRZKIA4,Village of Bensenville - Library Expansion,003Ho00002FQnETIA1,Erin Foster,,true
+00KHo00000FLlDTMA1,006Ho00000dIRZLIA4,Village of Barrington - Emergency Operations Center,003Ho00002FQnJVIA1,Michelle Murphy,,true
+00KHo00000FLlDUMA1,006Ho00000dIRZMIA4,Village of Bensenville - Athletic Facility Improvements,003Ho00002FQnEUIA1,Jason Sullivan,,true
+00KHo00000FLlDVMA1,006Ho00000dIRZNIA4,Village of Bensenville - District-Wide Mechanical Upgrades,003Ho00002FQnEVIA1,Michelle Hughes,,true
+00KHo00000FLlDWMA1,006Ho00000dIRZOIA4,City of Highland Park - Municipal Center Renovation,003Ho00002FQnE6IAL,Timothy Jordan,,true
+00KHo00000FLlDXMA1,006Ho00000dIRZPIA4,Community Unit School District 300 - Public Safety Facility,003Ho00002FQnDhIAL,Michelle Peterson,,true
+00KHo00000FLlDYMA1,006Ho00000dIRZQIA4,Village of Hoffman Estates - Energy Modernization Program,003Ho00002FQnEKIA1,Thomas West,,true
+00KHo00000FLlDZMA1,006Ho00000dIRZRIA4,Nippersink School District 2 - Elementary School Addition,003Ho00002FQnDVIA1,Nicole Simmons,,true
+00KHo00000FLlDbMAL,006Ho00000dIRZTIA4,Village of Schaumburg - Fire Station Replacement,003Ho00002FQnEkIAL,Joseph Cooper,,true
+00KHo00000FLlDcMAL,006Ho00000dIRZUIA4,City of Highland Park - Police Headquarters Renovation,003Ho00002FQnE7IAL,Vanessa Foster,,true
+00KHo00000FLlDdMAL,006Ho00000dIRZVIA4,Village of Bensenville - Community Recreation Center,003Ho00002FQnEXIA1,Lauren Jenkins,,true
+00KHo00000FLlDeMAL,006Ho00000dIRZWIA4,Village of Northbrook - Operations Building,003Ho00002FQnFSIA1,Eric Cooper,,true
+00KHo00000FLlDaMAL,006Ho00000dIRZSIA4,Village of Bensenville - Public Works Campus Expansion,003Ho00002FQnEWIA1,Patrick Richardson,,true
+00KHo00000FLly3MAD,006Ho00000dISYkIAO,KUSD - Indian Trail HS Athletic Complex Renovation,003Ho00002FQnwSIAT,Daniel Pearson,Owner Representative,true
+00KHo00000FLly4MAD,006Ho00000dISYkIAO,KUSD - Indian Trail HS Athletic Complex Renovation,003Ho00002FQnwYIAT,Megan Strand,Architect,false
+00KHo00000FLly5MAD,006Ho00000dISYlIAO,City of Kenosha - Public Safety Building Addition,003Ho00002FQnwUIAT,Tom Brandt,Owner Representative,true
+00KHo00000FLly6MAD,006Ho00000dISYlIAO,City of Kenosha - Public Safety Building Addition,003Ho00002FQnwaIAD,Brian Tate,Engineer,false
+00KHo00000FLly7MAD,006Ho00000dISYmIAO,Racine Unified - Gilmore Fine Arts Roof and HVAC Replacement,003Ho00002FQnwTIAT,Rachel Okafor,Owner Representative,true
+00KHo00000FLlyAMAT,006Ho00000dISYoIAO,Burlington ASD - Karcher MS Secure Entry Additions,003Ho00002FQnwWIAT,Greg Hollis,Owner Representative,true
+00KHo00000FLlyCMAT,006Ho00000dISYqIAO,Huntley D158 - Leggee Elementary Energy Improvements,003Ho00002FQnwbIAD,Jennifer Ruiz,Owner Representative,false
+00KHo00000FLlyDMAT,006Ho00000dISYqIAO,Huntley D158 - Leggee Elementary Energy Improvements,003Ho00002FQnwfIAD,Chris Navarro,Architect,false
+00KHo00000FLlyEMAT,006Ho00000dISYrIAO,Crystal Lake Park District - Lippold Park Recreation Center,003Ho00002FQnwcIAD,Mark Haldane,Owner Representative,true
+00KHo00000FLlyFMAT,006Ho00000dISYrIAO,Crystal Lake Park District - Lippold Park Recreation Center,003Ho00002FQnwgIAD,Olivia Brooks,Architect,false
+00KHo00000FLlyGMAT,006Ho00000dISYsIAO,Fox Valley Medical Partners - Algonquin Outpatient Clinic,003Ho00002FQnwiIAD,Nicole Barrett,Owner Representative,true
+00KHo00000FLlyHMAT,006Ho00000dISYsIAO,Fox Valley Medical Partners - Algonquin Outpatient Clinic,003Ho00002FQnwfIAD,Chris Navarro,Architect,false
+00KHo00000FLlyIMAT,006Ho00000dISYtIAO,Wauconda D118 - HS Science Lab Modernization,003Ho00002FQnwjIAD,Kevin Moore,Owner Representative,true
+00KHo00000FLlyJMAT,006Ho00000dISYtIAO,Wauconda D118 - HS Science Lab Modernization,003Ho00002FQnwgIAD,Olivia Brooks,Architect,false
+00KHo00000FLlyKMAT,006Ho00000dISYuIAO,Cary Park District - Community Center Roof Replacement,003Ho00002FQnweIAD,Amy Lindqvist,Owner Representative,true
+00KHo00000FLlyLMAT,006Ho00000dISYvIAO,KUSD - Mahone Middle School Addition,003Ho00002FQnwSIAT,Daniel Pearson,Owner Representative,true
+00KHo00000FLlyMMAT,006Ho00000dISYvIAO,KUSD - Mahone Middle School Addition,003Ho00002FQnwZIAT,Paul Kowalczyk,Architect,false
+00KHo00000FLlyNMAT,006Ho00000dISYvIAO,KUSD - Mahone Middle School Addition,003Ho00002FQnwaIAD,Brian Tate,Engineer,false
+00KHo00000FLlyOMAT,006Ho00000dISYwIAO,Racine Unified - Case HS Pool Renovation,003Ho00002FQnwTIAT,Rachel Okafor,Owner Representative,true
+00KHo00000FLlyPMAT,006Ho00000dISYwIAO,Racine Unified - Case HS Pool Renovation,003Ho00002FQnwZIAT,Paul Kowalczyk,Architect,false
+00KHo00000FLlyQMAT,006Ho00000dISYxIAO,Village of Pleasant Prairie - Fire Station 3,003Ho00002FQnwVIAT,Lisa Marchetti,Owner Representative,true
+00KHo00000FLlyRMAT,006Ho00000dISYxIAO,Village of Pleasant Prairie - Fire Station 3,003Ho00002FQnwYIAT,Megan Strand,Architect,false
+00KHo00000FLlySMAT,006Ho00000dISYyIAO,City of Lake Geneva - Public Works Garage,003Ho00002FQnwXIAT,Karen Doyle,Owner Representative,true
+00KHo00000FLlyTMAT,006Ho00000dISZ8IAO,Huntley D158 - Huntley HS Fieldhouse,003Ho00002FQnwbIAD,Jennifer Ruiz,Owner Representative,true
+00KHo00000FLlyUMAT,006Ho00000dISZ8IAO,Huntley D158 - Huntley HS Fieldhouse,003Ho00002FQnwfIAD,Chris Navarro,Architect,false
+00KHo00000FLlyVMAT,006Ho00000dISZ3IAO,McHenry County Conservation District - Prairieview Education Center,003Ho00002FQnwhIAD,Raymond Fischer,Owner Representative,true
+00KHo00000FLlyWMAT,006Ho00000dISZ3IAO,McHenry County Conservation District - Prairieview Education Center,003Ho00002FQnwfIAD,Chris Navarro,Architect,false
+00KHo00000FLlFWMA1,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnKqIAL,Allison Reed,Awarded Bidder,false
+00KHo00000FLlFXMA1,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnMjIAL,Michael Torres,Bidder,false
+00KHo00000FLlFYMA1,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnMoIAL,Rachel Bennett,Bidder,false
+00KHo00000FLlFZMA1,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnMtIAL,Sarah Mitchell,Bidder,false
+00KHo00000FLlFaMAL,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnMyIAL,Kevin Walsh,Bidder,false
+00KHo00000FLlFbMAL,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnN3IAL,Jennifer Hayes,Bidder,false
+00KHo00000FLlx0MAD,006Ho00000dISYkIAO,KUSD - Indian Trail HS Athletic Complex Renovation,003Ho00002FQnwSIAT,Daniel Pearson,,true
+00KHo00000FLlx1MAD,006Ho00000dISYlIAO,City of Kenosha - Public Safety Building Addition,003Ho00002FQnwUIAT,Tom Brandt,,true
+00KHo00000FLlx2MAD,006Ho00000dISYmIAO,Racine Unified - Gilmore Fine Arts Roof and HVAC Replacement,003Ho00002FQnwTIAT,Rachel Okafor,,true
+00KHo00000FLlx4MAD,006Ho00000dISYoIAO,Burlington ASD - Karcher MS Secure Entry Additions,003Ho00002FQnwWIAT,Greg Hollis,,true
+00KHo00000FLlx7MAD,006Ho00000dISYrIAO,Crystal Lake Park District - Lippold Park Recreation Center,003Ho00002FQnwcIAD,Mark Haldane,,true
+00KHo00000FLlx8MAD,006Ho00000dISYsIAO,Fox Valley Medical Partners - Algonquin Outpatient Clinic,003Ho00002FQnwiIAD,Nicole Barrett,,true
+00KHo00000FLlx9MAD,006Ho00000dISYtIAO,Wauconda D118 - HS Science Lab Modernization,003Ho00002FQnwjIAD,Kevin Moore,,true
+00KHo00000FLlxAMAT,006Ho00000dISYuIAO,Cary Park District - Community Center Roof Replacement,003Ho00002FQnweIAD,Amy Lindqvist,,true
+00KHo00000FLlxBMAT,006Ho00000dISYvIAO,KUSD - Mahone Middle School Addition,003Ho00002FQnwSIAT,Daniel Pearson,,true
+00KHo00000FLlxCMAT,006Ho00000dISYwIAO,Racine Unified - Case HS Pool Renovation,003Ho00002FQnwTIAT,Rachel Okafor,,true
+00KHo00000FLlxDMAT,006Ho00000dISYxIAO,Village of Pleasant Prairie - Fire Station 3,003Ho00002FQnwVIAT,Lisa Marchetti,,true
+00KHo00000FLlxEMAT,006Ho00000dISYyIAO,City of Lake Geneva - Public Works Garage,003Ho00002FQnwXIAT,Karen Doyle,,true
+00KHo00000FLlxFMAT,006Ho00000dISYzIAO,Village of Lake in the Hills - Police Station Expansion,003Ho00002FQnwdIAD,Steve Kowalski,,true
+00KHo00000FLlxGMAT,006Ho00000dISZ0IAO,Crystal Lake Park District - Main Beach Bathhouse Rebuild,003Ho00002FQnwcIAD,Mark Haldane,,true
+00KHo00000FLlxHMAT,006Ho00000dISZ1IAO,Cary Park District - Cary Sports Center Expansion,003Ho00002FQnweIAD,Amy Lindqvist,,true
+00KHo00000FLlxIMAT,006Ho00000dISZ2IAO,Huntley D158 - Heineman MS Secure Vestibules,003Ho00002FQnwbIAD,Jennifer Ruiz,,true
+00KHo00000FLlxJMAT,006Ho00000dISZ3IAO,McHenry County Conservation District - Prairieview Education Center,003Ho00002FQnwhIAD,Raymond Fischer,,true
+00KHo00000FLlxKMAT,006Ho00000dISZ4IAO,City of Kenosha - Fire Station 4 Renovation,003Ho00002FQnwUIAT,Tom Brandt,,true
+00KHo00000FLlxLMAT,006Ho00000dISZ5IAO,Burlington ASD - High School Roof Replacement,003Ho00002FQnwWIAT,Greg Hollis,,true
+00KHo00000FLlxMMAT,006Ho00000dISZ6IAO,Village of Lake in the Hills - Public Works Facility,003Ho00002FQnwdIAD,Steve Kowalski,,true
+00KHo00000FLlxNMAT,006Ho00000dISZ7IAO,Fox Valley Medical Partners - Randall Road Medical Office Building,003Ho00002FQnwiIAD,Nicole Barrett,,true
+00KHo00000FLlxOMAT,006Ho00000dISZ8IAO,Huntley D158 - Huntley HS Fieldhouse,003Ho00002FQnwbIAD,Jennifer Ruiz,,true
+00KHo00000FLlxPMAT,006Ho00000dISZ9IAO,KUSD - Tremper HS Auditorium Renovation,003Ho00002FQnwSIAT,Daniel Pearson,,true
+00KHo00000FLlxQMAT,006Ho00000dISZAIA4,Cary Park District - Lions Park Pavilion,003Ho00002FQnweIAD,Amy Lindqvist,,true
+00KHo00000FLlxRMAT,006Ho00000dISZBIA4,Racine Unified - Starbuck MS Renovation,003Ho00002FQnwTIAT,Rachel Okafor,,true
+00KHo00000FLlxSMAT,006Ho00000dISZCIA4,Village of Pleasant Prairie - Public Library Expansion,003Ho00002FQnwVIAT,Lisa Marchetti,,true
+00KHo00000FLlJ0MAL,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnOfIAL,Emily Grant,Bidder,false
+00KHo00000FLlJ1MAL,006Ho00000dIRbEIAW,Spring Grove Multi-Phase Energy Improvements,003Ho00002FQnOkIAL,Marcus Hill,Bidder,false
+00KHo00000FLlxUMAT,006Ho00000dISYkIAO,KUSD - Indian Trail HS Athletic Complex Renovation,003Ho00002FQnwSIAT,Daniel Pearson,Owner Representative,true
+00KHo00000FLlxVMAT,006Ho00000dISYkIAO,KUSD - Indian Trail HS Athletic Complex Renovation,003Ho00002FQnwYIAT,Megan Strand,Architect,false
+00KHo00000FLlxWMAT,006Ho00000dISYlIAO,City of Kenosha - Public Safety Building Addition,003Ho00002FQnwUIAT,Tom Brandt,Owner Representative,true
+00KHo00000FLlxXMAT,006Ho00000dISYlIAO,City of Kenosha - Public Safety Building Addition,003Ho00002FQnwaIAD,Brian Tate,Engineer,false
+00KHo00000FLlxYMAT,006Ho00000dISYmIAO,Racine Unified - Gilmore Fine Arts Roof and HVAC Replacement,003Ho00002FQnwTIAT,Rachel Okafor,Owner Representative,true
+00KHo00000FLlxZMAT,006Ho00000dISYnIAO,Village of Pleasant Prairie - Village Hall Renovation,003Ho00002FQnwVIAT,Lisa Marchetti,Owner Representative,false
+00KHo00000FLlxaMAD,006Ho00000dISYnIAO,Village of Pleasant Prairie - Village Hall Renovation,003Ho00002FQnwYIAT,Megan Strand,Architect,false
+00KHo00000FLlxbMAD,006Ho00000dISYoIAO,Burlington ASD - Karcher MS Secure Entry Additions,003Ho00002FQnwWIAT,Greg Hollis,Owner Representative,true
+00KHo00000FLlxcMAD,006Ho00000dISYpIAO,City of Lake Geneva - Riviera Ballroom Restoration,003Ho00002FQnwXIAT,Karen Doyle,Owner Representative,false
+00KHo00000FLlxfMAD,006Ho00000dISYrIAO,Crystal Lake Park District - Lippold Park Recreation Center,003Ho00002FQnwcIAD,Mark Haldane,Owner Representative,true
+00KHo00000FLlxgMAD,006Ho00000dISYrIAO,Crystal Lake Park District - Lippold Park Recreation Center,003Ho00002FQnwgIAD,Olivia Brooks,Architect,false
+00KHo00000FLlxhMAD,006Ho00000dISYsIAO,Fox Valley Medical Partners - Algonquin Outpatient Clinic,003Ho00002FQnwiIAD,Nicole Barrett,Owner Representative,true
+00KHo00000FLlxiMAD,006Ho00000dISYsIAO,Fox Valley Medical Partners - Algonquin Outpatient Clinic,003Ho00002FQnwfIAD,Chris Navarro,Architect,false
+00KHo00000FLlxjMAD,006Ho00000dISYtIAO,Wauconda D118 - HS Science Lab Modernization,003Ho00002FQnwjIAD,Kevin Moore,Owner Representative,true
+00KHo00000FLlxkMAD,006Ho00000dISYtIAO,Wauconda D118 - HS Science Lab Modernization,003Ho00002FQnwgIAD,Olivia Brooks,Architect,false
+00KHo00000FLlxlMAD,006Ho00000dISYuIAO,Cary Park District - Community Center Roof Replacement,003Ho00002FQnweIAD,Amy Lindqvist,Owner Representative,true
+00KHo00000FLlxmMAD,006Ho00000dISYvIAO,KUSD - Mahone Middle School Addition,003Ho00002FQnwSIAT,Daniel Pearson,Owner Representative,true
+00KHo00000FLlxnMAD,006Ho00000dISYvIAO,KUSD - Mahone Middle School Addition,003Ho00002FQnwZIAT,Paul Kowalczyk,Architect,false
+00KHo00000FLlxoMAD,006Ho00000dISYvIAO,KUSD - Mahone Middle School Addition,003Ho00002FQnwaIAD,Brian Tate,Engineer,false
+00KHo00000FLlxpMAD,006Ho00000dISYwIAO,Racine Unified - Case HS Pool Renovation,003Ho00002FQnwTIAT,Rachel Okafor,Owner Representative,true
+00KHo00000FLlxqMAD,006Ho00000dISYwIAO,Racine Unified - Case HS Pool Renovation,003Ho00002FQnwZIAT,Paul Kowalczyk,Architect,false
+00KHo00000FLlxrMAD,006Ho00000dISYxIAO,Village of Pleasant Prairie - Fire Station 3,003Ho00002FQnwVIAT,Lisa Marchetti,Owner Representative,true
+00KHo00000FLlxsMAD,006Ho00000dISYxIAO,Village of Pleasant Prairie - Fire Station 3,003Ho00002FQnwYIAT,Megan Strand,Architect,false
+00KHo00000FLlxtMAD,006Ho00000dISYyIAO,City of Lake Geneva - Public Works Garage,003Ho00002FQnwXIAT,Karen Doyle,Owner Representative,true
+00KHo00000FLlxuMAD,006Ho00000dISZ8IAO,Huntley D158 - Huntley HS Fieldhouse,003Ho00002FQnwbIAD,Jennifer Ruiz,Owner Representative,true
+00KHo00000FLlxvMAD,006Ho00000dISZ8IAO,Huntley D158 - Huntley HS Fieldhouse,003Ho00002FQnwfIAD,Chris Navarro,Architect,false
+00KHo00000FLlxwMAD,006Ho00000dISZ3IAO,McHenry County Conservation District - Prairieview Education Center,003Ho00002FQnwhIAD,Raymond Fischer,Owner Representative,true
+00KHo00000FLlxxMAD,006Ho00000dISZ3IAO,McHenry County Conservation District - Prairieview Education Center,003Ho00002FQnwfIAD,Chris Navarro,Architect,false
+00KHo00000FLlIvMAL,006Ho00000dIRYoIAO,City of Crystal Lake - Public Safety Facility,003Ho00002FQnLhIAL,Peter Ramirez,Bidder,false
