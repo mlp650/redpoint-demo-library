@@ -4,7 +4,7 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <label>Project Manager (RPDemo)</label>
     <referenceTo>Contact</referenceTo>
-    <relationshipLabel>Projects (Project Manager; RPDemo)</relationshipLabel>
+    <relationshipLabel>Opportunities (Project Manager; RPDemo)</relationshipLabel>
     <relationshipName>PM_Projects_RPDemo</relationshipName>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

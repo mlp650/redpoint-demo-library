@@ -22,7 +22,7 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
-            <value>Awarded,Lost</value>
+            <value>Awarded,Closed Lost</value>
         </criteriaItems>
         <criteriaItems>
             <column>RECORDTYPE</column>
@@ -47,10 +47,6 @@
     <params>
         <name>open</name>
         <value>all</value>
-    </params>
-    <params>
-        <name>probability</name>
-        <value>&gt;0</value>
     </params>
     <params>
         <name>co</name>

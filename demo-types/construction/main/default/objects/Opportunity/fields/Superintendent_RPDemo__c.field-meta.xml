@@ -4,7 +4,7 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <label>Superintendent (RPDemo)</label>
     <referenceTo>Contact</referenceTo>
-    <relationshipLabel>Projects (Superintendent; RPDemo)</relationshipLabel>
+    <relationshipLabel>Opportunities (Superintendent; RPDemo)</relationshipLabel>
     <relationshipName>Superintendent_Projects_RPDemo</relationshipName>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

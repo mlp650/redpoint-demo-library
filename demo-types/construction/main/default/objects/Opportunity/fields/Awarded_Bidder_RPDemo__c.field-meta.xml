@@ -4,7 +4,7 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <label>Awarded Bidder (RPDemo)</label>
     <referenceTo>Account</referenceTo>
-    <relationshipLabel>Projects (Awarded Bidder; RPDemo)</relationshipLabel>
+    <relationshipLabel>Opportunities (Awarded Bidder; RPDemo)</relationshipLabel>
     <relationshipName>Awarded_Projects_RPDemo</relationshipName>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

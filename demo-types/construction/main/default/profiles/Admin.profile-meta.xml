@@ -12,4 +12,19 @@
         <layout>Opportunity-Construction (RPDemo)</layout>
         <recordType>Opportunity.Construction_RPDemo</recordType>
     </layoutAssignments>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Account.Construction_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Contact.Construction_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Opportunity.Construction_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
 </Profile>

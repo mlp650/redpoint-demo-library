@@ -37,7 +37,7 @@
         <language>en_US</language>
     </filter>
     <format>Tabular</format>
-    <name>Projects Awaiting Go / No-Go</name>
+    <name>Opportunities Awaiting Go / No-Go</name>
     <params>
         <name>terr</name>
         <value>all</value>

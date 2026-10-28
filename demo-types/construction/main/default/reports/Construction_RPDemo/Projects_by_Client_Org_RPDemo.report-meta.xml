@@ -44,7 +44,7 @@
         <field>Account.Organization_Type_RPDemo__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Projects by Client Organization</name>
+    <name>Opportunities by Client Organization</name>
     <params>
         <name>terr</name>
         <value>all</value>

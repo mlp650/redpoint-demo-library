@@ -36,13 +36,6 @@
             <operator>equals</operator>
             <value>Opportunity.Construction_RPDemo</value>
         </criteriaItems>
-        <criteriaItems>
-            <column>ADDRESS1_STATE</column>
-            <columnToColumn>false</columnToColumn>
-            <isUnlocked>true</isUnlocked>
-            <operator>equals</operator>
-            <value>IL,WI</value>
-        </criteriaItems>
         <language>en_US</language>
     </filter>
     <format>Matrix</format>
@@ -56,7 +49,7 @@
         <field>ADDRESS1_STATE</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Pipeline - Wisconsin vs Illinois</name>
+    <name>Pipeline by State</name>
     <params>
         <name>terr</name>
         <value>all</value>

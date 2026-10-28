@@ -112,7 +112,7 @@
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>Construction Project (RPDemo)</masterLabel>
+    <masterLabel>Construction Opportunity (RPDemo)</masterLabel>
     <sobjectType>Opportunity</sobjectType>
     <template>
         <name>flexipage:recordHomeSingleColNoHeaderTemplateDesktop</name>

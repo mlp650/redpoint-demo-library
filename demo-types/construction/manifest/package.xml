@@ -10,6 +10,7 @@
     </types>
     <types>
         <members>Account.Organization_Type_RPDemo__c</members>
+        <members>Activity.RPDemo_Key__c</members>
         <members>Account.RPDemo_Key__c</members>
         <members>Contact.Construction_Role_RPDemo__c</members>
         <members>Contact.RPDemo_Key__c</members>
@@ -46,6 +47,12 @@
         <members>Contact-Construction (RPDemo)</members>
         <members>Opportunity-Construction (RPDemo)</members>
         <name>Layout</name>
+    </types>
+    <types>
+        <members>Account.Construction_Accounts_RPDemo</members>
+        <members>Contact.Construction_Contacts_RPDemo</members>
+        <members>Opportunity.Construction_Opportunities_RPDemo</members>
+        <name>ListView</name>
     </types>
     <types>
         <members>Construction_Path_RPDemo</members>

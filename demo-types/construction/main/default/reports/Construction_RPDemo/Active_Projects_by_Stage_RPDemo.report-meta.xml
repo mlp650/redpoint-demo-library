@@ -45,7 +45,7 @@
         <field>STAGE_NAME</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Active Projects by Stage</name>
+    <name>Active Opportunities by Stage</name>
     <params>
         <name>terr</name>
         <value>all</value>

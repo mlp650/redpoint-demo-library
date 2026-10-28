@@ -45,7 +45,7 @@
         <field>Opportunity.Expected_RFP_Date_RPDemo__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Projects by Horizon</name>
+    <name>Opportunities by Close Year</name>
     <params>
         <name>terr</name>
         <value>all</value>

@@ -42,10 +42,17 @@
             <operator>equals</operator>
             <value>Opportunity.Construction_RPDemo</value>
         </criteriaItems>
+        <criteriaItems>
+            <column>Opportunity.Bid_Due_Date_RPDemo__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>NEXT_N_DAYS:30</value>
+        </criteriaItems>
         <language>en_US</language>
     </filter>
     <format>Tabular</format>
-    <name>Upcoming Bid: Next 30 Days</name>
+    <name>Upcoming Bids: Next 30 Days</name>
     <params>
         <name>terr</name>
         <value>all</value>
@@ -68,9 +75,7 @@
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
-        <dateColumn>Opportunity.Bid_Due_Date_RPDemo__c</dateColumn>
-        <endDate>2026-10-23</endDate>
+        <dateColumn>CLOSE_DATE</dateColumn>
         <interval>INTERVAL_CUSTOM</interval>
-        <startDate>2026-09-14</startDate>
     </timeFrameFilter>
 </Report>

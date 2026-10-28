@@ -20,9 +20,9 @@ prerequisite instead of enabling unrelated features.
 - Confirm the Construction Access (RPDemo) permission set was assigned.
 - Check Admin layout assignments for the three new Construction record types.
 - Check the three record pages inside the Construction app for those record types.
-- Check the Project Path contains the nine Construction stages in source order.
+- Check the Construction Path contains the nine Construction stages in order.
 - Confirm existing SDO record types, stage definitions and layouts still work.
-- Keep the Opportunity -> Project relabel, Maps configuration and branding in the
+- Opportunity keeps its standard name (no Project relabel). Maps configuration and branding stay in the
   agreed curation/manual setup stage. This package does not change them globally.
 - Do not judge empty reports as a load failure: this package has not loaded data.
 - Review report date/filter observations in CURATION_NOTES.md before demo use.
