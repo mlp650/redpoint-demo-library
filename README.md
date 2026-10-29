@@ -6,10 +6,17 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 
 | Demo type | What it shows | Inspired by | Status |
 |---|---|---|---|
-| Construction | Project intake from Dodge/ConstructConnect, go/no-go and bidding, award and Procore handoff, PM and superintendent team planning, pipeline dashboard | Camosy, IET | Built; fresh-SDO test pending |
+| Construction | Project intake from Dodge/ConstructConnect, go/no-go and bidding, award and Procore handoff, PM and superintendent team planning, pipeline dashboard | Camosy, IET | Ready. Tested in a fresh SDO: installs in under 7 minutes |
 | Logistics | Lead pool, spot quotes, RFPs, TMS order and margin history | Max Trans | Not started |
 | Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc | Not started |
 | Commercial Services | Building-centric selling, lease triggers, Closed Won to Work Order in FSL | ExServ | Not started |
+
+## Archive
+
+| Demo | As built | Restorable |
+|---|---|---|
+| Camosy | Captured (configuration and data) | Yes: `bash archive/camosy/restorable/restore.sh <org>` |
+| Max Trans, Honc, ExServ, Anchor | Not yet captured | No |
 
 ## Install a demo type
 
@@ -20,7 +27,7 @@ bash demo-types/<type>/scripts/install.sh <org-alias>
 
 ## Folders
 
-- `docs/` - the process, conventions and lessons learned (`docs/process.md`)
+- `docs/` - `process.md` (how a demo type is built, snags and fixes, archive restore checklist) and `conventions.md`
 - `foundation/` - the RPDemo Key fields every demo type uses
-- `demo-types/` - one folder per demo type, each with its own README and demo script
-- `archive/` - past client demos exactly as built, never edited
+- `demo-types/` - one folder per demo type, each with its own README, demo script and installer
+- `archive/` - past client demos exactly as built, plus restorable copies where they exist

@@ -7,7 +7,7 @@ and hand off to Procore. Leadership sees pipeline, team load and win/loss withou
 **Inspired by:** Camosy Construction (pursuit visibility, team planning) and IET (the original construction
 skeleton). The as-built Camosy demo lives in `archive/camosy`. This kit is the generic, client-free version.
 
-## Install (about 2 minutes for configuration, plus the data load)
+## Install (under 7 minutes in a fresh SDO, configuration and data)
 
 ```bash
 sf org login web --alias <org-alias>                                   # once per org

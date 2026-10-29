@@ -65,3 +65,13 @@ Archives are as-built and won't deploy into a fresh SDO unchanged. Convert the a
 | Unused custom report types | Leave them out rather than chase fields one by one |
 
 Save the result as `archive/<demo>/restorable` with a `restore.sh`. The as-built archive is never edited.
+
+## More lessons (Oct 29)
+
+| Snag | Fix |
+|---|---|
+| A record-triggered flow with an org-specific ID blocked every new opportunity in the target org | Restorable archives ship automation inactive; turn flows on only after checking them |
+| `sf org login web` silently attached a new alias to the org the browser was already logged into | Log into new orgs in a private/incognito window, then confirm with `sf org list` |
+| A deploy went to the wrong org | Read the "Target Org" / "installing as" username line before trusting any result |
+| Bulk loads reported "sent" while every record failed | Loaders print ok/failed counts and Salesforce's error per record |
+| A repeat download got saved under a new name and the old file was used | Check with `ls -lt ~/Downloads/<name>*` before copying |
