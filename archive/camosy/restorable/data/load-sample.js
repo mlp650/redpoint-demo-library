@@ -40,8 +40,19 @@ function adapt(obj, rows) {
 function upsert(obj, rows) {
   const f = path.join(TMP, `${obj}.csv`); fs.writeFileSync(f, toCsv(rows, Object.keys(rows[0])));
   const out = sf(`data upsert bulk --sobject ${obj} --file "${f}" --external-id External_ID__c --wait 15`);
-  let failed = 0; try { failed = JSON.parse(out).result?.jobInfo?.numberRecordsFailed || 0; } catch {}
-  console.log(`   upsert ${obj.padEnd(12)} ${rows.length} sent${failed ? `, ${failed} FAILED` : ''}`);
+  let j = {}; try { j = JSON.parse(out); } catch {}
+  const info = j.result?.jobInfo || j.result || {};
+  const failed = Number(info.numberRecordsFailed || 0), processed = Number(info.numberRecordsProcessed || 0);
+  console.log(`   upsert ${obj.padEnd(12)} ${rows.length} sent, ${processed - failed} ok, ${failed} failed`);
+  if (j.status !== 0 || failed || processed === 0) {
+    console.log(`   --- ${obj} details ---`);
+    console.log('   ' + (j.message || '') );
+    const id = info.id || j.result?.jobId || j.data?.jobId;
+    if (id) {
+      const r = sf(`data bulk results --job-id ${id}`);
+      console.log(r.slice(0, 3000));
+    } else console.log(out.slice(0, 3000));
+  }
 }
 
 const rt = {};
@@ -52,4 +63,4 @@ upsert('Account', adapt('Account', parseCsv(fs.readFileSync(path.join(DIR, '01_A
 upsert('Opportunity', adapt('Opportunity', parseCsv(fs.readFileSync(path.join(DIR, '02_Opportunity.csv'), 'utf8'))).map(r => ({ ...r, RecordTypeId: rt.Opportunity })));
 const n = query("SELECT Id FROM Opportunity WHERE RecordType.DeveloperName = 'Camosey_Contruction_Record'").length;
 console.log(`\nCamosy opportunities in the org: ${n} (expected 5)`);
-fs.rmSync(TMP, { recursive: true, force: true });
+if (n === 5) fs.rmSync(TMP, { recursive: true, force: true }); else console.log(`(kept ${TMP} for troubleshooting)`);
