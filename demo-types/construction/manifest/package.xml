@@ -37,8 +37,14 @@
         <name>CustomField</name>
     </types>
     <types>
+        <members>ConstructionDashboards</members>
+        <members>ConstructionDashboards/WBrVwpfbwfknrVkcmoUfgUYqdIGLvQ</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
         <members>Construction_Account_RPDemo</members>
         <members>Construction_Contact_RPDemo</members>
+        <members>Construction_Home_RPDemo</members>
         <members>Construction_Opportunity_RPDemo</members>
         <name>FlexiPage</name>
     </types>
@@ -94,6 +100,7 @@
     <types>
         <members>LeadSource</members>
         <members>OpportunityStage</members>
+        <members>ContactRole</members>
         <name>StandardValueSet</name>
     </types>
     <version>68.0</version>
