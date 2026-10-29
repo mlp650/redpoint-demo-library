@@ -46,3 +46,22 @@ Proven on Construction (Oct 2026). Follow it for every new demo type.
 | "(RPDemo)" ended up in field labels | Suffix goes in API names only; labels stay plain. |
 | Highlights Panel looks empty in App Builder | Normal. Its fields come from the compact layout, so give each demo type its own compact layout. |
 | Deactivating a picklist value leaves it in report filters and data | Clean the reports and remap the data in the same change. |
+
+## Archive restore checklist
+
+Archives are as-built and won't deploy into a fresh SDO unchanged. Convert the archive to a deployable copy
+(`sf project convert source --root-dir archive/<demo>/force-app --output-dir <copy>`), dry-run it, and expect:
+
+| Leftover | Fix |
+|---|---|
+| Report/dashboard folders shared to the old org's user | Remove user-specific folder shares |
+| Other demos built in the same org (Kubota in Camosy) | Strip their fields from layouts, record-type filters from reports, page assignments from apps |
+| Fields from an older SDO template or its packages | Remove them from layouts, record types and report types |
+| Managed package components (Easy Gantt) | Remove the component, or install the package first |
+| Custom objects not in the archive (Contractor__c) | Remove their related lists |
+| Pages that embed an unretrievable dashboard | Leave the page out |
+| Standard value sets (stages, lead sources) | Leave out; they replace the target org's lists |
+| No field access in the archive | Add a permission set and layout assignments |
+| Unused custom report types | Leave them out rather than chase fields one by one |
+
+Save the result as `archive/<demo>/restorable` with a `restore.sh`. The as-built archive is never edited.

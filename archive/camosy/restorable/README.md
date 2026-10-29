@@ -1,0 +1,30 @@
+# Camosy: restorable version
+
+The as-built Camosy archive (`archive/camosy/force-app`) is the untouched record. This folder is a copy that
+deploys cleanly into a fresh SDO. Restored and verified in a fresh SDO on Oct 29, 2026. One command restores configuration, app and sample records.
+
+    bash archive/camosy/restorable/restore.sh <org-alias>
+
+## What was changed to make it deploy
+
+- Folder shares to the Camosy-org user removed (they blocked both folders and all 12 reports).
+- Win/Loss Ratio report filtered on the Camosy record type instead of Kubota's.
+- Kubota fields removed from the Camosey Construction layout; Kubota page assignments removed from the Sales app.
+- Contact record types: person-profile picklists from the old SDO template removed (Gender and similar).
+- Easy Gantt component removed from the Opportunity record page; Team Schedule tab removed from the Sales app.
+- Contractor related list removed from the Opportunity layout (that object isn't in the archive).
+- Shortlisted/Interview removed from the sales process, Path and report filters.
+- Left out: IET Home page (its dashboard never retrieved), Team Schedule page (needs Easy Gantt),
+  Projects with Accounts report type (unused, full of old-org fields), stage and Lead Source lists (they would
+  deactivate the SDO's own stages).
+- Added: Camosy Archive Access permission set and System Administrator layout assignments, so the fields and
+  record types are visible.
+
+- Added: a **Camosy** app (App Launcher > Camosy) and a **Camosy Opportunities** list view.
+- Added: five sample records from the archive data (with their accounts), loaded by `data/load-sample.js`:
+  Nippersink / Spring Grove (Identified), Barrington Public Safety Facility (RFP Received), Crystal Lake Public
+  Works (Estimating), Village of Pleasant Prairie Village Hall (Go / No Go), Kenosha Fire Station 4 (Awarded).
+
+## Not included
+
+The full data set, the Camosy Pipeline Review dashboard, Easy Gantt, Maps layers.

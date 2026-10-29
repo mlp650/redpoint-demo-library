@@ -1,0 +1,6 @@
+"External_ID__c","Name","Organization_Type__c","Industry","Phone","Website","BillingStreet","BillingCity","BillingStateCode","BillingPostalCode","BillingCountryCode"
+"CAM-ACC-102","City of Kenosha","Municipality","Government","(262) 555-0102","","625 52nd St","Kenosha","WI","53140","US"
+"CAM-ACC-104","Village of Pleasant Prairie","Municipality","Government","(262) 555-0194","","9915 39th Ave","Pleasant Prairie","WI","53158","US"
+"CAM-A-001","Nippersink School District 2","School District","Education","(815) 678-4242","","4213 US Highway 12","Richmond","IL","60071","US"
+"CAM-A-022","Barrington Community Unit School District 220","School District","Education","(847) 381-6300","","515 W Main Street","Barrington","IL","60010","US"
+"CAM-A-015","City of Crystal Lake","Municipality","Government","(815) 459-2020","","100 W Woodstock Street","Crystal Lake","IL","60014","US"
