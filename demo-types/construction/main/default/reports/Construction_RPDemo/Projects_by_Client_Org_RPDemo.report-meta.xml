@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <columns>
         <field>OPPORTUNITY_NAME</field>
@@ -29,7 +29,7 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
-            <value>Identified,Qualification,Go / No Go Decision,RFP Received,Estimating,Proposal Submitted,Shortlisted/Interview</value>
+            <value>Identified,Qualification,Go / No Go Decision,RFP Received,Estimating,Proposal Submitted</value>
         </criteriaItems>
         <language>en_US</language>
     </filter>

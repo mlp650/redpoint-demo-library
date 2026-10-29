@@ -1,10 +1,10 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Assignment_Status_RPDemo__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(ISPICKVAL(StageName, "Awarded"),
-  IMAGE("/img/samples/color_green.gif", "Committed", 12, 65) &amp; " Committed",
-  IMAGE("/img/samples/color_yellow.gif", "Proposed", 12, 65) &amp; " Proposed"
+    <formula>IF(ISPICKVAL(StageName, &quot;Awarded&quot;),
+  IMAGE(&quot;/img/samples/color_green.gif&quot;, &quot;Committed&quot;, 12, 65) &amp; &quot; Committed&quot;,
+  IMAGE(&quot;/img/samples/color_yellow.gif&quot;, &quot;Proposed&quot;, 12, 65) &amp; &quot; Proposed&quot;
 )</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Assignment Status</label>

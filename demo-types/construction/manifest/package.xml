@@ -46,12 +46,16 @@
         <members>Construction_Contact_RPDemo</members>
         <members>Construction_Home_RPDemo</members>
         <members>Construction_Opportunity_RPDemo</members>
+        <members>Quote_Record_Page</members>
         <name>FlexiPage</name>
     </types>
     <types>
         <members>Account-Construction (RPDemo)</members>
         <members>Contact-Construction (RPDemo)</members>
         <members>Opportunity-Construction (RPDemo)</members>
+        <members>OpportunityContactRole-Opportunity Contact Role Layout</members>
+        <members>Quote-RC Quote Layout</members>
+        <members>QuoteLineGroup-Quote Line Group Layout</members>
         <name>Layout</name>
     </types>
     <types>
@@ -101,7 +105,14 @@
         <members>LeadSource</members>
         <members>OpportunityStage</members>
         <members>ContactRole</members>
+        <members>QuoteStatus</members>
         <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Account.Construction_RPDemo</members>
+        <members>Opportunity.Construction_RPDemo</members>
+        <members>Quote.RC_Quote_Compact_Layout</members>
+        <name>CompactLayout</name>
     </types>
     <version>68.0</version>
 </Package>

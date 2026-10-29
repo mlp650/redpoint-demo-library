@@ -1,82 +1,50 @@
-# Construction (RPDemo)
+# Construction demo type
 
-Metadata build prepared from the approved Claude keep/cut list and the Camosy
-archive in mlp650/redpoint-demo-library (tree 528d579faa679d5ea9c987f86489fb57bc6a06d0).
-Target for the first validation: build-sdo.
+**The story:** a commercial builder that loses projects in the cracks and can't tell whether it can staff a job
+before chasing it. Projects arrive from Dodge and ConstructConnect, move through go/no-go and bidding to award,
+and hand off to Procore. Leadership sees pipeline, team load and win/loss without asking for a spreadsheet.
 
-## Scope of this delivery
+**Inspired by:** Camosy Construction (pursuit visibility, team planning) and IET (the original construction
+skeleton). The as-built Camosy demo lives in `archive/camosy`. This kit is the generic, client-free version.
 
-This is the metadata build and first validation package, not the completed,
-data-loaded demo. Includes the retained fields, foundation keys, full merged
-Stage/Lead Source lists, three Construction record types, sales process, Path,
-three layouts, three record pages, Construction app, Construction Access
-permission set, the approved minimal Admin assignments and 12 reports.
-
-The source archive is not changed or included in the deployment manifest.
-Existing sfdx-project.json and packageDirectories are not replaced.
-
-## Immediate next step
-
-From the repository root, run:
+## Install (about 2 minutes for configuration, plus the data load)
 
 ```bash
-bash demo-types/construction/scripts/validate.sh
+sf org login web --alias <org-alias>                                   # once per org
+bash demo-types/construction/scripts/install.sh <org-alias>            # validate, deploy, permissions, data
 ```
 
-This uses `sf project deploy start --dry-run` with the explicit kit manifest and
-build-sdo alias. It saves console output to logs/validation.txt. Salesforce's
-successful server-side validation is still required; local XML/reference checks
-are not an org validation.
+Then, once per org: on the Opportunities tab, switch to **Construction Opportunities** and pin it.
+Maps is optional: see `maps-setup.md`. The demo walkthrough is in `demo-script.md`.
 
-If the command is still running when its wait period expires, use the job ID
-with `sf project deploy report --target-org build-sdo --job-id JOB_ID --wait 20`.
-Do not repeatedly resubmit the same job.
+## What the org needs
 
-## After validation succeeds and the result is reviewed
+- A Salesforce SDO (Quotes enabled; the Quote setup in this kit uses the SDO's Revenue Cloud Quote components).
+- Salesforce CLI and Node.js on the computer running the install (see `docs/process.md`).
 
-```bash
-bash demo-types/construction/scripts/deploy.sh --apply
-```
+## What's included
 
-This applies metadata and assigns Construction_Access_RPDemo to the authenticated
-build-sdo user. The script does not load records, commit files, push to GitHub,
-change the default CLI org, or apply destructive changes. A minimal Admin profile
-is included because that was explicitly approved; this is not a promise that all
-profile deployments are harmless.
+| Area | Components |
+|---|---|
+| Opportunity | Construction record type, sales process and Path; fields for intake and bidding, team planning, outcome and handoff; layout, record page and compact layout |
+| Account / Contact | Construction record types, Organization Type and Construction Role fields, layouts, record pages, Account compact layout |
+| Quote | Quote record page, layout, compact layout and status values (SDO components, captured as curated) |
+| Home and reporting | Construction Home page, Construction Pipeline Review dashboard, 12 reports, Construction list views |
+| Picklists | Construction stages and lead sources added alongside the SDO's own values; contact roles (Owner Representative, Architect, Engineer, Bidder, Awarded Bidder) |
+| Access | Construction Access permission set; Construction record types default for System Administrators |
+| Demo data | 99 accounts, 416 contacts, 206 opportunities, 230 contact roles, 389 tasks, 85 events. Dates are relative to load day. Demo company: Keystone Ridge Construction |
 
-## Before committing
+## Known limits
 
-Review `git diff` and `git status`. Stage the foundation and Construction files
-only; do not include authentication files or an unrestricted org/profile export.
-No automatic git commit or push is performed by these scripts.
+- Built for SDOs and the System Administrator profile. The Account header uses an SDO field (Days Since Activity), and
+  the Quote pieces are the SDO's own components, so this kit is not meant for non-SDO orgs.
+- The Quote layout, compact layout and status values are org-wide (Quote has no Construction record type), so
+  installing this kit changes Quote for the whole org.
+- Not included on purpose: the automated new-project intake notification (to be rebuilt generically), Easy Gantt
+  team schedule (in the Camosy archive), Maps layers (manual, `maps-setup.md`).
 
-## Baseline behavior
+## Maintaining the kit
 
-All six current build-sdo stage definitions are preserved, including colors,
-probabilities and forecasting properties. Seven construction stages are added.
-Construction's nine-stage business process uses the archived order. Both the
-original SDO order and the Construction order are preserved in the merged list.
-Qualification remains at 20% (the archive has 30%); it is not overwritten.
-All ten existing Lead Sources are preserved; seven archived values are added.
-See BASELINE_MERGE.json and baseline/build-sdo for the supplied snapshot.
-
-## Naming and access
-
-Custom demo fields use `_RPDemo__c` and labels end with `(RPDemo)`.
-Foundation keys retain the existing repository convention `RPDemo_Key__c`.
-Construction_RPDemo is the developer name of each of the three record types.
-The permission set is Construction_Access_RPDemo. No shared permission set.
-App record-page assignments target Admin and the new record types, inside the
-new Construction app. No org-wide record-page or default-record-type change.
-
-## Remaining agreed steps
-
-After the first metadata deployment: load the portable dataset with SFDMU;
-curate the demo in build-sdo; rebuild the dashboard from the reports/screenshots;
-retrieve the selected finished metadata and export curated data; review and
-commit/push the changes; test reusability in the second compatible fresh SDO.
-Seed CSVs, an SFDMU load configuration and a completed dashboard are NOT supplied
-in this metadata-only delivery. The preserved source data remains in archive/camosy/data.
-
-See CURATION_NOTES.md for retained source-report issues and MANUAL_STEPS.md for
-feature checks and UI verification. No additional business scope is introduced.
+- Curate in the build SDO, then `bash demo-types/construction/scripts/capture.sh` and commit.
+- Anything new you create must be added to `manifest/package.xml` before it can be captured.
+- Reset demo data: `node demo-types/construction/data/load.js <org-alias> --reset`, then load again.

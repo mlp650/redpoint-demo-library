@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <columns>
         <field>OPPORTUNITY_NAME</field>
@@ -47,6 +47,10 @@
     <params>
         <name>open</name>
         <value>all</value>
+    </params>
+    <params>
+        <name>probability</name>
+        <value>&gt;0</value>
     </params>
     <params>
         <name>co</name>

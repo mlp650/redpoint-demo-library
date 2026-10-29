@@ -1,38 +1,26 @@
-\# RedPoint Demo Library
+# RedPoint Demo Library
 
+Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs into an SDO with one command.
 
+## Catalog
 
-Reusable Salesforce demo types for RedPoint pre-sales. Each demo type can be stood up in an SDO from the files in this repo.
+| Demo type | What it shows | Inspired by | Status |
+|---|---|---|---|
+| Construction | Project intake from Dodge/ConstructConnect, go/no-go and bidding, award and Procore handoff, PM and superintendent team planning, pipeline dashboard | Camosy, IET | Built; fresh-SDO test pending |
+| Logistics | Lead pool, spot quotes, RFPs, TMS order and margin history | Max Trans | Not started |
+| Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc | Not started |
+| Commercial Services | Building-centric selling, lease triggers, Closed Won to Work Order in FSL | ExServ | Not started |
 
+## Install a demo type
 
+```bash
+sf org login web --alias <org-alias>
+bash demo-types/<type>/scripts/install.sh <org-alias>
+```
 
-\## Catalog
+## Folders
 
-
-
-| Demo type | What it shows | Inspired by |
-
-|---|---|---|
-
-| Construction | Pursuit tracking from project intake through award and handoff, plus PM and Superintendent team planning | Camosy, IET |
-
-| Logistics | Lead pool, spot quotes, RFPs, TMS order and margin history | Max Trans |
-
-| Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc |
-
-| Commercial Services | Building-centric selling, lease triggers, Closed Won to Work Order in FSL | ExServ |
-
-
-
-\## Folders
-
-
-
-\- docs/ - conventions, roadmap, how to stand up a demo
-
-\- foundation/ - the RPDemo Key fields and the RPDemo Access permission set, deployed before any demo type
-
-\- demo-types/ - one folder per demo type
-
-\- archive/ - past client demos exactly as built, never edited
-
+- `docs/` - the process, conventions and lessons learned (`docs/process.md`)
+- `foundation/` - the RPDemo Key fields every demo type uses
+- `demo-types/` - one folder per demo type, each with its own README and demo script
+- `archive/` - past client demos exactly as built, never edited

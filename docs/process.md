@@ -1,0 +1,48 @@
+# Building a demo type: the process
+
+Proven on Construction (Oct 2026). Follow it for every new demo type.
+
+## One-time setup per computer
+
+- Git Bash, the Salesforce CLI (`sf --version`) and Node.js (`node --version`). If `node` isn't found, install the
+  LTS version from nodejs.org and reopen Git Bash.
+- The repo cloned to `~/redpoint-demo-library`.
+- Orgs connected with `sf org login web --alias <alias>`. If an org's old address stops resolving, log in again
+  without `--instance-url` and let Salesforce find it from the username.
+
+## The steps
+
+1. **Snapshot the source org** with the shared snapshot manifest, and compare it against the vanilla SDO snapshot.
+   Identical = came with the SDO; only in the source = built by us; different = modified by us.
+2. **Archive** the demo as built (`archive/<demo>`): configuration by named manifest, plus a data export.
+3. **Decide the scope:** keep/cut list for the demo type. No client names, no client-specific automation.
+4. **Build the demo-type files** in `demo-types/<type>`, following the conventions (`RPDemo` after the name in API
+   names, plain labels, Opportunity stays Opportunity, stages and picklists add-only).
+5. **Validate and deploy to the build SDO** with the installer. Fix what the dry run reports.
+6. **Load the data** (dates relative to load day, keys instead of Ids).
+7. **Curate in the build SDO**, then capture with `scripts/capture.sh`. Anything new goes into the manifest first.
+8. **Test in a fresh SDO:** one install command, walk the demo script, time it. Anything that needs a manual fix
+   goes back into the kit.
+9. **Document:** README (story, inspired by, what the org needs), demo script, maps notes, catalog row.
+
+## Snags we hit, and the fixes
+
+| Snag | Fix |
+|---|---|
+| Git Bash: `>` or `<` inside a command argument is treated as a file redirect by Windows | Put SOQL in a file and use `--file`. Never type placeholders like `<name>` into commands. |
+| Pasted block's last line doesn't run | Press Enter once more after every paste. |
+| `fetch failed` during a long retrieve | A dropped connection. Delete the partial folder and rerun. |
+| Wildcard `CustomObject: *` misses Account, Opportunity and other standard objects | Name standard objects explicitly in manifests. |
+| Reports/dashboards in private folders can't be retrieved | Save them in a shared folder first. One old Camosy dashboard never retrieved at all; rebuild instead. |
+| Folder internal names differ from labels (`ConstructionDashboards`, not `Construction_Dashboards`) | Query the Folder object for DeveloperName. |
+| Dashboards store the running user's login | The installer swaps in the target org's user automatically. |
+| The installer's temporary backup inside a package folder broke the deploy | Keep temporary files outside `demo-types/` and `foundation/`. |
+| Bulk loads: Windows needs CRLF line endings | The loader writes the right line endings per platform. |
+| Some SDOs have state/country picklists, some don't | The loader adapts columns to whatever fields the org has. |
+| Activity fields need permissions on Task and Event separately | Grant `Task.X` and `Event.X` in the permission set. |
+| Browser renames repeat downloads (`load (1).js`) | Give each delivered file a unique name, or copy the newest match. |
+| `validate.sh` reported failure on a successful dry run | Judge success by `Status: Succeeded` in the output, not the exit code. |
+| Retrieved Admin profile includes every system permission and login IP range | `capture.sh` trims it to layout assignments and record type defaults. Never deploy a full profile. |
+| "(RPDemo)" ended up in field labels | Suffix goes in API names only; labels stay plain. |
+| Highlights Panel looks empty in App Builder | Normal. Its fields come from the compact layout, so give each demo type its own compact layout. |
+| Deactivating a picklist value leaves it in report filters and data | Clean the reports and remap the data in the same change. |

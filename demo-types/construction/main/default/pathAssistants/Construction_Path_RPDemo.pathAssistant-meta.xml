@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
     <active>true</active>
     <entityName>Opportunity</entityName>
@@ -46,10 +46,6 @@
         <fieldNames>Bid_Due_Date_RPDemo__c</fieldNames>
         <info>&lt;p&gt;Attach the RFP and other relevant source documents, confirm the bid due date, and capture any important requirements or updates. Salesforce remains the central record for the opportunity.&lt;/p&gt;</info>
         <picklistValueName>RFP Received</picklistValueName>
-    </pathAssistantSteps>
-    <pathAssistantSteps>
-        <info>&lt;p&gt;Track interview preparation and meetings through Tasks and Events, and keep the relevant contacts and relationship context connected to the opportunity. After the selection decision, move the opportunity to Awarded or Closed Lost.&lt;/p&gt;</info>
-        <picklistValueName>Shortlisted/Interview</picklistValueName>
     </pathAssistantSteps>
     <recordTypeName>Construction_RPDemo</recordTypeName>
 </PathAssistant>

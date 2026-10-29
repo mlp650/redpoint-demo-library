@@ -1,8 +1,8 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Procore_Status_RPDemo__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(ISPICKVAL(StageName, "Awarded"), "🟢 Sent to Procore", "⚪ Not Sent")</formula>
+    <formula>IF(ISPICKVAL(StageName, &quot;Awarded&quot;), &quot;🟢 Sent to Procore&quot;, &quot;⚪ Not Sent&quot;)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Procore Status</label>
     <required>false</required>
