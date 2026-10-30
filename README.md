@@ -22,11 +22,12 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 
 ```bash
 sf org login web --alias <org-alias>
-bash demo-types/<type>/scripts/install.sh <org-alias>
+bash scripts/install.sh demo-types/<type> <org-alias>
 ```
 
 ## Folders
 
+- `scripts/` - the shared installer, capture script and data loader, used by every demo folder
 - `docs/` - `process.md` (how a demo type is built, snags and fixes, archive restore checklist) and `conventions.md`
 - `foundation/` - the RPDemo Key fields every demo type uses
 - `demo-types/` - one folder per demo type, each with its own README, demo script and installer

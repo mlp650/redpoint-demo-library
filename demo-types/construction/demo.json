@@ -1,0 +1,9 @@
+{
+  "name": "Construction demo",
+  "buildOrg": "build-sdo",
+  "permissionSets": ["Construction_Access_RPDemo"],
+  "postInstall": [
+    "Opportunities tab: switch to 'Construction Opportunities' and pin it.",
+    "Maps (optional): follow demo-types/construction/maps-setup.md."
+  ]
+}

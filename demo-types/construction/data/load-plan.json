@@ -1,0 +1,16 @@
+{
+  "keyPrefix": "construction-",
+  "steps": [
+    { "file": "01_Account.csv", "object": "Account", "mode": "upsert", "recordType": "Construction_RPDemo" },
+    { "file": "02_Contact.csv", "object": "Contact", "mode": "upsert", "recordType": "Construction_RPDemo" },
+    { "file": "03_Opportunity.csv", "object": "Opportunity", "mode": "upsert", "recordType": "Construction_RPDemo" },
+    { "file": "04_OpportunityContactRole.csv", "object": "OpportunityContactRole", "mode": "replace",
+      "replaceWhere": "Opportunity.RPDemo_Key__c LIKE '{prefix}%'", "blankUnknownPicklists": ["Role"] },
+    { "file": "05_Task.csv", "object": "Task", "mode": "replace" },
+    { "file": "06_Event.csv", "object": "Event", "mode": "replace" }
+  ],
+  "check": [
+    { "label": "Hero opportunity", "file": "03_Opportunity.csv", "match": { "Name": "Village Hall Renovation" },
+      "fields": ["CloseDate", "Construction_Start_RPDemo__c"] }
+  ]
+}

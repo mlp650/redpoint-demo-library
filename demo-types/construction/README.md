@@ -11,7 +11,7 @@ skeleton). The as-built Camosy demo lives in `archive/camosy`. This kit is the g
 
 ```bash
 sf org login web --alias <org-alias>                                   # once per org
-bash demo-types/construction/scripts/install.sh <org-alias>            # validate, deploy, permissions, data
+bash scripts/install.sh demo-types/construction <org-alias>  # validate, deploy, permissions, data
 ```
 
 Then, once per org: on the Opportunities tab, switch to **Construction Opportunities** and pin it.
@@ -45,6 +45,6 @@ Maps is optional: see `maps-setup.md`. The demo walkthrough is in `demo-script.m
 
 ## Maintaining the kit
 
-- Curate in the build SDO, then `bash demo-types/construction/scripts/capture.sh` and commit.
+- Curate in the build SDO, then `bash scripts/capture.sh demo-types/construction` and commit.
 - Anything new you create must be added to `manifest/package.xml` before it can be captured.
-- Reset demo data: `node demo-types/construction/data/load.js <org-alias> --reset`, then load again.
+- Reset demo data: `node scripts/load.js demo-types/construction <org-alias> --reset`, then load again.

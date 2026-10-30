@@ -20,7 +20,7 @@ Proven on Construction (Oct 2026). Follow it for every new demo type.
    names, plain labels, Opportunity stays Opportunity, stages and picklists add-only).
 5. **Validate and deploy to the build SDO** with the installer. Fix what the dry run reports.
 6. **Load the data** (dates relative to load day, keys instead of Ids).
-7. **Curate in the build SDO**, then capture with `scripts/capture.sh`. Anything new goes into the manifest first.
+7. **Curate in the build SDO**, then capture with `bash scripts/capture.sh <demo-folder>`. Anything new goes into the manifest first.
 8. **Test in a fresh SDO:** one install command, walk the demo script, time it. Anything that needs a manual fix
    goes back into the kit.
 9. **Document:** README (story, inspired by, what the org needs), demo script, maps notes, catalog row.
@@ -75,3 +75,25 @@ Save the result as `archive/<demo>/restorable` with a `restore.sh`. The as-built
 | A deploy went to the wrong org | Read the "Target Org" / "installing as" username line before trusting any result |
 | Bulk loads reported "sent" while every record failed | Loaders print ok/failed counts and Salesforce's error per record |
 | A repeat download got saved under a new name and the old file was used | Check with `ls -lt ~/Downloads/<name>*` before copying |
+
+## Shared scripts (Oct 30)
+
+One installer, capture script and loader serve every demo folder. Each folder supplies its own settings:
+
+| File | Holds |
+|---|---|
+| `demo.json` | Display name, build org, permission sets to assign, post-install clicks |
+| `manifest/package.xml` | Everything the installer deploys and `capture.sh` retrieves |
+| `data/load-plan.json` | Key prefix, load order, record type per step, user aliases, offline checks |
+
+```bash
+bash scripts/install.sh <demo-folder> <org-alias> [--skip-data]
+bash scripts/capture.sh <demo-folder> [org-alias]
+node scripts/load.js <demo-folder> <org-alias> [--check | --reset]
+```
+
+Data file conventions the loader understands: `Field@Object` columns hold RPDemo keys; `WhatId@` holds `Object:key`;
+`RecordTypeId@RecordType` holds a record type developer name per row; `OwnerId@User` holds a user alias mapped to a
+user's name in `load-plan.json` (anyone not found falls back to the user running the load);
+`Pricebook2Id@Pricebook2` accepts `STANDARD`. `--check` runs offline and reports duplicate keys and keys that point
+at nothing. Temporary files, logs and the dashboard backup go to `.tmp/` at the repo root, never inside a package folder.

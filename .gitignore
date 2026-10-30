@@ -2,3 +2,4 @@
 .sfdx/
 .localdevserver/
 node_modules/.install-backup/
+.tmp/
