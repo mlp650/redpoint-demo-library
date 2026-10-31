@@ -1,0 +1,11 @@
+{
+  "name": "MFG Chemical demo",
+  "buildOrg": "mfg-sdo",
+  "permissionSets": [
+    "MFG_Chemical_Access_RPDemo"
+  ],
+  "postInstall": [
+    "Lead field mapping: Setup > Object Manager > Lead > Fields & Relationships > Map Lead Fields: Product Interest -> Requested Product.",
+    "Maps: follow prospects/mfg-chemical/maps-setup.md (written during curation)."
+  ]
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFG_Contact_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>MFG_Contact_RPDemo</compactLayoutAssignment>
+    <description>People at MFG customers.</description>
+    <label>MFG Contact</label>
+    <picklistValues>
+        <picklist>Customer_Role_RPDemo__c</picklist>
+        <values>
+            <fullName>Purchasing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plant Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quality and Lab</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accounts Payable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFG_Quality_Lab_Contacts_RPDemo</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CONTACT.TITLE</columns>
+    <columns>Customer_Role_RPDemo__c</columns>
+    <columns>CONTACT.PHONE1</columns>
+    <columns>CONTACT.EMAIL</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CONTACT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contact.MFG_Contact_RPDemo</value>
+    </filters>
+    <filters>
+        <field>Customer_Role_RPDemo__c</field>
+        <operation>equals</operation>
+        <value>Quality and Lab</value>
+    </filters>
+    <label>MFG Chemical – Quality and Lab Contacts</label>
+</ListView>

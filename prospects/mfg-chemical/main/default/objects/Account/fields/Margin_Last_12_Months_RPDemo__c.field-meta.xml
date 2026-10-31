@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Margin_Last_12_Months_RPDemo__c</fullName>
+    <formula>Chempax_Margin_12_Mo_RPDemo__c + Sage_Margin_12_Mo_RPDemo__c + NetSuite_Margin_12_Mo_RPDemo__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Margin, 12 Mo</label>
+    <precision>18</precision>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

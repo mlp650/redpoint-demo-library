@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Divisions_RPDemo__c</fullName>
+    <formula>SUBSTITUTE(TRIM(IF(ISBLANK(Chempax_Last_Order_RPDemo__c), "", "MFG ") &amp; IF(ISBLANK(Sage_Last_Order_RPDemo__c), "", "HPP ") &amp; IF(ISBLANK(NetSuite_Last_Order_RPDemo__c), "", "NetSuite")), " ", ", ")</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Divisions</label>
+    <type>Text</type>
+</CustomField>

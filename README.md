@@ -31,4 +31,6 @@ bash scripts/install.sh demo-types/<type> <org-alias>
 - `docs/` - `process.md` (how a demo type is built, snags and fixes, archive restore checklist) and `conventions.md`
 - `foundation/` - the RPDemo Key fields every demo type uses
 - `demo-types/` - one folder per demo type, each with its own README, demo script and installer
+- `prospects/` - demos built for a specific prospect (their name and language stay in), harvested into demo types afterwards
+- `tools/` - generators used to build demo files; the seed of the shared demo-builder skill
 - `archive/` - past client demos exactly as built, plus restorable copies where they exist

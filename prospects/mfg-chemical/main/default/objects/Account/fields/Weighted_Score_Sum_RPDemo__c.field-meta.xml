@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Weighted_Score_Sum_RPDemo__c</fullName>
+    <label>Weighted Score Sum</label>
+    <summarizedField>Customer_Product_RPDemo__c.Weighted_Score_RPDemo__c</summarizedField>
+    <summaryForeignKey>Customer_Product_RPDemo__c.Account_RPDemo__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <type>Summary</type>
+</CustomField>

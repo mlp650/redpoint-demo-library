@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFG_Product_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>MFG_Product_RPDemo</compactLayoutAssignment>
+    <description>MFG Chemical products sold by the lb.</description>
+    <label>MFG Product</label>
+    <picklistValues>
+        <picklist>Division_RPDemo__c</picklist>
+        <values>
+            <fullName>MFG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HPP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetSuite Integration</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Category_RPDemo__c</picklist>
+        <values>
+            <fullName>Textile Auxiliaries</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surfactants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispersants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coatings and Finishes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Specialty Additives</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Unit_of_Measure_RPDemo__c</picklist>
+        <values>
+            <fullName>lb</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -153,7 +153,7 @@ function bulk(kind, obj, records, cols) {
   let failed = null; let jobId = null;
   try {
     const j = JSON.parse(out);
-    failed = j.result?.jobInfo?.numberRecordsFailed ?? j.result?.numberRecordsFailed ?? null;
+    failed = j.result?.jobInfo?.numberRecordsFailed ?? j.result?.numberRecordsFailed ?? j.result?.failedRecords ?? j.result?.numberFailedRecords ?? null;
     jobId = j.result?.jobInfo?.id ?? j.result?.jobId ?? j.result?.id ?? null;
     if (j.status && j.status !== 0) console.log(`   ! ${obj} ${kind}: ${j.message || 'see message above'}`);
   } catch { /* fall through */ }

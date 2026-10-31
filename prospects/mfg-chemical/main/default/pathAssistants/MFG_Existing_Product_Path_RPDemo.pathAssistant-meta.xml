@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>MFG Existing Product (RPDemo)</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Customer_Product_RPDemo__c</fieldNames>
+        <fieldNames>Estimated_Annual_Volume_Lbs_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;Link the customer product so its price, margin and trend are on hand.&lt;/p&gt;</info>
+        <picklistValueName>Qualified</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <info>&lt;p&gt;Quote per lb against the last price paid and the target margin.&lt;/p&gt;</info>
+        <picklistValueName>Commercial Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Outcome_Reason_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;Record why it was lost.&lt;/p&gt;</info>
+        <picklistValueName>Closed Lost</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Existing_Product_RPDemo</recordTypeName>
+</PathAssistant>

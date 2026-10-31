@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>MFG New Product (RPDemo)</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Requested_Product_RPDemo__c</fieldNames>
+        <fieldNames>Estimated_Annual_Volume_Lbs_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;Capture what the customer is asking for and the volume they expect.&lt;/p&gt;</info>
+        <picklistValueName>Qualified</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Feasibility_Status_RPDemo__c</fieldNames>
+        <fieldNames>Feasibility_Submitted_Date_RPDemo__c</fieldNames>
+        <fieldNames>Lab_Review_Notes_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;Send the request to the lab with a review task. The lab records its answer here.&lt;/p&gt;</info>
+        <picklistValueName>Feasibility Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Feasibility_Decision_Date_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;The lab approved it. Track the sample and the customer trial.&lt;/p&gt;</info>
+        <picklistValueName>Sample / Evaluation</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <info>&lt;p&gt;Price it per lb against the target margin and send the quote.&lt;/p&gt;</info>
+        <picklistValueName>Commercial Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Outcome_Reason_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;Record why it was lost, including a lab decline.&lt;/p&gt;</info>
+        <picklistValueName>Closed Lost</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>New_Product_RPDemo</recordTypeName>
+</PathAssistant>

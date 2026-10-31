@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volume_Trend_RPDemo__c</fullName>
+    <formula>IF(Lbs_Prior_12_Months_RPDemo__c &gt; 0, (Lbs_Last_12_Months_RPDemo__c - Lbs_Prior_12_Months_RPDemo__c) / Lbs_Prior_12_Months_RPDemo__c, NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Volume Trend</label>
+    <precision>18</precision>
+    <scale>1</scale>
+    <type>Percent</type>
+</CustomField>

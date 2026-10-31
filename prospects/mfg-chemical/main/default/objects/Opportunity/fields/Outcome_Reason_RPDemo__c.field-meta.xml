@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Reason_RPDemo__c</fullName>
+    <label>Loss Reason</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>Price</fullName><default>false</default><label>Price</label></value><value><fullName>Feasibility Declined</fullName><default>false</default><label>Feasibility Declined</label></value><value><fullName>Competitor</fullName><default>false</default><label>Competitor</label></value><value><fullName>No Decision</fullName><default>false</default><label>No Decision</label></value></valueSetDefinition></valueSet>
+</CustomField>

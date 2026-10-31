@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Role_RPDemo__c</fullName>
+    <label>Customer Role</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>Purchasing</fullName><default>false</default><label>Purchasing</label></value><value><fullName>Plant Manager</fullName><default>false</default><label>Plant Manager</label></value><value><fullName>Quality and Lab</fullName><default>false</default><label>Quality and Lab</label></value><value><fullName>Accounts Payable</fullName><default>false</default><label>Accounts Payable</label></value><value><fullName>Executive</fullName><default>false</default><label>Executive</label></value></valueSetDefinition></valueSet>
+</CustomField>

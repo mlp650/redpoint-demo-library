@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>MFG Lead (RPDemo)</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>LeadSource</fieldNames>
+        <fieldNames>Division_of_Interest_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;New prospect. ZoomInfo fills in the company profile.&lt;/p&gt;</info>
+        <picklistValueName>New</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Product_Interest_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;Capture what they need. It becomes the requested product on conversion.&lt;/p&gt;</info>
+        <picklistValueName>Working</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>MFG_Lead_RPDemo</recordTypeName>
+</PathAssistant>

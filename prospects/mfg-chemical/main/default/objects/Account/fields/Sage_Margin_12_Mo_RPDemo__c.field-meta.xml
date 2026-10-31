@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sage_Margin_12_Mo_RPDemo__c</fullName>
+    <label>Sage Margin, 12 Mo</label>
+    <summarizedField>Customer_Product_RPDemo__c.Margin_Last_12_Months_RPDemo__c</summarizedField>
+    <summaryFilterItems><field>Customer_Product_RPDemo__c.ERP_Source_RPDemo__c</field><operation>equals</operation><value>Sage</value></summaryFilterItems>
+    <summaryForeignKey>Customer_Product_RPDemo__c.Account_RPDemo__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <type>Summary</type>
+</CustomField>

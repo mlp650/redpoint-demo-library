@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue><fullName>MFG</fullName><default>false</default><label>MFG</label></customValue>
+    <customValue><fullName>HPP</fullName><default>false</default><label>HPP</label></customValue>
+    <customValue><fullName>NetSuite Integration</fullName><default>false</default><label>NetSuite Integration</label></customValue>
+    <masterLabel>Division (RPDemo)</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

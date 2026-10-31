@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>Account-MFG Customer %28RPDemo%29</layout>
+        <recordType>Account.MFG_Customer_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Contact-MFG Contact %28RPDemo%29</layout>
+        <recordType>Contact.MFG_Contact_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Customer_Product_RPDemo__c-Customer Product Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Lead-MFG Lead %28RPDemo%29</layout>
+        <recordType>Lead.MFG_Lead_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Opportunity-MFG Existing Product %28RPDemo%29</layout>
+        <recordType>Opportunity.Existing_Product_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Opportunity-MFG New Product %28RPDemo%29</layout>
+        <recordType>Opportunity.New_Product_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Product2-MFG Product %28RPDemo%29</layout>
+        <recordType>Product2.MFG_Product_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Purchase_History_RPDemo__c-Purchase History Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Quote-MFG Quote %28RPDemo%29</layout>
+        <recordType>Quote.MFG_Quote_RPDemo</recordType>
+    </layoutAssignments>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Account.MFG_Customer_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Contact.MFG_Contact_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Lead.MFG_Lead_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Opportunity.New_Product_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.Existing_Product_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Quote.MFG_Quote_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Product2.MFG_Product_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.Business_Account</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.SDO_Account_Partner</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.SDO_Account_Simple</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Contact.SDO_Contact</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Contact.SDO_Partner_Contact</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Lead.Lead_Partner_Application</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Lead.SDO_Lead_DealRegistration</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Lead.SDO_Lead_Default</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.ChannelPartner</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.SimpleOpportunity</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+</Profile>

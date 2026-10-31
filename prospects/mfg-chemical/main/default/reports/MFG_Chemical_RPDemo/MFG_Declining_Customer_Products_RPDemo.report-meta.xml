@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <columns>
+        <field>Customer_Product_RPDemo__c$Account_RPDemo__c</field>
+    </columns>
+    <columns>
+        <field>Customer_Product_RPDemo__c$ERP_Source_RPDemo__c</field>
+    </columns>
+    <columns>
+        <field>Customer_Product_RPDemo__c$Trend_RPDemo__c</field>
+    </columns>
+    <columns>
+        <field>Customer_Product_RPDemo__c$Volume_Trend_RPDemo__c</field>
+    </columns>
+    <columns>
+        <field>Customer_Product_RPDemo__c$Lbs_Last_12_Months_RPDemo__c</field>
+    </columns>
+    <columns>
+        <field>Customer_Product_RPDemo__c$Lbs_Prior_12_Months_RPDemo__c</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>Customer_Product_RPDemo__c$Volume_Trend_RPDemo__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>lessThan</operator>
+            <value>0</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Customer_Product_RPDemo__c$Name</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Declining Customer Products</name>
+    <reportType>MFG_Customer_Products_RPDemo__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Customer_Product_RPDemo__c$Last_Order_Date_RPDemo__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFG_Customer_RPDemo</fullName>
+    <fields>Name</fields>
+    <fields>OwnerId</fields>
+    <fields>Customer_Grade_RPDemo__c</fields>
+    <fields>Last_Order_Date_RPDemo__c</fields>
+    <fields>Divisions_RPDemo__c</fields>
+    <fields>Phone</fields>
+    <label>MFG (RPDemo)</label>
+</CompactLayout>
