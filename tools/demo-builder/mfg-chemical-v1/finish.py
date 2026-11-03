@@ -1,6 +1,10 @@
 from lib import *
 import objects, ui2, pages, analytics, json
 from lib import MANIFEST
+import shutil, os as _os
+for comp in sorted(_os.listdir('/home/claude/gen/lwc')):
+    shutil.copytree(f'/home/claude/gen/lwc/{comp}', f'{OUT}/prospects/mfg-chemical/main/default/lwc/{comp}')
+    MANIFEST.setdefault('LightningComponentBundle', set()).add(comp)
 t = ''.join(f'    <types>\n' + ''.join(f'        <members>{esc(m)}</members>\n' for m in sorted(MANIFEST[k])) + f'        <name>{k}</name>\n    </types>\n' for k in sorted(MANIFEST))
 write('prospects/mfg-chemical/manifest/package.xml', f'{HDR}<Package {NS}>\n{t}    <version>68.0</version>\n</Package>\n')
 write('prospects/mfg-chemical/demo.json', json.dumps({

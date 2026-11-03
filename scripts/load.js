@@ -87,7 +87,7 @@ function offlineCheck() {
       const obj = col.split('@')[1];
       if (['RecordType', 'User', 'Pricebook2'].includes(obj) && !keysByObject[obj]) continue;
       const broken = s.rows.filter(r => {
-        const v = r[col]; if (!v) return false;
+        const v = r[col]; if (!v || (obj === 'Pricebook2' && v === 'STANDARD')) return false;
         if (!obj) { const [o, k] = v.split(':'); return !(keysByObject[o] && keysByObject[o].has(k)); }
         return !(keysByObject[obj] && keysByObject[obj].has(v));
       });
@@ -155,7 +155,13 @@ function bulk(kind, obj, records, cols) {
     const j = JSON.parse(out);
     failed = j.result?.jobInfo?.numberRecordsFailed ?? j.result?.numberRecordsFailed ?? j.result?.failedRecords ?? j.result?.numberFailedRecords ?? null;
     jobId = j.result?.jobInfo?.id ?? j.result?.jobId ?? j.result?.id ?? null;
-    if (j.status && j.status !== 0) console.log(`   ! ${obj} ${kind}: ${j.message || 'see message above'}`);
+    if (j.status && j.status !== 0) {
+      // A partly failed job comes back as an error: pull the failed count and job id out of it.
+      const m = /failed to process (\d+) records?/i.exec(j.message || '');
+      if (m) failed = Number(m[1]);
+      jobId = jobId || j.data?.jobId || j.data?.id || (/(750[A-Za-z0-9]{12,15})/.exec(out) || [])[1] || null;
+      if (!m) console.log(`   ! ${obj} ${kind}: ${j.message || 'see message above'}`);
+    }
   } catch { /* fall through */ }
   const ok = failed == null ? '?' : records.length - Number(failed);
   console.log(`   ${kind.padEnd(6)} ${obj.padEnd(26)} ${records.length} sent, ${ok} ok${failed ? `, ${failed} FAILED` : ''}`);
@@ -166,14 +172,71 @@ function deleteWhere(obj, filter) {
   if (ids.length) bulk('delete', obj, ids, ['Id']);
 }
 
+// ---------- notes (ContentNote) through the REST API ----------
+let auth = null;
+function getAuth() {
+  if (!auth) {
+    // The CLI only reveals the session token with --verbose.
+    const r = JSON.parse(sf('org display --verbose')).result;
+    auth = { token: r.accessToken, url: r.instanceUrl };
+    if (!auth.token || !auth.url) die('could not read the session for the REST API (sf org display --verbose)');
+  }
+  return auth;
+}
+async function rest(method, pathPart, body) {
+  if (typeof fetch !== 'function') die('this Node.js is too old for notes (needs version 18 or later)');
+  const { token, url } = getAuth();
+  const res = await fetch(`${url}/services/data/v62.0${pathPart}`, { method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const text = await res.text();
+  if (!res.ok) die(`REST ${method} ${pathPart} failed: ${res.status} ${text.slice(0, 300)}`);
+  return text ? JSON.parse(text) : null;
+}
+const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
+function linkedNoteIds(entityIds) {
+  const ids = new Set();
+  for (const c of chunk([...new Set(entityIds)], 100)) {
+    for (const r of query(`SELECT ContentDocumentId FROM ContentDocumentLink WHERE LinkedEntityId IN ('${c.join("','")}') AND ContentDocument.FileType = 'SNOTE'`)) ids.add(r.ContentDocumentId);
+  }
+  return [...ids];
+}
+async function deleteDocs(ids) {
+  for (const c of chunk(ids, 200)) await rest('DELETE', `/composite/sobjects?ids=${c.join(',')}&allOrNone=false`);
+}
+const htmlEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+async function loadNotes(s, rows) {
+  const links = rows.map(r => r.LinkedEntityId).filter(Boolean);
+  const old = linkedNoteIds(links);
+  if (old.length) { await deleteDocs(old); console.log(`   delete ContentNote                ${old.length} sent`); }
+  let ok = 0; let failed = 0;
+  for (const c of chunk(rows.filter(r => r.LinkedEntityId), 200)) {
+    const made = await rest('POST', '/composite/sobjects', { allOrNone: false, records: c.map(r => ({ attributes: { type: 'ContentNote' }, Title: r.Title,
+      Content: Buffer.from(`<p>${htmlEsc(r.Body)}</p>`).toString('base64') })) });
+    const linksToMake = [];
+    made.forEach((m, i) => { if (m.success) linksToMake.push({ attributes: { type: 'ContentDocumentLink' }, ContentDocumentId: m.id, LinkedEntityId: c[i].LinkedEntityId, ShareType: 'I', Visibility: 'AllUsers' }); else failed++; });
+    const linked = await rest('POST', '/composite/sobjects', { allOrNone: false, records: linksToMake });
+    linked.forEach(l => { if (l.success) ok++; else { failed++; if (failed < 4) console.log(`     ${JSON.stringify(l.errors).slice(0, 200)}`); } });
+  }
+  console.log(`   insert ContentNote                ${rows.length} sent, ${ok} ok${failed ? `, ${failed} FAILED` : ''}`);
+  s.noteLinks = links;
+}
+
 if (MODE === '--reset') {
   console.log(`Deleting ${FOLDER_ARG} demo records from ${ORG}...`);
-  for (const s of [...steps].reverse()) deleteWhere(s.object, where(s));
-  console.log('Reset complete.');
-  process.exit(0);
+  (async () => {
+    for (const s of [...steps].reverse()) {
+      if (s.mode === 'notes') {
+        const accts = query(`SELECT Id FROM Account WHERE RPDemo_Key__c LIKE '${PREFIX}%'`).map(r => r.Id);
+        const ids = linkedNoteIds(accts); if (ids.length) await deleteDocs(ids);
+        console.log(`   delete ContentNote                ${ids.length} sent`);
+      } else deleteWhere(s.object, where(s));
+    }
+    console.log('Reset complete.');
+    process.exit(0);
+  })().catch(e => die(e.stack || String(e)));
 }
 
 // ---------- load ----------
+(async () => {
 console.log(`Loading ${FOLDER_ARG} demo data into ${ORG}...`);
 
 // Record types by developer name: a step-wide default ("recordType") or per row ("RecordTypeId@RecordType").
@@ -259,10 +322,19 @@ function guardPicklists(obj, rows, fields) {
 
 for (const s of steps) {
   if (!s.rows.length) continue;
+  if (s.mode === 'notes') { await loadNotes(s, resolve(s)); continue; }
   const rows = guardPicklists(s.object, adapt(s.object, resolve(s)), s.blankUnknownPicklists);
   const cols = Object.keys(rows[0]);
   if (s.mode === 'upsert') {
-    bulk('upsert', s.object, rows, cols);
+    // Fields like a quote's opportunity or a master-detail parent can be set on create but not changed,
+    // so rows that already exist (a rerun) go in a second job without them.
+    const existing = keyMap(s.object);
+    const locked = new Set(describe(s.object).filter(f => f.createable && !f.updateable).map(f => f.name));
+    const fresh = rows.filter(r => !existing[r.RPDemo_Key__c]);
+    const old = rows.filter(r => existing[r.RPDemo_Key__c]);
+    bulk('upsert', s.object, fresh, cols);
+    const updCols = cols.filter(c => !locked.has(c));
+    bulk('upsert', s.object, old.map(r => Object.fromEntries(updCols.map(c => [c, r[c]]))), updCols);
     maps[s.object] = keyMap(s.object);
   } else if (s.mode === 'replace') {
     deleteWhere(s.object, where(s));
@@ -274,9 +346,10 @@ if (unresolved) console.log(`   note: ${unresolved} lookups could not be resolve
 console.log('\nVerification (records in the org for this demo):');
 let mismatch = 0;
 for (const s of steps) {
-  const n = count(s.object, where(s));
+  const n = s.mode === 'notes' ? linkedNoteIds(s.noteLinks || []).length : count(s.object, where(s));
   if (n !== s.rows.length) mismatch++;
   console.log(`   ${s.object.padEnd(26)} ${String(n).padStart(5)} of ${s.rows.length}${n === s.rows.length ? '' : '   <-- MISMATCH'}`);
 }
 console.log(mismatch ? '\nDone, with mismatches. Scroll up for the errors.' : '\nDone. Everything loaded.');
 process.exit(mismatch ? 1 : 0);
+})().catch(e => die(e.stack || String(e)));

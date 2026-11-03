@@ -3,6 +3,11 @@
     <fullName>Division_of_Interest_RPDemo__c</fullName>
     <label>Division of Interest</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
-    <valueSet><restricted>true</restricted><valueSetName>Division_RPDemo__gvs</valueSetName></valueSet>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Division_RPDemo</valueSetName>
+    </valueSet>
 </CustomField>

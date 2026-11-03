@@ -5,38 +5,38 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Product Information</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Required</behavior>
-                    <field>Name</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>ProductCode</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Product_Category_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Division_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Unit_of_Measure_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>IsActive</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Quote_Only_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Required</behavior>
+                <field>Name</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>ProductCode</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Product_Category_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Division_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Unit_of_Measure_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>IsActive</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Quote_Only_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -44,21 +44,37 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Cost and Margin</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Cost_per_Lb_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Target_Margin_per_Lb_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Cost_per_Lb_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Target_Margin_per_Lb_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
+    <layoutSections>
+        <customLabel>false</customLabel>
+        <detailHeading>false</detailHeading>
+        <editHeading>false</editHeading>
+        <layoutColumns/>
+        <style>CustomLinks</style>
+    </layoutSections>
+    <platformActionList>
+        <actionListContext>Record</actionListContext>
+        <platformActionListItems>
+            <actionName>Edit</actionName>
+            <actionType>StandardButton</actionType>
+            <sortOrder>0</sortOrder>
+        </platformActionListItems>
+    </platformActionList>
     <relatedLists>
+        <fields>NAME</fields>
         <relatedList>Customer_Product_RPDemo__c.Product_RPDemo__c</relatedList>
     </relatedLists>
     <relatedLists>

@@ -4,5 +4,6 @@
     <formula>AND(Lbs_Last_12_Months_RPDemo__c &gt; 0, Margin_Last_12_Months_RPDemo__c / Lbs_Last_12_Months_RPDemo__c &lt; Target_Margin_per_Lb_RPDemo__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Below Target</label>
+    <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

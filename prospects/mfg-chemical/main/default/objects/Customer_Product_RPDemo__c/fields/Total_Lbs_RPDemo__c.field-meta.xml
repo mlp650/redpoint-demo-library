@@ -5,5 +5,6 @@
     <summarizedField>Purchase_History_RPDemo__c.Lbs_RPDemo__c</summarizedField>
     <summaryForeignKey>Purchase_History_RPDemo__c.Customer_Product_RPDemo__c</summaryForeignKey>
     <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
     <type>Summary</type>
 </CustomField>

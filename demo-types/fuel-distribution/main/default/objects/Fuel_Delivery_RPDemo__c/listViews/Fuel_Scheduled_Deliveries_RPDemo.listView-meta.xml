@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fuel_Scheduled_Deliveries_RPDemo</fullName>
+    <columns>NAME</columns>
+    <columns>Account_RPDemo__c</columns>
+    <columns>Tank_Site_RPDemo__c</columns>
+    <columns>Status_RPDemo__c</columns>
+    <columns>Delivery_Date_RPDemo__c</columns>
+    <columns>Gallons_RPDemo__c</columns>
+    <columns>Total_RPDemo__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status_RPDemo__c</field>
+        <operation>equals</operation>
+        <value>Scheduled</value>
+    </filters>
+    <label>Scheduled Deliveries</label>
+</ListView>

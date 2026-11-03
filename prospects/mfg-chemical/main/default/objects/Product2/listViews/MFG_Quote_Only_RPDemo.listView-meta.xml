@@ -12,7 +12,6 @@
     <filters>
         <field>Division_RPDemo__c</field>
         <operation>notEqual</operation>
-        <value></value>
     </filters>
     <filters>
         <field>Quote_Only_RPDemo__c</field>

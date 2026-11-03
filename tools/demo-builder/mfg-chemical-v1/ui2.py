@@ -6,7 +6,7 @@ from ui import OUR_RTS, SDO_RTS
 # ---------- page layouts ----------
 LAYOUTS = {}
 RO = {'Readonly'}
-def layout(obj, name, sections, related, rtkey=None):
+def layout(obj, name, sections, related, rtkey=None, actions=('Edit',)):
     secs = ''
     for label, style, cols in sections:
         cc = ''
@@ -21,7 +21,9 @@ def layout(obj, name, sections, related, rtkey=None):
         <label>{esc(label)}</label>{cc}
         <style>{style}</style>
     </layoutSections>'''
-    rl = ''.join(f'\n    <relatedLists>\n        <relatedList>{r}</relatedList>\n    </relatedLists>' for r in related)
+    pa = ''.join(f'\n        <platformActionListItems>\n            <actionName>{a}</actionName>\n            <actionType>{"StandardButton" if a == "Edit" else "QuickAction"}</actionType>\n            <sortOrder>{i}</sortOrder>\n        </platformActionListItems>' for i, a in enumerate(actions))
+    pal = f'\n    <platformActionList>\n        <actionListContext>Record</actionListContext>{pa}\n    </platformActionList>'
+    rl = pal + ''.join(f'\n    <relatedLists>\n        <relatedList>{r}</relatedList>\n    </relatedLists>' for r in related)
     body = (secs.lstrip('\n') + rl +
             '\n    <showEmailCheckbox>false</showEmailCheckbox>\n    <showHighlightsPanel>true</showHighlightsPanel>'
             '\n    <showInteractionLogPanel>false</showInteractionLogPanel>\n    <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>'
@@ -33,25 +35,26 @@ def layout(obj, name, sections, related, rtkey=None):
 E, R, Q = 'Edit', 'Required', 'Readonly'
 two = 'TwoColumnsTopToBottom'; one = 'OneColumn'
 layout('Account', 'MFG Customer (RPDemo)', [
-    ('Account Information', two, [[('Name', R), ('OwnerId', E), ('Industry', E)], [('Phone', E), ('Website', E), ('ParentId', E)]]),
+    ('Account Information', two, [[('Name', R), ('OwnerId', E), ('Industry', E), ('Divisions_RPDemo__c', Q)], [('Phone', E), ('Website', E), ('ParentId', E)]]),
     ('Relationship Summary', one, [[('Relationship_Summary_RPDemo__c', E)]]),
-    ('Customer Grade', two, [[('Customer_Grade_RPDemo__c', Q), ('Customer_Score_RPDemo__c', Q), ('Grade_Reason_RPDemo__c', Q)],
-                             [('Product_Performance_Points_RPDemo__c', Q), ('Recency_Points_RPDemo__c', Q), ('Volume_Points_RPDemo__c', Q)]]),
+    ('Customer Grade', two, [[('Customer_Grade_RPDemo__c', Q), ('Customer_Score_Display_RPDemo__c', Q), ('Buying_Trend_Display_RPDemo__c', Q), ('Margin_vs_Target_Display_RPDemo__c', Q),
+                              ('Last_Ordered_Display_RPDemo__c', Q), ('Account_Size_Display_RPDemo__c', Q)],
+                             [('Relationship_Strength_RPDemo__c', E), ('Growth_Potential_RPDemo__c', E), ('Competitive_Pressure_RPDemo__c', E)]]),
     ('ERP Accounts', two, [[('Chempax_Customer_ID_RPDemo__c', E), ('Sage_Customer_ID_RPDemo__c', E)], [('NetSuite_Customer_ID_RPDemo__c', E)]]),
     ('Address', two, [[('BillingAddress', E)], [('ShippingAddress', E)]])],
     ['RelatedContactList', f'{CP}.Account_RPDemo__c', 'RelatedOpportunityList', 'RelatedNoteList', 'RelatedActivityList', 'RelatedHistoryList'],
-    'Account.MFG_Customer_RPDemo')
+    'Account.MFG_Customer_RPDemo', actions=('Edit', 'LogACall', 'NewTask', 'NewEvent'))
 layout('Contact', 'MFG Contact (RPDemo)', [
     ('Contact Information', two, [[('Name', R), ('AccountId', E), ('Title', E), ('Customer_Role_RPDemo__c', E)],
                                   [('Email', E), ('Phone', E), ('MobilePhone', E), ('OwnerId', E)]]),
     ('Relationship Notes', one, [[('Contact_Notes_RPDemo__c', E)]])],
-    ['RelatedOpportunityList', 'RelatedNoteList', 'RelatedActivityList', 'RelatedHistoryList'], 'Contact.MFG_Contact_RPDemo')
+    ['RelatedOpportunityList', 'RelatedNoteList', 'RelatedActivityList', 'RelatedHistoryList'], 'Contact.MFG_Contact_RPDemo', actions=('Edit', 'LogACall', 'NewTask', 'NewEvent'))
 layout('Lead', 'MFG Lead (RPDemo)', [
     ('Lead Information', two, [[('Name', R), ('Title', E), ('Email', E), ('Phone', E)],
                                [('Company', R), ('Status', R), ('LeadSource', E), ('OwnerId', E)]]),
     ('Company Profile', two, [[('Industry', E), ('AnnualRevenue', E)], [('NumberOfEmployees', E), ('Address', E)]]),
     ('Interest', two, [[('Division_of_Interest_RPDemo__c', E)], [('Product_Interest_RPDemo__c', E)]])],
-    ['RelatedActivityList', 'RelatedHistoryList'], 'Lead.MFG_Lead_RPDemo')
+    ['RelatedActivityList', 'RelatedHistoryList'], 'Lead.MFG_Lead_RPDemo', actions=('Edit', 'LogACall', 'NewTask', 'NewEvent'))
 opp_info = ('Opportunity Information', two, [[('Name', R), ('AccountId', E), ('OwnerId', E)], [('StageName', R), ('CloseDate', R), ('Amount', E), ('Probability', E)]])
 opp_out = ('Outcome', one, [[('Outcome_Reason_RPDemo__c', E)]])
 opp_rel = ['RelatedQuoteList', 'RelatedFileList', 'RelatedNoteList', 'RelatedActivityList', 'RelatedHistoryList']
@@ -59,10 +62,10 @@ layout('Opportunity', 'MFG New Product (RPDemo)', [opp_info,
     ('Product Request', two, [[('Requested_Product_RPDemo__c', E)], [('Estimated_Annual_Volume_Lbs_RPDemo__c', E)]]),
     ('Lab Feasibility', two, [[('Feasibility_Status_RPDemo__c', E), ('Feasibility_Submitted_Date_RPDemo__c', E)],
                               [('Feasibility_Decision_Date_RPDemo__c', E), ('Days_in_Feasibility_RPDemo__c', Q)]]),
-    ('Lab Review Notes', one, [[('Lab_Review_Notes_RPDemo__c', E)]]), opp_out], opp_rel, 'Opportunity.New_Product_RPDemo')
+    ('Lab Review Notes', one, [[('Lab_Review_Notes_RPDemo__c', E)]]), opp_out], opp_rel, 'Opportunity.New_Product_RPDemo', actions=('Edit', 'LogACall', 'NewTask', 'NewEvent'))
 layout('Opportunity', 'MFG Existing Product (RPDemo)', [opp_info,
     ('Product and Volume', two, [[('Customer_Product_RPDemo__c', E)], [('Estimated_Annual_Volume_Lbs_RPDemo__c', E)]]), opp_out],
-    opp_rel, 'Opportunity.Existing_Product_RPDemo')
+    opp_rel, 'Opportunity.Existing_Product_RPDemo', actions=('Edit', 'LogACall', 'NewTask', 'NewEvent'))
 layout('Quote', 'MFG Quote (RPDemo)', [
     ('Quote Information', two, [[('Name', R), ('OpportunityId', E), ('AccountId', Q)], [('Status', E), ('ExpirationDate', E), ('ContactId', E)]]),
     ('Totals', two, [[('Subtotal', Q)], [('Total_Lbs_RPDemo__c', Q)]]),

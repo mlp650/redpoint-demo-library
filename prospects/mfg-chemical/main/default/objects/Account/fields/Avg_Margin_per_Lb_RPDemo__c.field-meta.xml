@@ -3,8 +3,10 @@
     <fullName>Avg_Margin_per_Lb_RPDemo__c</fullName>
     <formula>IF(Lbs_Last_12_Months_RPDemo__c &gt; 0, Margin_Last_12_Months_RPDemo__c / Lbs_Last_12_Months_RPDemo__c, NULL)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
-    <label>Margin per Lb</label>
+    <label>Avg Margin per Lb, 12 Mo</label>
     <precision>18</precision>
+    <required>false</required>
     <scale>2</scale>
+    <trackHistory>false</trackHistory>
     <type>Currency</type>
 </CustomField>

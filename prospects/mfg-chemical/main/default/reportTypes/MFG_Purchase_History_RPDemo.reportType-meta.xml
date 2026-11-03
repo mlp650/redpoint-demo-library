@@ -86,6 +86,11 @@
             <field>Account_RPDemo__c.RecordType</field>
             <table>Purchase_History_RPDemo__c</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Account_RPDemo__c.Volume_Rank_RPDemo__c</field>
+            <table>Purchase_History_RPDemo__c</table>
+        </columns>
         <masterLabel>MFG Purchase History</masterLabel>
     </sections>
 </ReportType>

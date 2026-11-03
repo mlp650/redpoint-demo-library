@@ -58,6 +58,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Sales Performance by Account Manager</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
     <reportType>MFG_Purchase_History_RPDemo__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

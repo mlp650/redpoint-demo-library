@@ -12,7 +12,7 @@ def crt(name, label, base, fields, desc):
 crt('MFG_Purchase_History_RPDemo', 'MFG Purchase History', PH,
     ['Name', 'ERP_Order_Number_RPDemo__c', 'Order_Date_RPDemo__c', 'Lbs_RPDemo__c', 'Price_per_Lb_RPDemo__c', 'Cost_per_Lb_RPDemo__c', 'Revenue_RPDemo__c',
      'Margin_RPDemo__c', 'Margin_per_Lb_RPDemo__c', 'Division_RPDemo__c', 'ERP_Source_RPDemo__c', 'Product_RPDemo__c', 'Customer_Product_RPDemo__c',
-     'Account_RPDemo__c', 'Account_RPDemo__c.Owner', 'Account_RPDemo__c.RecordType'], 'ERP order lines with their account and product.')
+     'Account_RPDemo__c', 'Account_RPDemo__c.Owner', 'Account_RPDemo__c.RecordType', 'Account_RPDemo__c.Volume_Rank_RPDemo__c'], 'ERP order lines with their account and product.')
 crt('MFG_Customer_Products_RPDemo', 'MFG Customer Products', CP,
     ['Name', 'Account_RPDemo__c', 'Account_RPDemo__c.Owner', 'Account_RPDemo__c.RecordType', 'Product_RPDemo__c', 'Division_RPDemo__c', 'ERP_Source_RPDemo__c',
      'Last_Order_Date_RPDemo__c', 'Lbs_Last_12_Months_RPDemo__c', 'Lbs_Prior_12_Months_RPDemo__c', 'Volume_Trend_RPDemo__c', 'Trend_RPDemo__c',
@@ -68,7 +68,8 @@ PH_COLS = [ph('Name'), ph('Lbs_RPDemo__c'), ph('Revenue_RPDemo__c'), ph('Margin_
 R = 'MFG_Purchase_History_RPDemo'
 report('MFG_Company_Trend_RPDemo', 'Company Trend', R, 'Summary', PH_COLS, [PH_RT, (ph('Order_Date_RPDemo__c'), 'equals', 'LAST_N_MONTHS:24')],
        [(ph('Order_Date_RPDemo__c'), 'Month')], [PRICE, MARGIN], sums=PH_SUMS, datecol=ph('Order_Date_RPDemo__c'))
-report('MFG_Customer_Ranking_RPDemo', 'Customer Ranking', R, 'Summary', PH_COLS, [PH_RT, (ph('Order_Date_RPDemo__c'), 'equals', 'LAST_N_MONTHS:12')],
+report('MFG_Customer_Ranking_RPDemo', 'Customer Ranking', R, 'Summary', PH_COLS, [PH_RT, (ph('Order_Date_RPDemo__c'), 'equals', 'LAST_N_MONTHS:12'),
+       (ph('Account_RPDemo__c.Volume_Rank_RPDemo__c'), 'lessOrEqual', '6')],
        [(ph('Account_RPDemo__c'), 'Day')], [PRICE, MARGIN], sums=PH_SUMS, datecol=ph('Order_Date_RPDemo__c'))
 report('MFG_Sales_by_Product_RPDemo', 'Sales by Product', R, 'Summary', PH_COLS, [PH_RT, (ph('Order_Date_RPDemo__c'), 'equals', 'LAST_N_MONTHS:12')],
        [(ph('Product_RPDemo__c'), 'Day')], [PRICE, MARGIN], sums=PH_SUMS, datecol=ph('Order_Date_RPDemo__c'))
@@ -208,10 +209,9 @@ dashboard('MFG_Customer_Product_Performance_RPDemo', 'Customer and Product Perfo
     widget(0, 0, 4, 8, 'Line', 'MFG_Company_Trend_RPDemo', 'Volume (lbs)', 'Monthly, last 24 full months', OD, ph('Lbs_RPDemo__c'), 'Sum'),
     widget(0, 4, 4, 8, 'Line', 'MFG_Company_Trend_RPDemo', 'Avg Price per Lb', 'Total revenue ÷ total lbs', OD, 'FORMULA1', decimals=2),
     widget(0, 8, 4, 8, 'Line', 'MFG_Company_Trend_RPDemo', 'Margin per Lb', 'Total margin ÷ total lbs', OD, 'FORMULA2', decimals=2),
-    widget(8, 0, 4, 9, 'Bar', 'MFG_Customer_Ranking_RPDemo', 'Volume by Customer', 'Lbs, last 12 months', ACCT, ph('Lbs_RPDemo__c'), 'Sum', 'RowValueDescending', 10),
-    widget(8, 4, 4, 9, 'Bar', 'MFG_Customer_Ranking_RPDemo', 'Price per Lb by Customer', 'Last 12 months', ACCT, 'FORMULA1', None, 'RowValueDescending', 10, decimals=2),
-    widget(8, 8, 4, 9, 'Bar', 'MFG_Customer_Ranking_RPDemo', 'Margin per Lb by Customer', 'Last 12 months', ACCT, 'FORMULA2', None, 'RowValueDescending', 10, decimals=2),
-    widget(17, 8, 4, 9, 'Bar', 'MFG_Customer_Grades_RPDemo', 'Customer Grades', 'Accounts by grade', ac('Customer_Grade_RPDemo__c'), 'RowCount')])
+    widget(8, 0, 4, 9, 'Bar', 'MFG_Customer_Ranking_RPDemo', 'Volume by Customer', 'Top 6 customers by lbs, last 12 months', ACCT, ph('Lbs_RPDemo__c'), 'Sum', 'RowLabelAscending'),
+    widget(8, 4, 4, 9, 'Bar', 'MFG_Customer_Ranking_RPDemo', 'Avg Price per Lb by Customer', 'Same top 6, last 12 months', ACCT, 'FORMULA1', None, 'RowLabelAscending', decimals=2),
+    widget(8, 8, 4, 9, 'Bar', 'MFG_Customer_Ranking_RPDemo', 'Margin per Lb by Customer', 'Same top 6, last 12 months', ACCT, 'FORMULA2', None, 'RowLabelAscending', decimals=2)])
 GREEN, AMBER, RED = '29035', '13272321', '12728628'
 dashboard('MFG_Sales_Management_RPDemo', 'Sales Management', [
     widget(0, 0, 4, 8, 'Bar', 'MFG_Open_Pipeline_by_Stage_RPDemo', 'Pipeline by Stage', 'Open amount', 'STAGE_NAME', 'AMOUNT', 'Sum'),

@@ -3,6 +3,38 @@
     <fullName>Product_Category_RPDemo__c</fullName>
     <label>Product Category</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
-    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>Textile Auxiliaries</fullName><default>false</default><label>Textile Auxiliaries</label></value><value><fullName>Surfactants</fullName><default>false</default><label>Surfactants</label></value><value><fullName>Dispersants</fullName><default>false</default><label>Dispersants</label></value><value><fullName>Coatings and Finishes</fullName><default>false</default><label>Coatings and Finishes</label></value><value><fullName>Specialty Additives</fullName><default>false</default><label>Specialty Additives</label></value></valueSetDefinition></valueSet>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Textile Auxiliaries</fullName>
+                <default>false</default>
+                <label>Textile Auxiliaries</label>
+            </value>
+            <value>
+                <fullName>Surfactants</fullName>
+                <default>false</default>
+                <label>Surfactants</label>
+            </value>
+            <value>
+                <fullName>Dispersants</fullName>
+                <default>false</default>
+                <label>Dispersants</label>
+            </value>
+            <value>
+                <fullName>Coatings and Finishes</fullName>
+                <default>false</default>
+                <label>Coatings and Finishes</label>
+            </value>
+            <value>
+                <fullName>Specialty Additives</fullName>
+                <default>false</default>
+                <label>Specialty Additives</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Trend_RPDemo__c</fullName>
-    <formula>IF(OR(ISBLANK(Lbs_Prior_12_Months_RPDemo__c), Lbs_Prior_12_Months_RPDemo__c = 0), "New", IF(Lbs_Last_12_Months_RPDemo__c &gt;= Lbs_Prior_12_Months_RPDemo__c, "▲ ", "▼ ") &amp; TEXT(ROUND(ABS(Lbs_Last_12_Months_RPDemo__c - Lbs_Prior_12_Months_RPDemo__c) / Lbs_Prior_12_Months_RPDemo__c * 100, 0)) &amp; "%")</formula>
-    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
-    <label>Trend</label>
+    <externalId>false</externalId>
+    <formula>IF(OR(ISBLANK(Lbs_Prior_12_Months_RPDemo__c), Lbs_Prior_12_Months_RPDemo__c = 0), &quot;New&quot;, IF(Lbs_Last_12_Months_RPDemo__c &gt;= Lbs_Prior_12_Months_RPDemo__c, &quot;▲ &quot;, &quot;▼ &quot;) &amp; TEXT(ROUND(ABS(Lbs_Last_12_Months_RPDemo__c - Lbs_Prior_12_Months_RPDemo__c) / Lbs_Prior_12_Months_RPDemo__c * 100, 0)) &amp; &quot;%&quot;)</formula>
+    <label>Lbs vs Prior 12 Mo</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
     <type>Text</type>
+    <unique>false</unique>
 </CustomField>

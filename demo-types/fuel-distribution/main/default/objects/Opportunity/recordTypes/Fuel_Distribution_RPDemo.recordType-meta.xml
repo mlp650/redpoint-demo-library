@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fuel_Distribution_RPDemo</fullName>
+    <active>true</active>
+    <businessProcess>Fuel_Distribution_RPDemo</businessProcess>
+    <compactLayoutAssignment>Fuel_Opportunity_RPDemo</compactLayoutAssignment>
+    <description>Fuel supply agreements (RPDemo).</description>
+    <label>Fuel Supply</label>
+    <picklistValues>
+        <picklist>Product_Lines_RPDemo__c</picklist>
+        <values>
+            <fullName>Diesel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gasoline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DEF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lubricants</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -7,5 +7,6 @@
     <relationshipLabel>Purchase History</relationshipLabel>
     <relationshipName>Purchase_History_RPDemo</relationshipName>
     <required>false</required>
+    <trackTrending>false</trackTrending>
     <type>Lookup</type>
 </CustomField>

@@ -1,0 +1,56 @@
+<template>
+    <div class="wrap">
+        <template lwc:if={ready}>
+            <div class="bar">
+                <p class="heading">Purchases by system</p>
+                <p class="window">Last 12 months, compared with the 12 before</p>
+            </div>
+            <div class="grid">
+                <template for:each={cards} for:item="c">
+                    <div key={c.key} class={c.cardClass}>
+                        <p class="title">{c.title}</p>
+                        <p class="label">{c.customerId}</p>
+                        <template lwc:if={c.active}>
+                            <div class="lead">
+                                <div><p class="label">Pounds, last 12 mo</p><p class="value">{c.lbs}</p></div>
+                                <div><p class="label">Pounds, prior 12 mo</p><p class="value muted">{c.prior}</p></div>
+                            </div>
+                            <p class="change"><span class={c.trendClass}>{c.trendText}</span></p>
+                            <div class="stats">
+                                <div><p class="label">Revenue</p><p class="value">{c.revenue}</p></div>
+                                <div><p class="label">Last order</p><p class="value">{c.lastOrder}</p></div>
+                                <div><p class="label">Avg price per lb</p><p class="value">{c.price}</p></div>
+                                <div><p class="label">Avg margin per lb</p><p class="value">{c.margin}</p></div>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <p class="pitch">
+                                <lightning-icon icon-name="utility:light_bulb" size="x-small" class="bulb"></lightning-icon>
+                                {c.pitch}
+                            </p>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <div class="bar second">
+                <p class="heading">All systems combined</p>
+                <p class="window">Last 12 months, compared with the 12 before</p>
+            </div>
+            <div class="totals">
+                <div class="tile"><p class="label">Pounds, last 12 mo</p><p class="value">{totals.lbs}</p></div>
+                <div class="tile"><p class="label">Pounds, prior 12 mo</p><p class="value muted">{totals.prior}</p><span class={totals.trendClass}>{totals.trendText}</span></div>
+                <div class="tile"><p class="label">Revenue</p><p class="value">{totals.revenue}</p></div>
+                <div class="tile"><p class="label">Avg price per lb</p><p class="value">{totals.price}</p></div>
+                <div class="tile"><p class="label">Avg margin per lb</p><p class="value">{totals.margin}</p></div>
+                <div class="tile"><p class="label">Last order</p><p class="value">{totals.lastOrder}</p></div>
+            </div>
+            <p class="note">
+                <lightning-icon icon-name="utility:info" size="xx-small" class="bulb"></lightning-icon>
+                Averages are weighted by pounds: total revenue (or margin) ÷ total pounds, so bigger orders count more.
+            </p>
+        </template>
+        <template lwc:elseif={error}>
+            <p class="label">Purchasing summary isn't available for this record.</p>
+        </template>
+    </div>
+</template>

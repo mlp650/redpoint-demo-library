@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
-
     <columns>
         <field>Purchase_History_RPDemo__c$ERP_Order_Number_RPDemo__c</field>
     </columns>
@@ -38,7 +37,7 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
-            <value>LAST_N_DAYS:90</value>
+            <value>LAST_90_DAYS</value>
         </criteriaItems>
         <language>en_US</language>
     </filter>
@@ -49,6 +48,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Customer Orders – Last 90 Days</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
     <reportType>MFG_Purchase_History_RPDemo__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

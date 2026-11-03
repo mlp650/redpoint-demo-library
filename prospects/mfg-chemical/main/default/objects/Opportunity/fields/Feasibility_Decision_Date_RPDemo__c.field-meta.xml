@@ -3,5 +3,7 @@
     <fullName>Feasibility_Decision_Date_RPDemo__c</fullName>
     <label>Feasibility Decision Date</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Date</type>
 </CustomField>

@@ -9,7 +9,11 @@
     <picklistValues>
         <picklist>Feasibility_Status_RPDemo__c</picklist>
         <values>
-            <fullName>Not Submitted</fullName>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
             <default>false</default>
         </values>
         <values>
@@ -17,11 +21,30 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Approved</fullName>
+            <fullName>Not Submitted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Declined</fullName>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -41,6 +64,10 @@
         </values>
         <values>
             <fullName>Inbound Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LinkedIn</fullName>
             <default>false</default>
         </values>
         <values>
@@ -68,10 +95,6 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>LinkedIn</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>ZoomInfo</fullName>
             <default>false</default>
         </values>
@@ -79,7 +102,7 @@
     <picklistValues>
         <picklist>Outcome_Reason_RPDemo__c</picklist>
         <values>
-            <fullName>Price</fullName>
+            <fullName>Competitor</fullName>
             <default>false</default>
         </values>
         <values>
@@ -87,11 +110,26 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Competitor</fullName>
+            <fullName>No Decision</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>No Decision</fullName>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Add-On Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Services</fullName>
             <default>false</default>
         </values>
     </picklistValues>

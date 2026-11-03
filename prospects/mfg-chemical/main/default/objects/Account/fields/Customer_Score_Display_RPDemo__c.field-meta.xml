@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Score_Display_RPDemo__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(Customer_Score_RPDemo__c) &amp; &quot; of 100&quot;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Calculated from purchase history (buying trend, margin vs target, last order, account size) plus the rep assessment. A 80+, B 60-79, C 40-59, D under 40.</inlineHelpText>
+    <label>Score</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

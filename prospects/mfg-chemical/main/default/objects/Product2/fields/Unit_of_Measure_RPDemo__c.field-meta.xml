@@ -3,6 +3,18 @@
     <fullName>Unit_of_Measure_RPDemo__c</fullName>
     <label>Unit of Measure</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
-    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>lb</fullName><default>true</default><label>lb</label></value></valueSetDefinition></valueSet>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>lb</fullName>
+                <default>true</default>
+                <label>lb</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

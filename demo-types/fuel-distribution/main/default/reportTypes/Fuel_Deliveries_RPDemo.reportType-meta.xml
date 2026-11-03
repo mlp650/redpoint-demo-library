@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Fuel_Delivery_RPDemo__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Fuel Deliveries for the Fuel Distribution demo (RPDemo).</description>
+    <label>Fuel Deliveries</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Account_RPDemo__c</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Tank_Site_RPDemo__c</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status_RPDemo__c</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Delivery_Date_RPDemo__c</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Gallons_RPDemo__c</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Price_per_Gallon_RPDemo__c</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Total_RPDemo__c</field>
+            <table>Fuel_Delivery_RPDemo__c</table>
+        </columns>
+        <masterLabel>Fuel Deliveries</masterLabel>
+    </sections>
+</ReportType>

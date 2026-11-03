@@ -8,11 +8,11 @@
     <picklistValues>
         <picklist>Division_RPDemo__c</picklist>
         <values>
-            <fullName>MFG</fullName>
+            <fullName>HPP</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>HPP</fullName>
+            <fullName>MFG</fullName>
             <default>false</default>
         </values>
         <values>
@@ -21,13 +21,48 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Product_Category_RPDemo__c</picklist>
+        <picklist>Family</picklist>
         <values>
-            <fullName>Textile Auxiliaries</fullName>
+            <fullName>Batteries</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Surfactants</fullName>
+            <fullName>Battery Tools</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Software Licenses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solar Panels</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turbines</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Category_RPDemo__c</picklist>
+        <values>
+            <fullName>Coatings and Finishes</fullName>
             <default>false</default>
         </values>
         <values>
@@ -35,11 +70,22 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Coatings and Finishes</fullName>
+            <fullName>Specialty Additives</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Specialty Additives</fullName>
+            <fullName>Surfactants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Textile Auxiliaries</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>QuantityUnitOfMeasure</picklist>
+        <values>
+            <fullName>Each</fullName>
             <default>false</default>
         </values>
     </picklistValues>

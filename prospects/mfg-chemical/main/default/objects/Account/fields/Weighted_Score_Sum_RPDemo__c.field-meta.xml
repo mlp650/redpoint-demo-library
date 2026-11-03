@@ -5,5 +5,6 @@
     <summarizedField>Customer_Product_RPDemo__c.Weighted_Score_RPDemo__c</summarizedField>
     <summaryForeignKey>Customer_Product_RPDemo__c.Account_RPDemo__c</summaryForeignKey>
     <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
     <type>Summary</type>
 </CustomField>

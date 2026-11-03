@@ -5,34 +5,34 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Quote Information</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Required</behavior>
-                    <field>Name</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>OpportunityId</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>AccountId</field>
-                </layoutItems>
-            </layoutColumns>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Status</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>ExpirationDate</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>ContactId</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Required</behavior>
+                <field>Name</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>OpportunityId</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>AccountId</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Status</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>ExpirationDate</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>ContactId</field>
+            </layoutItems>
+        </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -40,18 +40,18 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Totals</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Subtotal</field>
-                </layoutItems>
-            </layoutColumns>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Total_Lbs_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Subtotal</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Total_Lbs_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -59,29 +59,66 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Outcome</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Decline_Reason_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Decline_Reason_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>OneColumn</style>
     </layoutSections>
+    <layoutSections>
+        <customLabel>false</customLabel>
+        <detailHeading>false</detailHeading>
+        <editHeading>false</editHeading>
+        <layoutColumns/>
+        <style>CustomLinks</style>
+    </layoutSections>
+    <platformActionList>
+        <actionListContext>Record</actionListContext>
+        <platformActionListItems>
+            <actionName>Edit</actionName>
+            <actionType>StandardButton</actionType>
+            <sortOrder>0</sortOrder>
+        </platformActionListItems>
+    </platformActionList>
     <relatedLists>
+        <fields>QUOTE_LI.PRODUCT2</fields>
+        <fields>QUOTE_LI.UNIT_PRICE</fields>
+        <fields>QUOTE_LI.QUANTITY</fields>
+        <fields>QUOTE_LI.SUBTOTAL</fields>
+        <fields>QUOTE_LI.DISCOUNT</fields>
+        <fields>QUOTE_LI.TOTAL_PRICE</fields>
+        <fields>QUOTE_LI.LIST_PRICE</fields>
         <relatedList>RelatedQuoteLineItemList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>QUOTE_DOC.NAME</fields>
+        <fields>QUOTE_DOC.DISCOUNT</fields>
+        <fields>QUOTE_DOC.GRANDTOTAL</fields>
+        <fields>CreatedBy</fields>
         <relatedList>RelatedQuoteDocumentList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>TASK.SUBJECT</fields>
+        <fields>TASK.WHO_NAME</fields>
+        <fields>ACTIVITY.TASK</fields>
+        <fields>TASK.DUE_DATE</fields>
+        <fields>TASK.STATUS</fields>
+        <fields>TASK.PRIORITY</fields>
+        <fields>CORE.USERS.FULL_NAME</fields>
         <relatedList>RelatedActivityList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>TASK.SUBJECT</fields>
+        <fields>TASK.WHO_NAME</fields>
+        <fields>ACTIVITY.TASK</fields>
+        <fields>TASK.DUE_DATE</fields>
+        <fields>CORE.USERS.FULL_NAME</fields>
+        <fields>TASK.LAST_UPDATE</fields>
         <relatedList>RelatedHistoryList</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
-    <showHighlightsPanel>true</showHighlightsPanel>
-    <showInteractionLogPanel>false</showInteractionLogPanel>
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
 </Layout>

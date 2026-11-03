@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
-
     <columns>
         <field>Quote$Name</field>
     </columns>
@@ -35,6 +34,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Quote Outcomes YTD</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
     <reportType>MFG_Quotes_RPDemo__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

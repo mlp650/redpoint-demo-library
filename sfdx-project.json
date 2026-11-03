@@ -19,6 +19,9 @@
     },
     {
       "path": "prospects/mfg-chemical"
+    },
+    {
+      "path": "demo-types/fuel-distribution"
     }
   ]
 }

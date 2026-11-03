@@ -5,30 +5,30 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Customer Product</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Required</behavior>
-                    <field>Name</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Required</behavior>
-                    <field>Account_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Product_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Division_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>ERP_Source_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Required</behavior>
+                <field>Name</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Required</behavior>
+                <field>Account_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Product_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Division_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>ERP_Source_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -36,42 +36,42 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Purchasing</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>First_Order_Date_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Last_Order_Date_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Total_Lbs_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Total_Revenue_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Avg_Price_per_Lb_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Last_Price_per_Lb_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Avg_Margin_per_Lb_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Total_Margin_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>First_Order_Date_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Last_Order_Date_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Total_Lbs_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Total_Revenue_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Avg_Price_per_Lb_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Last_Price_per_Lb_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Avg_Margin_per_Lb_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Total_Margin_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -79,34 +79,34 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Trend</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Lbs_Last_12_Months_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Lbs_Prior_12_Months_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Trend_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Margin_per_Lb_12_Months_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Target_Margin_per_Lb_RPDemo__c</field>
-                </layoutItems>
-                <layoutItems>
-                    <behavior>Readonly</behavior>
-                    <field>Below_Target_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Lbs_Last_12_Months_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Lbs_Prior_12_Months_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Trend_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Margin_per_Lb_12_Months_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Target_Margin_per_Lb_RPDemo__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Below_Target_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -114,18 +114,37 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Product Notes</label>
-            <layoutColumns>
-                <layoutItems>
-                    <behavior>Edit</behavior>
-                    <field>Product_Notes_RPDemo__c</field>
-                </layoutItems>
-            </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Product_Notes_RPDemo__c</field>
+            </layoutItems>
+        </layoutColumns>
         <style>OneColumn</style>
     </layoutSections>
+    <layoutSections>
+        <customLabel>false</customLabel>
+        <detailHeading>false</detailHeading>
+        <editHeading>false</editHeading>
+        <layoutColumns/>
+        <style>CustomLinks</style>
+    </layoutSections>
+    <platformActionList>
+        <actionListContext>Record</actionListContext>
+        <platformActionListItems>
+            <actionName>Edit</actionName>
+            <actionType>StandardButton</actionType>
+            <sortOrder>0</sortOrder>
+        </platformActionListItems>
+    </platformActionList>
     <relatedLists>
+        <fields>NAME</fields>
         <relatedList>Purchase_History_RPDemo__c.Customer_Product_RPDemo__c</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>OPPORTUNITY.NAME</fields>
+        <fields>ACCOUNT.NAME</fields>
+        <fields>OPPORTUNITY.CLOSE_DATE</fields>
         <relatedList>Opportunity.Customer_Product_RPDemo__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>

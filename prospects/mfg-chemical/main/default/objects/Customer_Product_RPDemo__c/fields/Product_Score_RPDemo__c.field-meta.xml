@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Product_Score_RPDemo__c</fullName>
+    <externalId>false</externalId>
     <formula>IF(Lbs_Prior_12_Months_RPDemo__c = 0, 40, IF((Lbs_Last_12_Months_RPDemo__c - Lbs_Prior_12_Months_RPDemo__c) / Lbs_Prior_12_Months_RPDemo__c &gt;= 0.10, 55, IF(Lbs_Last_12_Months_RPDemo__c &gt;= Lbs_Prior_12_Months_RPDemo__c, 45, IF((Lbs_Last_12_Months_RPDemo__c - Lbs_Prior_12_Months_RPDemo__c) / Lbs_Prior_12_Months_RPDemo__c &gt;= -0.10, 30, IF((Lbs_Last_12_Months_RPDemo__c - Lbs_Prior_12_Months_RPDemo__c) / Lbs_Prior_12_Months_RPDemo__c &gt;= -0.25, 15, 0))))) + IF(OR(Lbs_Last_12_Months_RPDemo__c = 0, Target_Margin_per_Lb_RPDemo__c = 0), 20, IF((Margin_Last_12_Months_RPDemo__c / Lbs_Last_12_Months_RPDemo__c) &gt;= Target_Margin_per_Lb_RPDemo__c * 1.1, 45, IF((Margin_Last_12_Months_RPDemo__c / Lbs_Last_12_Months_RPDemo__c) &gt;= Target_Margin_per_Lb_RPDemo__c, 38, IF((Margin_Last_12_Months_RPDemo__c / Lbs_Last_12_Months_RPDemo__c) &gt;= Target_Margin_per_Lb_RPDemo__c * 0.85, 25, IF((Margin_Last_12_Months_RPDemo__c / Lbs_Last_12_Months_RPDemo__c) &gt;= Target_Margin_per_Lb_RPDemo__c * 0.7, 12, 0)))))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Product Score</label>
     <precision>18</precision>
+    <required>false</required>
     <scale>0</scale>
+    <trackTrending>false</trackTrending>
     <type>Number</type>
+    <unique>false</unique>
 </CustomField>

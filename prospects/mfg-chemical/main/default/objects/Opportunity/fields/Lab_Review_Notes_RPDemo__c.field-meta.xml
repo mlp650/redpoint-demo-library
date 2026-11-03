@@ -3,6 +3,8 @@
     <fullName>Lab_Review_Notes_RPDemo__c</fullName>
     <label>Lab Review Notes</label>
     <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>LongTextArea</type>
     <visibleLines>4</visibleLines>
 </CustomField>

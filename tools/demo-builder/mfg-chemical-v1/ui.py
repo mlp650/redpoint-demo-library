@@ -54,7 +54,7 @@ def rt(obj, name, label, desc, compact=None, process=None, picks=None):
         b.append(f'    <picklistValues>\n        <picklist>{pk}</picklist>{v}\n    </picklistValues>')
     write(f'{P}/objects/{obj}/recordTypes/{name}.recordType-meta.xml', wrap('RecordType', '\n'.join(b)))
     add('RecordType', f'{obj}.{name}')
-rt('Account', 'MFG_Customer_RPDemo', 'MFG Customer', 'MFG Chemical customer accounts.', 'MFG_Customer_RPDemo', picks={'Industry': INDUSTRY})
+rt('Account', 'MFG_Customer_RPDemo', 'MFG Customer', 'MFG Chemical customer accounts.', 'MFG_Customer_RPDemo', picks={'Industry': INDUSTRY, 'Relationship_Strength_RPDemo__c': ['Strong', 'Steady', 'At Risk'], 'Growth_Potential_RPDemo__c': ['High', 'Medium', 'Low'], 'Competitive_Pressure_RPDemo__c': ['Low', 'Moderate', 'High']})
 rt('Contact', 'MFG_Contact_RPDemo', 'MFG Contact', 'People at MFG customers.', 'MFG_Contact_RPDemo',
    picks={'Customer_Role_RPDemo__c': ['Purchasing', 'Plant Manager', 'Quality and Lab', 'Accounts Payable', 'Executive']})
 rt('Lead', 'MFG_Lead_RPDemo', 'MFG Lead', 'Prospects for MFG Chemical.', 'MFG_Lead_RPDemo', process='MFG_Lead_RPDemo',

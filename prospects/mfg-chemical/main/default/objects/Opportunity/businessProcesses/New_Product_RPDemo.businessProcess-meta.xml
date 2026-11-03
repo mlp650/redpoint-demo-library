@@ -4,19 +4,7 @@
     <description>New chemical requests: lab feasibility before any quote.</description>
     <isActive>true</isActive>
     <values>
-        <fullName>Qualified</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Feasibility Review</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Sample %2F Evaluation</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Commercial Review</fullName>
+        <fullName>Closed Lost</fullName>
         <default>false</default>
     </values>
     <values>
@@ -24,7 +12,19 @@
         <default>false</default>
     </values>
     <values>
-        <fullName>Closed Lost</fullName>
+        <fullName>Commercial Review</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Feasibility Review</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Qualified</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Sample %2F Evaluation</fullName>
         <default>false</default>
     </values>
 </BusinessProcess>

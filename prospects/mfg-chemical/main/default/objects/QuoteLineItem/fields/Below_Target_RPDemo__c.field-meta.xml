@@ -4,5 +4,6 @@
     <formula>UnitPrice - Product2.Cost_per_Lb_RPDemo__c &lt; Product2.Target_Margin_per_Lb_RPDemo__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Below Target</label>
+    <trackHistory>false</trackHistory>
     <type>Checkbox</type>
 </CustomField>

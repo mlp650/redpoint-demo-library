@@ -75,8 +75,8 @@ field(CP, 'ERP_Source_RPDemo__c', 'ERP Source', 'Picklist', **{'global': 'ERP_So
 field(CP, 'First_Order_Date_RPDemo__c', 'First Order', 'Date')
 field(CP, 'Last_Order_Date_RPDemo__c', 'Last Order', 'Date')
 field(CP, 'Last_Price_per_Lb_RPDemo__c', 'Last Price per Lb', 'Currency', precision=10, scale=2)
-field(CP, 'Target_Margin_per_Lb_RPDemo__c', 'Target Margin per Lb', 'Currency', precision=10, scale=2)
-field(CP, L12, 'Lbs, 12 Mo', 'Number', precision=12, scale=0)
+field(CP, 'Target_Margin_per_Lb_RPDemo__c', 'Target Margin/Lb', 'Currency', precision=10, scale=2)
+field(CP, L12, 'Lbs, Last 12 Mo', 'Number', precision=12, scale=0)
 field(CP, PR12, 'Lbs, Prior 12 Mo', 'Number', precision=12, scale=0)
 field(CP, 'Revenue_Last_12_Months_RPDemo__c', 'Revenue, 12 Mo', 'Currency', precision=14, scale=2)
 field(CP, 'Margin_Last_12_Months_RPDemo__c', 'Margin, 12 Mo', 'Currency', precision=14, scale=2)
@@ -91,9 +91,9 @@ field(CP, 'Avg_Margin_per_Lb_RPDemo__c', 'Avg Margin per Lb', 'Formula', returns
       formula='IF(Total_Lbs_RPDemo__c > 0, Total_Margin_RPDemo__c / Total_Lbs_RPDemo__c, NULL)')
 field(CP, 'Volume_Trend_RPDemo__c', 'Volume Trend', 'Formula', returns='Percent', scale=1,
       formula=f'IF({PR12} > 0, ({L12} - {PR12}) / {PR12}, NULL)')
-field(CP, 'Trend_RPDemo__c', 'Trend', 'Formula', returns='Text', blanks='BlankAsBlank',
+field(CP, 'Trend_RPDemo__c', 'Lbs vs Prior 12 Mo', 'Formula', returns='Text', blanks='BlankAsBlank',
       formula=f'IF(OR(ISBLANK({PR12}), {PR12} = 0), "New", IF({L12} >= {PR12}, "▲ ", "▼ ") & TEXT(ROUND(ABS({L12} - {PR12}) / {PR12} * 100, 0)) & "%")')
-field(CP, 'Margin_per_Lb_12_Months_RPDemo__c', 'Margin per Lb, 12 Mo', 'Formula', returns='Currency',
+field(CP, 'Margin_per_Lb_12_Months_RPDemo__c', 'Margin/Lb, 12 Mo', 'Formula', returns='Currency',
       formula=f'IF({L12} > 0, Margin_Last_12_Months_RPDemo__c / {L12}, NULL)')
 field(CP, 'Below_Target_RPDemo__c', 'Below Target', 'Formula', returns='Checkbox',
       formula=f'AND({L12} > 0, Margin_Last_12_Months_RPDemo__c / {L12} < Target_Margin_per_Lb_RPDemo__c)')
@@ -112,6 +112,7 @@ field(CP, 'Weighted_Score_RPDemo__c', 'Weighted Score', 'Formula', returns='Numb
 # ---------- Account ----------
 A = 'Account'; afk = f'{CP}.Account_RPDemo__c'
 field(A, 'Relationship_Summary_RPDemo__c', 'Relationship Summary', 'LongTextArea', lines=6)
+field(A, 'Volume_Rank_RPDemo__c', 'Volume Rank', 'Number', precision=4, scale=0, desc='Rank among MFG customers by pounds bought in the last 12 months (1 = biggest).')
 for sysname in ['Chempax', 'Sage', 'NetSuite']:
     f = lambda x: f'{CP}.{x}'
     flt = [(f'{CP}.ERP_Source_RPDemo__c', 'equals', sysname)]
@@ -126,21 +127,21 @@ for sysname in ['Chempax', 'Sage', 'NetSuite']:
           formula=f'IF({l} > 0, {sysname}_Revenue_12_Mo_RPDemo__c / {l}, NULL)')
     field(A, f'{sysname}_Margin_per_Lb_RPDemo__c', f'{sysname} Margin per Lb', 'Formula', returns='Currency',
           formula=f'IF({l} > 0, {sysname}_Margin_12_Mo_RPDemo__c / {l}, NULL)')
-    field(A, f'{sysname}_Trend_RPDemo__c', f'{sysname} vs Prior 12 Mo', 'Formula', returns='Text', blanks='BlankAsBlank',
+    field(A, f'{sysname}_Trend_RPDemo__c', f'{sysname} Lbs vs Prior 12 Mo', 'Formula', returns='Text', blanks='BlankAsBlank',
           formula=f'IF(OR(ISBLANK({p}), {p} = 0), "", IF({l} >= {p}, "▲ ", "▼ ") & TEXT(ROUND(ABS({l} - {p}) / {p} * 100, 0)) & "%")')
 S = ['Chempax', 'Sage', 'NetSuite']
 sumf = lambda x: ' + '.join(f'{s}_{x}_RPDemo__c' for s in S)
 field(A, 'Last_Order_Date_RPDemo__c', 'Last Order', 'Summary', op='max', summarized=f'{CP}.Last_Order_Date_RPDemo__c', fk=afk)
-field(A, 'Lbs_Last_12_Months_RPDemo__c', 'Lbs, 12 Mo', 'Formula', returns='Number', formula=sumf('Lbs_12_Mo'))
+field(A, 'Lbs_Last_12_Months_RPDemo__c', 'Lbs, Last 12 Mo', 'Formula', returns='Number', formula=sumf('Lbs_12_Mo'))
 field(A, 'Lbs_Prior_12_Months_RPDemo__c', 'Lbs, Prior 12 Mo', 'Formula', returns='Number', formula=sumf('Lbs_Prior_12_Mo'))
 field(A, 'Revenue_Last_12_Months_RPDemo__c', 'Revenue, 12 Mo', 'Formula', returns='Currency', formula=sumf('Revenue_12_Mo'))
 field(A, 'Margin_Last_12_Months_RPDemo__c', 'Margin, 12 Mo', 'Formula', returns='Currency', formula=sumf('Margin_12_Mo'))
 AL, AP = 'Lbs_Last_12_Months_RPDemo__c', 'Lbs_Prior_12_Months_RPDemo__c'
 field(A, 'Volume_Trend_RPDemo__c', 'Volume Trend', 'Formula', returns='Percent', scale=1, formula=f'IF({AP} > 0, ({AL} - {AP}) / {AP}, NULL)')
-field(A, 'Trend_RPDemo__c', 'vs Prior 12 Mo', 'Formula', returns='Text', blanks='BlankAsBlank',
+field(A, 'Trend_RPDemo__c', 'Lbs vs Prior 12 Mo', 'Formula', returns='Text', blanks='BlankAsBlank',
       formula=f'IF(OR(ISBLANK({AP}), {AP} = 0), "", IF({AL} >= {AP}, "▲ ", "▼ ") & TEXT(ROUND(ABS({AL} - {AP}) / {AP} * 100, 0)) & "%")')
-field(A, 'Avg_Price_per_Lb_RPDemo__c', 'Price per Lb', 'Formula', returns='Currency', formula=f'IF({AL} > 0, Revenue_Last_12_Months_RPDemo__c / {AL}, NULL)')
-field(A, 'Avg_Margin_per_Lb_RPDemo__c', 'Margin per Lb', 'Formula', returns='Currency', formula=f'IF({AL} > 0, Margin_Last_12_Months_RPDemo__c / {AL}, NULL)')
+field(A, 'Avg_Price_per_Lb_RPDemo__c', 'Avg Price per Lb, 12 Mo', 'Formula', returns='Currency', formula=f'IF({AL} > 0, Revenue_Last_12_Months_RPDemo__c / {AL}, NULL)')
+field(A, 'Avg_Margin_per_Lb_RPDemo__c', 'Avg Margin per Lb, 12 Mo', 'Formula', returns='Currency', formula=f'IF({AL} > 0, Margin_Last_12_Months_RPDemo__c / {AL}, NULL)')
 field(A, 'Days_Since_Last_Order_RPDemo__c', 'Days Since Last Order', 'Formula', returns='Number', blanks='BlankAsBlank',
       formula='TODAY() - Last_Order_Date_RPDemo__c')
 field(A, 'Divisions_RPDemo__c', 'Divisions', 'Formula', returns='Text', blanks='BlankAsBlank',
@@ -149,20 +150,56 @@ field(A, 'Weighted_Score_Sum_RPDemo__c', 'Weighted Score Sum', 'Summary', op='su
 field(A, 'Weight_Lbs_Sum_RPDemo__c', 'Weight Lbs Sum', 'Summary', op='sum', summarized=f'{CP}.Weight_Lbs_RPDemo__c', fk=afk)
 field(A, 'Products_Below_Target_RPDemo__c', 'Products Below Target', 'Summary', op='sum', summarized=f'{CP}.Below_Target_Flag_RPDemo__c', fk=afk)
 field(A, 'Product_Performance_Points_RPDemo__c', 'Product Performance', 'Formula', returns='Number',
-      formula='IF(Weight_Lbs_Sum_RPDemo__c > 0, ROUND(Weighted_Score_Sum_RPDemo__c / Weight_Lbs_Sum_RPDemo__c * 0.65, 0), 0)')
+      formula='IF(Weight_Lbs_Sum_RPDemo__c > 0, ROUND(Weighted_Score_Sum_RPDemo__c / Weight_Lbs_Sum_RPDemo__c * 0.40, 0), 0)')
+# Rep assessment: picklists the rep can change live; the grade recalculates on save.
+field(A, 'Relationship_Strength_RPDemo__c', 'Relationship Strength', 'Picklist', values=['Strong', 'Steady', 'At Risk'], help='Rep judgment: how solid the relationship is beyond the numbers. Changing it recalculates the grade.')
+field(A, 'Growth_Potential_RPDemo__c', 'Growth Potential', 'Picklist', values=['High', 'Medium', 'Low'], help='Rep judgment: new lines, expansions, or products they do not buy from us yet. Changing it recalculates the grade.')
+field(A, 'Competitive_Pressure_RPDemo__c', 'Competitive Pressure', 'Picklist', values=['Low', 'Moderate', 'High'], help='Rep judgment: whether a competitor is actively quoting this customer. Changing it recalculates the grade.')
+field(A, 'Assessment_Points_RPDemo__c', 'Rep Assessment (points)', 'Formula', returns='Number',
+      formula=('CASE(TEXT(Relationship_Strength_RPDemo__c), "Strong", 10, "Steady", 6, 0) + '
+               'CASE(TEXT(Growth_Potential_RPDemo__c), "High", 10, "Medium", 5, 0) + '
+               'CASE(TEXT(Competitive_Pressure_RPDemo__c), "Low", 10, "Moderate", 5, 0)'))
 D = 'Days_Since_Last_Order_RPDemo__c'
-field(A, 'Recency_Points_RPDemo__c', 'Recency', 'Formula', returns='Number', blanks='BlankAsBlank',
-      formula=f'IF(ISBLANK(Last_Order_Date_RPDemo__c), 0, IF({D} <= 30, 20, IF({D} <= 60, 15, IF({D} <= 90, 10, IF({D} <= 180, 5, 0)))))')
-field(A, 'Volume_Points_RPDemo__c', 'Volume', 'Formula', returns='Number',
+field(A, 'Recency_Points_RPDemo__c', 'Last Order (points)', 'Formula', returns='Number', blanks='BlankAsBlank',
+      formula=f'IF(ISBLANK(Last_Order_Date_RPDemo__c), 0, IF({D} <= 30, 15, IF({D} <= 60, 11, IF({D} <= 90, 8, IF({D} <= 180, 4, 0)))))')
+field(A, 'Volume_Points_RPDemo__c', 'Account Size (points)', 'Formula', returns='Number',
       formula=f'IF({AL} >= 500000, 15, IF({AL} >= 200000, 10, IF({AL} >= 50000, 5, 0)))')
+field(A, 'Active_Products_RPDemo__c', 'Products Bought, 12 Mo', 'Summary', op='count', fk=afk,
+      filters=[(f'{CP}.Lbs_Last_12_Months_RPDemo__c', 'greaterThan', '0')])
+field(A, 'Buying_Trend_Points_RPDemo__c', 'Buying Trend (points)', 'Formula', returns='Number',
+      formula=(f'IF({AP} > 0, IF(({AL} - {AP}) / {AP} >= 0.10, 20, IF({AL} >= {AP}, 15, IF(({AL} - {AP}) / {AP} >= -0.10, 8, '
+               f'IF(({AL} - {AP}) / {AP} >= -0.25, 3, 0)))), IF({AL} > 0, 10, 0))'))
+AC, BT = 'Active_Products_RPDemo__c', 'Products_Below_Target_RPDemo__c'
+field(A, 'Margin_Points_RPDemo__c', 'Margin vs Target (points)', 'Formula', returns='Number',
+      formula=(f'IF({AC} > 0, IF(({AC} - {BT}) / {AC} >= 1, 20, IF(({AC} - {BT}) / {AC} >= 0.75, 15, '
+               f'IF(({AC} - {BT}) / {AC} >= 0.5, 10, IF(({AC} - {BT}) / {AC} >= 0.25, 5, 0)))), 0)'))
 field(A, 'Customer_Score_RPDemo__c', 'Customer Score', 'Formula', returns='Number',
-      formula='Product_Performance_Points_RPDemo__c + Recency_Points_RPDemo__c + Volume_Points_RPDemo__c')
+      formula='Buying_Trend_Points_RPDemo__c + Margin_Points_RPDemo__c + Recency_Points_RPDemo__c + Volume_Points_RPDemo__c + Assessment_Points_RPDemo__c')
 field(A, 'Customer_Grade_RPDemo__c', 'Customer Grade', 'Formula', returns='Text',
-      formula='IF(Customer_Score_RPDemo__c >= 80, "A", IF(Customer_Score_RPDemo__c >= 60, "B", IF(Customer_Score_RPDemo__c >= 40, "C", "D")))')
+      formula='MID("DDCBAA", FLOOR(MIN(MAX(Customer_Score_RPDemo__c, 0), 100) / 20) + 1, 1)')
+# What the Customer Grade section shows: calculated, read-only facts behind the grade
+field(A, 'Customer_Score_Display_RPDemo__c', 'Score', 'Formula', returns='Text',
+      formula='TEXT(Customer_Score_RPDemo__c) & " of 100"',
+      help='Calculated from purchase history (buying trend, margin vs target, last order, account size) plus the rep assessment. A 80+, B 60-79, C 40-59, D under 40.')
+field(A, 'Buying_Trend_Display_RPDemo__c', 'Buying Trend', 'Formula', returns='Text', blanks='BlankAsBlank',
+      formula=f'IF(OR(ISBLANK({AP}), {AP} = 0), "New in the last 12 months", IF({AL} >= {AP}, "▲ ", "▼ ") & TEXT(ROUND(ABS({AL} - {AP}) / {AP} * 100, 0)) & "% vs prior 12 months")',
+      help='Pounds bought in the last 12 months compared with the 12 months before, across every system.')
+field(A, 'Margin_vs_Target_Display_RPDemo__c', 'Margin vs Target', 'Formula', returns='Text',
+      formula='IF(Active_Products_RPDemo__c > 0, TEXT(Active_Products_RPDemo__c - Products_Below_Target_RPDemo__c) & " of " & TEXT(Active_Products_RPDemo__c) & " products at target margin", "No purchases in the last 12 months")',
+      help='Products bought in the last 12 months that earn their target margin per lb. The Purchasing tab shows which ones are below.')
+field(A, 'Last_Ordered_Display_RPDemo__c', 'Last Ordered', 'Formula', returns='Text', blanks='BlankAsBlank',
+      formula='IF(ISBLANK(Last_Order_Date_RPDemo__c), "No orders on record", IF(Days_Since_Last_Order_RPDemo__c <= 0, "Today", TEXT(Days_Since_Last_Order_RPDemo__c) & IF(Days_Since_Last_Order_RPDemo__c = 1, " day ago", " days ago")))',
+      help='Days since the customer last ordered anything, from any system.')
+field(A, 'Account_Size_Display_RPDemo__c', 'Account Size', 'Formula', returns='Text',
+      formula=f'IF({AL} >= 1000000, TEXT(ROUND({AL} / 1000000, 2)) & "M", TEXT(ROUND({AL} / 1000, 0)) & "K") & " lbs, last 12 months"',
+      help='Total pounds bought in the last 12 months, across every system.')
 field(A, 'Grade_Reason_RPDemo__c', 'Grade Reason', 'Formula', returns='Text', blanks='BlankAsBlank',
       formula=(f'IF({AP} > 0, "Volume " & IF({AL} >= {AP}, "up ", "down ") & TEXT(ROUND(ABS({AL} - {AP}) / {AP} * 100, 0)) & "%. ", "") & '
                'IF(Products_Below_Target_RPDemo__c > 0, TEXT(Products_Below_Target_RPDemo__c) & IF(Products_Below_Target_RPDemo__c = 1, " product", " products") & " below target margin. ", "") & '
-               f'IF({D} > 180, "No orders in " & TEXT({D}) & " days.", "")'))
+               f'IF({D} > 180, "No orders in " & TEXT({D}) & " days. ", "") & '
+               'IF(ISPICKVAL(Competitive_Pressure_RPDemo__c, "High"), "Competitor pressure high. ", "") & '
+               'IF(ISPICKVAL(Relationship_Strength_RPDemo__c, "At Risk"), "Relationship at risk. ", "") & '
+               'IF(ISPICKVAL(Growth_Potential_RPDemo__c, "High"), "High growth potential.", "")'))
 
 # ---------- Contact ----------
 field('Contact', 'Customer_Role_RPDemo__c', 'Customer Role', 'Picklist', values=['Purchasing', 'Plant Manager', 'Quality and Lab', 'Accounts Payable', 'Executive'])

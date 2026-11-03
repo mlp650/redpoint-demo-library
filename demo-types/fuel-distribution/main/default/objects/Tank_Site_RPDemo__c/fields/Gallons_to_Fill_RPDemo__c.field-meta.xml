@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formula>Capacity_Gal_RPDemo__c * (1 - Current_Level_RPDemo__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <fullName>Gallons_to_Fill_RPDemo__c</fullName>
+    <inlineHelpText>Capacity minus what is in the tank now.</inlineHelpText>
+    <label>Gallons to Fill</label>
+    <precision>18</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

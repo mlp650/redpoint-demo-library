@@ -4,12 +4,12 @@
     <description>MFG lead process.</description>
     <isActive>true</isActive>
     <values>
-        <fullName>New</fullName>
-        <default>true</default>
+        <fullName>Converted</fullName>
+        <default>false</default>
     </values>
     <values>
-        <fullName>Working</fullName>
-        <default>false</default>
+        <fullName>New</fullName>
+        <default>true</default>
     </values>
     <values>
         <fullName>Qualified</fullName>
@@ -20,7 +20,7 @@
         <default>false</default>
     </values>
     <values>
-        <fullName>Converted</fullName>
+        <fullName>Working</fullName>
         <default>false</default>
     </values>
 </BusinessProcess>

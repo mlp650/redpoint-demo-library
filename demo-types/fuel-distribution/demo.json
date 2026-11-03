@@ -1,0 +1,8 @@
+{
+  "name": "Fuel Distribution demo",
+  "buildOrg": "build-sdo",
+  "permissionSets": ["Fuel_Distribution_Access_RPDemo"],
+  "postInstall": [
+    "Open the App Launcher, search \"RedPoint\", and open RedPoint Fuel Distribution."
+  ]
+}

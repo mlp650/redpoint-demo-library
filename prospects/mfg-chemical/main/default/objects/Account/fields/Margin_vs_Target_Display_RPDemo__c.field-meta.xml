@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Margin_vs_Target_Display_RPDemo__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Active_Products_RPDemo__c &gt; 0, TEXT(Active_Products_RPDemo__c - Products_Below_Target_RPDemo__c) &amp; &quot; of &quot; &amp; TEXT(Active_Products_RPDemo__c) &amp; &quot; products at target margin&quot;, &quot;No purchases in the last 12 months&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Products bought in the last 12 months that earn their target margin per lb. The Purchasing tab shows which ones are below.</inlineHelpText>
+    <label>Margin vs Target</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

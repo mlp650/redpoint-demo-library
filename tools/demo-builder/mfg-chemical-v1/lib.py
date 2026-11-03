@@ -19,6 +19,7 @@ def field(obj, api, label, ftype, base=P, perm=True, editable=True, **kw):
     b = [el('fullName', api), el('label', label)]
     d = kw.get('desc')
     if d: b.append(el('description', d))
+    if kw.get('help'): b.append(el('inlineHelpText', kw['help']))
     if ftype == 'Text':
         b += [el('length', kw.get('length', 255)), el('required', 'false'), el('type', 'Text')]
         if kw.get('external'): b += [el('externalId', 'true'), el('unique', 'true'), el('caseSensitive', 'false')]

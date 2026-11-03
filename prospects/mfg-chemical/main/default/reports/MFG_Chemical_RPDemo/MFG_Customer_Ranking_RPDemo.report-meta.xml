@@ -49,6 +49,13 @@
             <operator>equals</operator>
             <value>LAST_N_MONTHS:12</value>
         </criteriaItems>
+        <criteriaItems>
+            <column>Purchase_History_RPDemo__c$Account_RPDemo__c.Volume_Rank_RPDemo__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>lessOrEqual</operator>
+            <value>6</value>
+        </criteriaItems>
         <language>en_US</language>
     </filter>
     <format>Summary</format>
@@ -58,6 +65,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Customer Ranking</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
     <reportType>MFG_Purchase_History_RPDemo__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

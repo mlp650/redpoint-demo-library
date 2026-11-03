@@ -22,6 +22,11 @@
         <label>Inbound Call</label>
     </standardValue>
     <standardValue>
+        <fullName>LinkedIn</fullName>
+        <default>false</default>
+        <label>LinkedIn</label>
+    </standardValue>
+    <standardValue>
         <fullName>Marketing Event</fullName>
         <default>false</default>
         <label>Marketing Event</label>
@@ -50,11 +55,6 @@
         <fullName>Website</fullName>
         <default>false</default>
         <label>Website</label>
-    </standardValue>
-    <standardValue>
-        <fullName>LinkedIn</fullName>
-        <default>false</default>
-        <label>LinkedIn</label>
     </standardValue>
     <standardValue>
         <fullName>ZoomInfo</fullName>

@@ -3,5 +3,6 @@
     <fullName>Order_Date_RPDemo__c</fullName>
     <label>Order Date</label>
     <required>false</required>
+    <trackTrending>false</trackTrending>
     <type>Date</type>
 </CustomField>

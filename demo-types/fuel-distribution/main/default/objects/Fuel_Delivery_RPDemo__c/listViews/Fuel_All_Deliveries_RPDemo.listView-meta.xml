@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fuel_All_Deliveries_RPDemo</fullName>
+    <columns>NAME</columns>
+    <columns>Account_RPDemo__c</columns>
+    <columns>Tank_Site_RPDemo__c</columns>
+    <columns>Status_RPDemo__c</columns>
+    <columns>Delivery_Date_RPDemo__c</columns>
+    <columns>Gallons_RPDemo__c</columns>
+    <columns>Total_RPDemo__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Fuel Deliveries</label>
+</ListView>

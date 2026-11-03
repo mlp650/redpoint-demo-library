@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formula>Current_Level_RPDemo__c &lt; Reorder_Point_RPDemo__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <fullName>Needs_Delivery_RPDemo__c</fullName>
+    <inlineHelpText>Checked when the current level is below the reorder point.</inlineHelpText>
+    <label>Needs Delivery</label>
+    <type>Checkbox</type>
+</CustomField>

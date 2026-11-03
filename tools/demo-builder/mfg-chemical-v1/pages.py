@@ -56,26 +56,35 @@ def simple_page(name, label, sobject, related, with_path=False, with_activity=Tr
     p.save(name, label, sobject, TEMPLATE)
 
 # ---------- Account: Overview / Purchasing / Opportunities and quotes ----------
+def drl(p, api, label, fields, actions=(), rows='10'):
+    props = []
+    if actions: props.append(Page.prop('actionNames', values=list(actions)))
+    props += [Page.prop('adminFilters'), Page.prop('maxRecordsToDisplay', rows), Page.prop('parentFieldApiName', 'Account.Id'),
+              Page.prop('relatedListApiName', api), Page.prop('relatedListDisplayType', 'ADVGRID'),
+              Page.prop('relatedListFieldAliases', values=fields), Page.prop('relatedListLabel', label),
+              Page.prop('showActionBar', 'true'), Page.prop('sortFieldAlias', '__DEFAULT__'), Page.prop('sortFieldOrder', 'Default')]
+    return p.comp('lst:dynamicRelatedList', props)
 p = Page()
 p.region('header', [highlights(p)])
 ro = 'readonly'
 overview = [
-    p.section('Customer Grade', [p.fld('Customer_Grade_RPDemo__c', ro), p.fld('Customer_Score_RPDemo__c', ro), p.fld('Grade_Reason_RPDemo__c', ro)],
-              [p.fld('Product_Performance_Points_RPDemo__c', ro), p.fld('Recency_Points_RPDemo__c', ro), p.fld('Volume_Points_RPDemo__c', ro)]),
-    p.section('Relationship Summary', [p.fld('Relationship_Summary_RPDemo__c')]),
-    rel(p, 'Account.Id', 'Contacts'),
-    rel(p, 'Account.Id', 'AttachedContentNotes', '5'),
-    p.section('Account Information', [p.fld('Name', 'required'), p.fld('OwnerId'), p.fld('Industry'), p.fld('BillingAddress')],
-              [p.fld('Phone'), p.fld('Website'), p.fld('ShippingAddress')])]
-def sysblock(s, label):
-    return p.section(label, [p.fld(f'{s}_Customer_ID_RPDemo__c'), p.fld(f'{s}_Last_Order_RPDemo__c', ro), p.fld(f'{s}_Lbs_12_Mo_RPDemo__c', ro), p.fld(f'{s}_Trend_RPDemo__c', ro)],
-                     [p.fld(f'{s}_Revenue_12_Mo_RPDemo__c', ro), p.fld(f'{s}_Price_per_Lb_RPDemo__c', ro), p.fld(f'{s}_Margin_per_Lb_RPDemo__c', ro)])
-purchasing = [sysblock('Chempax', 'Chempax · MFG'), sysblock('Sage', 'Sage · HPP'), sysblock('NetSuite', 'NetSuite · NetSuite Integration'),
-    p.section('All Systems Combined', [p.fld('Last_Order_Date_RPDemo__c', ro), p.fld('Lbs_Last_12_Months_RPDemo__c', ro), p.fld('Trend_RPDemo__c', ro)],
-              [p.fld('Revenue_Last_12_Months_RPDemo__c', ro), p.fld('Avg_Price_per_Lb_RPDemo__c', ro), p.fld('Avg_Margin_per_Lb_RPDemo__c', ro)]),
-    rel(p, 'Account.Id', 'Customer_Products_RPDemo__r', '10')]
-oq = [rel(p, 'Account.Id', 'Opportunities')]
-p.region('main', [p.tabs([('Overview', overview), ('Purchasing', purchasing), ('Opportunities and quotes', oq)])])
+    p.section('Account Information', [p.fld('Name', 'required'), p.fld('OwnerId'), p.fld('Industry'), p.fld('Divisions_RPDemo__c', ro),
+                                      p.fld('Relationship_Summary_RPDemo__c')],
+              [p.fld('Phone'), p.fld('Website'), p.fld('BillingAddress')]),
+    p.section('Customer Grade', [p.fld('Customer_Grade_RPDemo__c', ro), p.fld('Customer_Score_Display_RPDemo__c', ro), p.fld('Buying_Trend_Display_RPDemo__c', ro),
+                                 p.fld('Margin_vs_Target_Display_RPDemo__c', ro), p.fld('Last_Ordered_Display_RPDemo__c', ro),
+                                 p.fld('Account_Size_Display_RPDemo__c', ro)],
+              [p.fld('Relationship_Strength_RPDemo__c'), p.fld('Growth_Potential_RPDemo__c'), p.fld('Competitive_Pressure_RPDemo__c')])]
+purchasing = [
+    p.comp('c:mfgErpCardsRPDemo'),
+    drl(p, 'Customer_Products_RPDemo__r', 'Customer Products',
+        ['NAME', 'Last_Order_Date_RPDemo__c', 'Lbs_Last_12_Months_RPDemo__c', 'Lbs_Prior_12_Months_RPDemo__c', 'Trend_RPDemo__c',
+         'Margin_per_Lb_12_Months_RPDemo__c', 'Target_Margin_per_Lb_RPDemo__c'], rows='10')]
+related = [drl(p, 'Contacts', 'Key Contacts', ['FULL_NAME', 'Customer_Role_RPDemo__c', 'CONTACT.TITLE', 'CONTACT.PHONE1'], ['NewContact']),
+           drl(p, 'Opportunities', 'Opportunities', ['OPPORTUNITY.NAME', 'OPPORTUNITY.RECORDTYPE', 'OPPORTUNITY.STAGE_NAME', 'OPPORTUNITY.AMOUNT',
+                                                     'Estimated_Annual_Volume_Lbs_RPDemo__c', 'OPPORTUNITY.CLOSE_DATE'], ['NewOpportunity']),
+           rel(p, 'Account.Id', 'AttachedContentNotes', '5')]
+p.region('main', [p.tabs([('Overview', overview), ('Purchasing', purchasing), ('Standard.Tab.relatedLists', related)])])
 p.region('sidebar', [activity(p)])
 p.save('MFG_Account_RPDemo', 'MFG Customer (RPDemo)', 'Account', TEMPLATE)
 
@@ -87,12 +96,9 @@ simple_page('MFG_Product_RPDemo', 'MFG Product (RPDemo)', 'Product2', ['Customer
 simple_page('MFG_Customer_Product_RPDemo', 'MFG Customer Product (RPDemo)', CP, ['Purchase_History_RPDemo__r', 'Opportunities_RPDemo__r'], with_activity=False)
 
 # ---------- Home ----------
-h = Page()
-h.region('top', [h.comp('desktopDashboards:embeddedDashboard', [Page.prop('dashboardName', 'MFG_Customer_Product_Performance_RPDemo'), Page.prop('hideOnError', 'true')]),
-                 h.comp('desktopDashboards:embeddedDashboard', [Page.prop('dashboardName', 'MFG_Sales_Management_RPDemo'), Page.prop('hideOnError', 'true')])])
-h.region('bottomLeft', []); h.region('bottomRight', [])
-h.region('sidebar', [h.comp('runtime_sales_activities:todayTaskContainer'), h.comp('home:eventContainer')])
-h.save('MFG_Home_RPDemo', 'MFG Chemical Home (RPDemo)', None, 'home:desktopTemplate', 'HomePage')
+# The Home page is curated by hand in the org and captured into the repo. The generator never writes it;
+# it only stays in the manifest so installs deploy the captured version.
+add('FlexiPage', 'MFG_Home_RPDemo')
 
 # ---------- App ----------
 def ao(action, content, obj, ff):

@@ -21,8 +21,13 @@
         <name>CustomApplication</name>
     </types>
     <types>
+        <members>Account.Account_Size_Display_RPDemo__c</members>
+        <members>Account.Active_Products_RPDemo__c</members>
+        <members>Account.Assessment_Points_RPDemo__c</members>
         <members>Account.Avg_Margin_per_Lb_RPDemo__c</members>
         <members>Account.Avg_Price_per_Lb_RPDemo__c</members>
+        <members>Account.Buying_Trend_Display_RPDemo__c</members>
+        <members>Account.Buying_Trend_Points_RPDemo__c</members>
         <members>Account.Chempax_Customer_ID_RPDemo__c</members>
         <members>Account.Chempax_Last_Order_RPDemo__c</members>
         <members>Account.Chempax_Lbs_12_Mo_RPDemo__c</members>
@@ -32,15 +37,21 @@
         <members>Account.Chempax_Price_per_Lb_RPDemo__c</members>
         <members>Account.Chempax_Revenue_12_Mo_RPDemo__c</members>
         <members>Account.Chempax_Trend_RPDemo__c</members>
+        <members>Account.Competitive_Pressure_RPDemo__c</members>
         <members>Account.Customer_Grade_RPDemo__c</members>
+        <members>Account.Customer_Score_Display_RPDemo__c</members>
         <members>Account.Customer_Score_RPDemo__c</members>
         <members>Account.Days_Since_Last_Order_RPDemo__c</members>
         <members>Account.Divisions_RPDemo__c</members>
         <members>Account.Grade_Reason_RPDemo__c</members>
+        <members>Account.Growth_Potential_RPDemo__c</members>
         <members>Account.Last_Order_Date_RPDemo__c</members>
+        <members>Account.Last_Ordered_Display_RPDemo__c</members>
         <members>Account.Lbs_Last_12_Months_RPDemo__c</members>
         <members>Account.Lbs_Prior_12_Months_RPDemo__c</members>
         <members>Account.Margin_Last_12_Months_RPDemo__c</members>
+        <members>Account.Margin_Points_RPDemo__c</members>
+        <members>Account.Margin_vs_Target_Display_RPDemo__c</members>
         <members>Account.NetSuite_Customer_ID_RPDemo__c</members>
         <members>Account.NetSuite_Last_Order_RPDemo__c</members>
         <members>Account.NetSuite_Lbs_12_Mo_RPDemo__c</members>
@@ -54,6 +65,7 @@
         <members>Account.Products_Below_Target_RPDemo__c</members>
         <members>Account.RPDemo_Key__c</members>
         <members>Account.Recency_Points_RPDemo__c</members>
+        <members>Account.Relationship_Strength_RPDemo__c</members>
         <members>Account.Relationship_Summary_RPDemo__c</members>
         <members>Account.Revenue_Last_12_Months_RPDemo__c</members>
         <members>Account.Sage_Customer_ID_RPDemo__c</members>
@@ -67,6 +79,7 @@
         <members>Account.Sage_Trend_RPDemo__c</members>
         <members>Account.Trend_RPDemo__c</members>
         <members>Account.Volume_Points_RPDemo__c</members>
+        <members>Account.Volume_Rank_RPDemo__c</members>
         <members>Account.Volume_Trend_RPDemo__c</members>
         <members>Account.Weight_Lbs_Sum_RPDemo__c</members>
         <members>Account.Weighted_Score_Sum_RPDemo__c</members>
@@ -189,6 +202,10 @@
         <members>Purchase_History_RPDemo__c-Purchase History Layout</members>
         <members>Quote-MFG Quote (RPDemo)</members>
         <name>Layout</name>
+    </types>
+    <types>
+        <members>mfgErpCardsRPDemo</members>
+        <name>LightningComponentBundle</name>
     </types>
     <types>
         <members>Account.MFG_All_Customers_RPDemo</members>

@@ -66,8 +66,10 @@ grep -q "Status: Succeeded" "$LOGS/install-deploy.txt" || fail "deployment faile
 restore; trap - EXIT
 while IFS= read -r PS; do
   [[ -z "$PS" ]] && continue
-  sf org assign permset --target-org "$ORG" --name "$PS" >/dev/null 2>&1 \
-    && echo "     permission set $PS assigned" || echo "     permission set $PS already assigned"
+  OUT="$(sf org assign permset --target-org "$ORG" --name "$PS" 2>&1)"
+  if [[ $? -eq 0 ]]; then echo "     permission set $PS assigned"
+  elif grep -q "Duplicate PermissionSetAssignment" <<< "$OUT"; then echo "     permission set $PS already assigned"
+  else echo "     ! permission set $PS NOT assigned:"; echo "$OUT" | tail -5 | sed 's/^/       /'; fi
 done < <(cfg permissionSets)
 
 if [[ "$OPTION" == "--skip-data" ]]; then

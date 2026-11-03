@@ -3,5 +3,7 @@
     <fullName>Feasibility_Submitted_Date_RPDemo__c</fullName>
     <label>Feasibility Submitted</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Date</type>
 </CustomField>

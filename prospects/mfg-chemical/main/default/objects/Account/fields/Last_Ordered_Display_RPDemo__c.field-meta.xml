@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Ordered_Display_RPDemo__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Last_Order_Date_RPDemo__c), &quot;No orders on record&quot;, IF(Days_Since_Last_Order_RPDemo__c &lt;= 0, &quot;Today&quot;, TEXT(Days_Since_Last_Order_RPDemo__c) &amp; IF(Days_Since_Last_Order_RPDemo__c = 1, &quot; day ago&quot;, &quot; days ago&quot;)))</formula>
+    <inlineHelpText>Days since the customer last ordered anything, from any system.</inlineHelpText>
+    <label>Last Ordered</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

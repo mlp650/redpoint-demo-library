@@ -3,8 +3,13 @@
     <fullName>Sage_Last_Order_RPDemo__c</fullName>
     <label>Sage Last Order</label>
     <summarizedField>Customer_Product_RPDemo__c.Last_Order_Date_RPDemo__c</summarizedField>
-    <summaryFilterItems><field>Customer_Product_RPDemo__c.ERP_Source_RPDemo__c</field><operation>equals</operation><value>Sage</value></summaryFilterItems>
+    <summaryFilterItems>
+        <field>Customer_Product_RPDemo__c.ERP_Source_RPDemo__c</field>
+        <operation>equals</operation>
+        <value>Sage</value>
+    </summaryFilterItems>
     <summaryForeignKey>Customer_Product_RPDemo__c.Account_RPDemo__c</summaryForeignKey>
     <summaryOperation>max</summaryOperation>
+    <trackHistory>false</trackHistory>
     <type>Summary</type>
 </CustomField>

@@ -3,6 +3,33 @@
     <fullName>Feasibility_Status_RPDemo__c</fullName>
     <label>Feasibility Status</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
-    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>Not Submitted</fullName><default>false</default><label>Not Submitted</label></value><value><fullName>In Review</fullName><default>false</default><label>In Review</label></value><value><fullName>Approved</fullName><default>false</default><label>Approved</label></value><value><fullName>Declined</fullName><default>false</default><label>Declined</label></value></valueSetDefinition></valueSet>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Submitted</fullName>
+                <default>false</default>
+                <label>Not Submitted</label>
+            </value>
+            <value>
+                <fullName>In Review</fullName>
+                <default>false</default>
+                <label>In Review</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Declined</fullName>
+                <default>false</default>
+                <label>Declined</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

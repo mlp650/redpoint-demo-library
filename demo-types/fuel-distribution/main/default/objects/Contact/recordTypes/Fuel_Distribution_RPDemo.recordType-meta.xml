@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fuel_Distribution_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Fuel_Contact_RPDemo</compactLayoutAssignment>
+    <description>People at fuel distribution customers (RPDemo).</description>
+    <label>Fuel Contact</label>
+    <picklistValues>
+        <picklist>Fuel_Role_RPDemo__c</picklist>
+        <values>
+            <fullName>Fuel Buyer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fleet Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site Supervisor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accounts Payable</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

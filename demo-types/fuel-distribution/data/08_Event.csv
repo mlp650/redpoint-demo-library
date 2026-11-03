@@ -1,0 +1,5 @@
+"RPDemo_Key__c","WhatId@","WhoId@Contact","Subject","StartDateTime","EndDateTime","Location"
+"fuel-event-01","Account:fuel-acct-01","fuel-con-01","Site walk, Golden yard","D-6T15:00:00Z","D-6T16:00:00Z","Golden equipment yard"
+"fuel-event-02","Opportunity:fuel-opp-01","fuel-con-01","Proposal review: DEF and lubricants","D-1T16:00:00Z","D-1T17:00:00Z","Summit Ridge office"
+"fuel-event-03","Opportunity:fuel-opp-06","fuel-con-06","Harvest supply kickoff","D-20T15:00:00Z","D-20T16:00:00Z","Sterling elevator"
+"fuel-event-04","Opportunity:fuel-opp-07","fuel-con-08","Fleet fueling walkthrough, Commerce City","D+4T17:00:00Z","D+4T18:00:00Z","Commerce City terminal"
