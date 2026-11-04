@@ -775,3 +775,33 @@
 "mfg-task-0774","Follow up on pricing","Not Started","Normal","D+5","Task","","Lead:mfg-lead-0071","rep-3",""
 "mfg-task-0775","Follow up on pricing","Not Started","Normal","D+12","Task","","Lead:mfg-lead-0079","rep-4",""
 "mfg-task-0776","Send samples","Not Started","Normal","D+5","Task","","Lead:mfg-lead-0098","rep-3",""
+"mfg-task-0777","Email: RE: FS-80 renewal pricing","Completed","Normal","D-6","Email","Opportunity:mfg-opp-0002","Contact:mfg-con-0001","presenter","Logged from Outlook
+From: Dale Whitmore <dwhitmore@ridgewaycoatings.example.com>
+To: Marc Parsons
+Subject: RE: FS-80 renewal pricing
+
+Marc, $1.72/lb isn't going to work for us. We have another supplier quoting FS-80 near $1.60. Can you sharpen the number before the end of the month? - Dale"
+"mfg-task-0778","Email: RE: FS-80 renewal pricing","Completed","Normal","D-5","Email","Opportunity:mfg-opp-0002","Contact:mfg-con-0001","presenter","Logged from Outlook
+From: Marc Parsons
+To: Dale Whitmore <dwhitmore@ridgewaycoatings.example.com>
+Subject: RE: FS-80 renewal pricing
+
+Dale, understood. I'm putting together a revised price for 80,000 lbs and can bundle WA-45 with it. I'll bring it to our review Thursday. - Marc"
+"mfg-task-0779","Email: Line 3 retrofit - low-VOC additive","Completed","Normal","D-12","Email","Opportunity:mfg-opp-0001","Contact:mfg-con-0002","presenter","Logged from Outlook
+From: Teresa Nunn <tnunn@ridgewaycoatings.example.com>
+To: Marc Parsons
+Subject: Line 3 retrofit - low-VOC additive
+
+We need a low-VOC antimicrobial additive for the interior paint line before the Line 3 retrofit in January. Raj will need the SDS before we can run a trial."
+"mfg-task-0780","Email: RE: MFG coatings additives overview","Completed","Normal","D-7","Email","","Lead:mfg-lead-0001","rep-3","Logged from Outlook
+From: Carla Mendes <cmendes@chattahoocheepaint.example.com>
+To: Ely East
+Subject: RE: MFG coatings additives overview
+
+Thanks for the overview. We're launching a new architectural paint line in Q1 and need a wetting and leveling package. Can you send TDS and pricing per lb?"
+"mfg-task-0781","Email: RE: MFG coatings additives overview","Completed","Normal","D-6","Email","","Lead:mfg-lead-0001","rep-3","Logged from Outlook
+From: Ely East
+To: Carla Mendes <cmendes@chattahoocheepaint.example.com>
+Subject: RE: MFG coatings additives overview
+
+Carla, attached are the TDS for Wetting Agent WA-45 and Flow and Leveling Agent FS-80. Happy to send samples. Who should I work with in your lab?"

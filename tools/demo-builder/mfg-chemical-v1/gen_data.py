@@ -632,6 +632,28 @@ for l, subj, due in lead_tasks:
 for l, subj, day, hour, desc in lead_events:
     events.append(dict(key=key('evt', len(events) + 1), Subject=subj, start=DT(day, hour), end=DT(day, hour + 1), Location='',
                        what='', who=f'Lead:{l["key"]}', Description=desc, owner=l['owner']))
+# Outlook-style emails on the hero deals and Carla's lead (logged emails, as Outlook for Salesforce records them)
+DALE, TERESA = HC[0], HC[1]
+def outlook(subject, frm, to, body, day, what, who, owner):
+    tasks.append(dict(key=key('task', len(tasks) + 1), Subject=f'Email: {subject}', Status='Completed', Priority='Normal', day=day, sub='Email',
+                      what=what, who=who, owner=owner,
+                      Description=f'Logged from Outlook\nFrom: {frm}\nTo: {to}\nSubject: {subject}\n\n{body}'))
+YOU = 'Marc Parsons'
+outlook('RE: FS-80 renewal pricing', f'Dale Whitmore <{DALE["Email"]}>', YOU,
+        "Marc, $1.72/lb isn't going to work for us. We have another supplier quoting FS-80 near $1.60. Can you sharpen the number before the end of the month? - Dale",
+        -6, f'Opportunity:{HERO_EP["key"]}', f'Contact:{DALE["key"]}', 'presenter')
+outlook('RE: FS-80 renewal pricing', YOU, f'Dale Whitmore <{DALE["Email"]}>',
+        "Dale, understood. I'm putting together a revised price for 80,000 lbs and can bundle WA-45 with it. I'll bring it to our review Thursday. - Marc",
+        -5, f'Opportunity:{HERO_EP["key"]}', f'Contact:{DALE["key"]}', 'presenter')
+outlook('Line 3 retrofit - low-VOC additive', f'Teresa Nunn <{TERESA["Email"]}>', YOU,
+        "We need a low-VOC antimicrobial additive for the interior paint line before the Line 3 retrofit in January. Raj will need the SDS before we can run a trial.",
+        -12, f'Opportunity:{HERO_NP["key"]}', f'Contact:{TERESA["key"]}', 'presenter')
+outlook('RE: MFG coatings additives overview', f'Carla Mendes <{CARLA["Email"]}>', 'Ely East',
+        "Thanks for the overview. We're launching a new architectural paint line in Q1 and need a wetting and leveling package. Can you send TDS and pricing per lb?",
+        -7, '', f'Lead:{CARLA["key"]}', CARLA['owner'])
+outlook('RE: MFG coatings additives overview', 'Ely East', f'Carla Mendes <{CARLA["Email"]}>',
+        "Carla, attached are the TDS for Wetting Agent WA-45 and Flow and Leveling Agent FS-80. Happy to send samples. Who should I work with in your lab?",
+        -6, '', f'Lead:{CARLA["key"]}', CARLA['owner'])
 save('13_Task.csv', [{'RPDemo_Key__c': t['key'], 'Subject': t['Subject'], 'Status': t['Status'], 'Priority': t['Priority'], 'ActivityDate': D(t['day']), 'TaskSubtype': t['sub'],
                       'WhatId@': t['what'], 'WhoId@': t['who'], 'OwnerId@User': t['owner'], 'Description': t['Description']} for t in tasks],
      ['RPDemo_Key__c', 'Subject', 'Status', 'Priority', 'ActivityDate', 'TaskSubtype', 'WhatId@', 'WhoId@', 'OwnerId@User', 'Description'])
