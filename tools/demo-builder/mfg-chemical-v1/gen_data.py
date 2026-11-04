@@ -456,7 +456,7 @@ FOLLOW = ['Send quote for {p}', 'Follow up on sample results', 'Confirm Q1 forec
           'Check in on reorder', 'Review pricing before renewal', 'Call: no orders in 6 months']
 def task(a, subject, desc, day, status='Completed', sub='Call', what=None, who=None, owner=None, pri='Normal'):
     tasks.append(dict(key=key('task', len(tasks) + 1), Subject=subject, Status=status, Priority=pri, day=day, sub=sub,
-                      what=what or f'Account:{a["key"]}', who=who['key'] if who else '', Description=desc, owner=owner or a['owner']))
+                      what=what or f'Account:{a["key"]}', who=f'Contact:{who["key"]}' if who else '', Description=desc, owner=owner or a['owner']))
 for a in accounts:
     cs = by_acct_contacts[a['key']]; mine = [c for c in cps if c['a'] is a]
     n = {'xl': 9, 'large': 8, 'mid': 5, 'small': 3}[a['size']]
@@ -500,7 +500,7 @@ VISITS = ['Customer visit', 'Quarterly review', 'Plant walk', 'Sample review', '
 def event(a, subject, day, hour=14, who=None, desc='', what=None):
     events.append(dict(key=key('evt', len(events) + 1), Subject=subject, start=DT(day, hour), end=DT(day, hour + 1),
                        Location=f'{a["BillingStreet"]}, {a["BillingCity"]}, {a["BillingStateCode"]} {a["BillingPostalCode"]}',
-                       what=what or f'Account:{a["key"]}', who=who['key'] if who else '', Description=desc, owner=a['owner']))
+                       what=what or f'Account:{a["key"]}', who=f'Contact:{who["key"]}' if who else '', Description=desc, owner=a['owner']))
 event(HERO, 'Check-in: site visit', -12, 15, HC[1], 'Walked Line 3 with Teresa. Retrofit Q1.')
 event(HERO, 'Quarterly review', (3 - 4) % 7 + 1, 15, HC[0], 'Quarterly review with Dale and Teresa.')
 recent = 0
@@ -510,6 +510,18 @@ while len(events) < 220:
     elif len(events) < 190: day = -R.randint(31, 360)
     else: day = R.randint(2, 30)
     event(a, R.choice(VISITS), day, R.choice([13, 14, 15, 16, 18]), contact_for(a, R.choice(['Purchasing', 'Plant Manager'])), 'Visit notes logged after the meeting.')
+# lead activity (separate random stream). Past touches are Events so the timeline keeps their real dates.
+R5 = random.Random(31)
+CARLA = leads[0]
+lead_events = [(CARLA, 'Intro call: wetting and leveling package', -3, 15, 'Interested in a sample for the new paint line. Current supplier slow on lead times; wants pricing per lb by end of month.'),
+               (CARLA, 'Intro email: MFG coatings additives overview (ZoomInfo sequence)', -9, 9, 'Sent the coatings additives overview and SDS links. Opened twice.')]
+lead_tasks = [(CARLA, 'Send TDS and sample request form', 2)]
+for l in leads[1:]:
+    if l['Status'] in ('Working', 'Qualified') and l['LeadSource'] in ('ZoomInfo', 'LinkedIn'):
+        lead_events.append((l, R5.choice(['Intro call', 'Discovery call', 'First meeting']) + f': {l["interest"][:50]}', -R5.randint(5, 40), R5.choice([9, 10, 14, 15]),
+                            R5.choice(['Confirmed volume range and current supplier.', 'Wants a sample before any pricing discussion.', 'Asked for SDS and TDS; follow up next week.'])))
+        if R5.random() < 0.5: lead_tasks.append((l, R5.choice(['Send samples', 'Follow up on pricing', 'Schedule plant visit']), R5.randint(1, 14)))
+
 # notes
 HERO_SUMMARY = ('Customer since 2011. Buys wetting, defoaming and flow additives for three paint lines in Dalton, plus HPP water treatment polymers for the plant cooling towers. '
                 'Purchasing runs through Dale; Teresa decides on anything that touches the lines. Quarterly reviews in person. '
@@ -615,12 +627,17 @@ save('11_Quote.csv', [{'RPDemo_Key__c': q['key'], 'Name': q['Name'], 'Opportunit
 save('12_QuoteLineItem.csv', [{'RPDemo_Key__c': l['key'], 'QuoteId@Quote': l['q']['key'], 'PricebookEntryId@PricebookEntry': pbe[l['code']],
                                'Quantity': l['qty'], 'UnitPrice': l['price']} for l in qlines],
      ['RPDemo_Key__c', 'QuoteId@Quote', 'PricebookEntryId@PricebookEntry', 'Quantity', 'UnitPrice'])
+for l, subj, due in lead_tasks:
+    tasks.append(dict(key=key('task', len(tasks) + 1), Subject=subj, Status='Not Started', Priority='Normal', day=due, sub='Task', what='', who=f'Lead:{l["key"]}', Description='', owner=l['owner']))
+for l, subj, day, hour, desc in lead_events:
+    events.append(dict(key=key('evt', len(events) + 1), Subject=subj, start=DT(day, hour), end=DT(day, hour + 1), Location='',
+                       what='', who=f'Lead:{l["key"]}', Description=desc, owner=l['owner']))
 save('13_Task.csv', [{'RPDemo_Key__c': t['key'], 'Subject': t['Subject'], 'Status': t['Status'], 'Priority': t['Priority'], 'ActivityDate': D(t['day']), 'TaskSubtype': t['sub'],
-                      'WhatId@': t['what'], 'WhoId@Contact': t['who'], 'OwnerId@User': t['owner'], 'Description': t['Description']} for t in tasks],
-     ['RPDemo_Key__c', 'Subject', 'Status', 'Priority', 'ActivityDate', 'TaskSubtype', 'WhatId@', 'WhoId@Contact', 'OwnerId@User', 'Description'])
+                      'WhatId@': t['what'], 'WhoId@': t['who'], 'OwnerId@User': t['owner'], 'Description': t['Description']} for t in tasks],
+     ['RPDemo_Key__c', 'Subject', 'Status', 'Priority', 'ActivityDate', 'TaskSubtype', 'WhatId@', 'WhoId@', 'OwnerId@User', 'Description'])
 save('14_Event.csv', [{'RPDemo_Key__c': e['key'], 'Subject': e['Subject'], 'StartDateTime': e['start'], 'EndDateTime': e['end'], 'Location': e['Location'], 'WhatId@': e['what'],
-                       'WhoId@Contact': e['who'], 'OwnerId@User': e['owner'], 'Description': e['Description']} for e in events],
-     ['RPDemo_Key__c', 'Subject', 'StartDateTime', 'EndDateTime', 'Location', 'WhatId@', 'WhoId@Contact', 'OwnerId@User', 'Description'])
+                       'WhoId@': e['who'], 'OwnerId@User': e['owner'], 'Description': e['Description']} for e in events],
+     ['RPDemo_Key__c', 'Subject', 'StartDateTime', 'EndDateTime', 'Location', 'WhatId@', 'WhoId@', 'OwnerId@User', 'Description'])
 save('15_Note.csv', [{'RPDemo_Key__c': n['key'], 'Title': n['Title'], 'Body': n['Body'], 'LinkedEntityId@': n['link']} for n in notes],
      ['RPDemo_Key__c', 'Title', 'Body', 'LinkedEntityId@'])
 
@@ -661,7 +678,8 @@ check('Hero relationship is Strong', HERO['rel'] == 'Strong', HERO['rel'])
 check('Hero grades B', HERO['grade'] == 'B', f'{HERO["grade"]} ({HERO["score"]}): {HERO["rel"]}, growth {HERO["growth"]}, pressure {HERO["pressure"]}')
 check('Hero drops to C when Competitive Pressure goes to High', letter(HERO['score'] - 5) == 'C', f'{HERO["score"]} -> {HERO["score"] - 5}')
 check('Every contact and lead has a unique name and email', len({(x['FirstName'], x['LastName']) for x in contacts + leads}) == len(contacts) + len(leads) and len({x['Email'] for x in contacts + leads}) == len(contacts) + len(leads))
-check('About 23 visits in the last 30 days', 18 <= sum(1 for e in events if e['start'].startswith('D-') and int(e['start'][2:].split('T')[0]) <= 30) <= 28)
+check('About 23 visits in the last 30 days', 18 <= sum(1 for e in events if e['what'] and e['start'].startswith('D-') and int(e['start'][2:].split('T')[0]) <= 30) <= 28)
+check('Carla Mendes has activity', sum(1 for e in events if e['who'] == f'Lead:{CARLA["key"]}') == 2 and any(t['who'] == f'Lead:{CARLA["key"]}' for t in tasks))
 for label, ok, detail in checks: print(f'{"PASS" if ok else "FAIL"}  {label}{"  -  " + str(detail) if detail else ""}')
 print('\nFiles:'); [print(f'  {k:34} {v:6,}') for k, v in FILES.items()]; print(f'  {"total":34} {sum(FILES.values()):6,}')
 print('Quote statuses:', dict(Counter(q['status'] for q in quotes)))
