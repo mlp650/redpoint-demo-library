@@ -8,24 +8,108 @@
     "lab": "Quentin Engineer"
   },
   "steps": [
-    { "file": "01_Product2.csv", "object": "Product2", "mode": "upsert", "recordType": "MFG_Product_RPDemo" },
-    { "file": "02_Pricebook2.csv", "object": "Pricebook2", "mode": "upsert" },
-    { "file": "03_PricebookEntry_Standard.csv", "object": "PricebookEntry", "mode": "upsert", "replaceWhere": "RPDemo_Key__c LIKE 'mfg-pbestd-%'" },
-    { "file": "04_PricebookEntry.csv", "object": "PricebookEntry", "mode": "upsert", "replaceWhere": "RPDemo_Key__c LIKE 'mfg-pbe-%'" },
-    { "file": "05_Account.csv", "object": "Account", "mode": "upsert", "recordType": "MFG_Customer_RPDemo" },
-    { "file": "06_Contact.csv", "object": "Contact", "mode": "upsert", "recordType": "MFG_Contact_RPDemo" },
-    { "file": "07_Lead.csv", "object": "Lead", "mode": "upsert", "recordType": "MFG_Lead_RPDemo" },
-    { "file": "08_Customer_Product.csv", "object": "Customer_Product_RPDemo__c", "mode": "upsert" },
-    { "file": "09_Purchase_History.csv", "object": "Purchase_History_RPDemo__c", "mode": "upsert" },
-    { "file": "10_Opportunity.csv", "object": "Opportunity", "mode": "upsert" },
-    { "file": "11_Quote.csv", "object": "Quote", "mode": "upsert", "recordType": "MFG_Quote_RPDemo" },
-    { "file": "12_QuoteLineItem.csv", "object": "QuoteLineItem", "mode": "upsert" },
-    { "file": "13_Task.csv", "object": "Task", "mode": "replace" },
-    { "file": "14_Event.csv", "object": "Event", "mode": "replace" },
-    { "file": "15_Note.csv", "object": "ContentNote", "mode": "notes" }
+    {
+      "file": "01_Product2.csv",
+      "object": "Product2",
+      "mode": "upsert",
+      "recordType": "MFG_Product_RPDemo"
+    },
+    {
+      "file": "02_Pricebook2.csv",
+      "object": "Pricebook2",
+      "mode": "upsert"
+    },
+    {
+      "file": "03_PricebookEntry_Standard.csv",
+      "object": "PricebookEntry",
+      "mode": "upsert",
+      "replaceWhere": "RPDemo_Key__c LIKE 'mfg-pbestd-%'"
+    },
+    {
+      "file": "04_PricebookEntry.csv",
+      "object": "PricebookEntry",
+      "mode": "upsert",
+      "replaceWhere": "RPDemo_Key__c LIKE 'mfg-pbe-%'"
+    },
+    {
+      "file": "05_Account.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "MFG_Customer_RPDemo"
+    },
+    {
+      "file": "06_Contact.csv",
+      "object": "Contact",
+      "mode": "upsert",
+      "recordType": "MFG_Contact_RPDemo"
+    },
+    {
+      "file": "07_Lead.csv",
+      "object": "Lead",
+      "mode": "upsert",
+      "recordType": "MFG_Lead_RPDemo"
+    },
+    {
+      "file": "08_Customer_Product.csv",
+      "object": "Customer_Product_RPDemo__c",
+      "mode": "upsert"
+    },
+    {
+      "file": "09_Purchase_History.csv",
+      "object": "Purchase_History_RPDemo__c",
+      "mode": "upsert"
+    },
+    {
+      "file": "10_Opportunity.csv",
+      "object": "Opportunity",
+      "mode": "upsert"
+    },
+    {
+      "file": "11_Quote.csv",
+      "object": "Quote",
+      "mode": "upsert",
+      "recordType": "MFG_Quote_RPDemo"
+    },
+    {
+      "file": "12_QuoteLineItem.csv",
+      "object": "QuoteLineItem",
+      "mode": "upsert"
+    },
+    {
+      "file": "13_Task.csv",
+      "object": "Task",
+      "mode": "replace"
+    },
+    {
+      "file": "14_Event.csv",
+      "object": "Event",
+      "mode": "replace"
+    }
   ],
   "check": [
-    { "label": "Hero win-back deal", "file": "10_Opportunity.csv", "match": { "Name": "Ridgeway – FS-80 volume win-back" }, "fields": ["StageName", "CloseDate", "Amount"] },
-    { "label": "Hero FS-80", "file": "08_Customer_Product.csv", "match": { "Name": "Ridgeway · Fiber Softener FS-80" }, "fields": ["Last_Order_Date_RPDemo__c", "Lbs_Last_12_Months_RPDemo__c", "Lbs_Prior_12_Months_RPDemo__c"] }
+    {
+      "label": "Hero win-back deal",
+      "file": "10_Opportunity.csv",
+      "match": {
+        "Name": "Ridgeway – FS-80 volume win-back"
+      },
+      "fields": [
+        "StageName",
+        "CloseDate",
+        "Amount"
+      ]
+    },
+    {
+      "label": "Hero FS-80",
+      "file": "08_Customer_Product.csv",
+      "match": {
+        "Name": "Ridgeway · Flow and Leveling Agent FS-80"
+      },
+      "fields": [
+        "Last_Order_Date_RPDemo__c",
+        "Lbs_Last_12_Months_RPDemo__c",
+        "Lbs_Prior_12_Months_RPDemo__c"
+      ]
+    }
   ]
 }

@@ -68,7 +68,7 @@ rt('Opportunity', 'Existing_Product_RPDemo', 'Existing Product', 'Pricing, volum
 rt('Quote', 'MFG_Quote_RPDemo', 'MFG Quote', 'Quotes priced per lb.', 'MFG_Quote_RPDemo',
    picks={'Decline_Reason_RPDemo__c': ['Price', 'Competitor', 'No Response']})
 rt('Product2', 'MFG_Product_RPDemo', 'MFG Product', 'MFG Chemical products sold by the lb.', 'MFG_Product_RPDemo',
-   picks={'Division_RPDemo__c': DIV, 'Product_Category_RPDemo__c': ['Textile Auxiliaries', 'Surfactants', 'Dispersants', 'Coatings and Finishes', 'Specialty Additives'],
+   picks={'Division_RPDemo__c': DIV, 'Product_Category_RPDemo__c': ['Surfactants', 'Coatings Additives', 'Polymers', 'Esters', 'Mining and Energy', 'Water Treatment', 'Solid Water Treatment'],
           'Unit_of_Measure_RPDemo__c': ['lb']})
 OUR_RTS = ['Account.MFG_Customer_RPDemo', 'Contact.MFG_Contact_RPDemo', 'Lead.MFG_Lead_RPDemo', 'Opportunity.New_Product_RPDemo',
            'Opportunity.Existing_Product_RPDemo', 'Quote.MFG_Quote_RPDemo', 'Product2.MFG_Product_RPDemo']

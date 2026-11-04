@@ -22,30 +22,33 @@ def save(name, rows, cols):
 OWNERS = ['presenter', 'rep-1', 'rep-2', 'rep-3', 'rep-4']
 # products: code, name, division, category, list price/lb, cost/lb, target margin/lb, quote only
 PRODUCTS = [
- ('SC-3', 'Scour Concentrate SC-3', 'MFG', 'Textile Auxiliaries', 1.62, 1.30, 0.30, False),
- ('WA-45', 'Wetting Agent WA-45', 'MFG', 'Surfactants', 1.84, 1.42, 0.32, False),
- ('DF-210', 'Defoamer DF-210', 'MFG', 'Specialty Additives', 1.70, 1.36, 0.30, False),
- ('FS-80', 'Fiber Softener FS-80', 'MFG', 'Textile Auxiliaries', 1.75, 1.40, 0.32, False),
- ('LA-12', 'Leveling Agent LA-12', 'MFG', 'Textile Auxiliaries', 2.05, 1.58, 0.38, False),
- ('AS-40', 'Antistat AS-40', 'MFG', 'Specialty Additives', 2.40, 1.86, 0.45, False),
- ('DX-5', 'Dye Fixative DX-5', 'MFG', 'Textile Auxiliaries', 2.18, 1.70, 0.40, False),
+ # MFG (Chempax): polymers, surfactants and esters for coatings, energy, mining, agriculture and personal care
+ ('SC-3', 'Surfactant Concentrate SC-3', 'MFG', 'Surfactants', 1.62, 1.30, 0.30, False),
+ ('WA-45', 'Wetting Agent WA-45', 'MFG', 'Coatings Additives', 1.84, 1.42, 0.32, False),
+ ('DF-210', 'Defoamer DF-210', 'MFG', 'Coatings Additives', 1.70, 1.36, 0.30, False),
+ ('FS-80', 'Flow and Leveling Agent FS-80', 'MFG', 'Coatings Additives', 1.75, 1.40, 0.32, False),
+ ('LA-12', 'Agricultural Emulsifier LA-12', 'MFG', 'Surfactants', 2.05, 1.58, 0.38, False),
+ ('AS-40', 'Pipeline Corrosion Inhibitor AS-40', 'MFG', 'Mining and Energy', 2.40, 1.86, 0.45, False),
+ ('DX-5', 'Flotation Collector DX-5', 'MFG', 'Mining and Energy', 2.18, 1.70, 0.40, False),
  ('NS-90', 'Nonionic Surfactant NS-90', 'MFG', 'Surfactants', 1.48, 1.20, 0.24, False),
- ('SQ-7', 'Sequestrant SQ-7', 'MFG', 'Specialty Additives', 1.35, 1.08, 0.22, False),
- ('PB-2', 'pH Buffer PB-2', 'MFG', 'Specialty Additives', 1.12, 0.90, 0.18, False),
- ('LB-60', 'Yarn Lubricant LB-60', 'MFG', 'Textile Auxiliaries', 1.95, 1.52, 0.36, False),
- ('AM-9', 'Custom Antimicrobial AM-9', 'MFG', 'Coatings and Finishes', 0, 2.65, 0.45, True),
- ('HD-60', 'Dispersant HD-60', 'HPP', 'Dispersants', 2.20, 1.60, 0.50, False),
- ('HS-12', 'Stain Blocker HS-12', 'HPP', 'Coatings and Finishes', 2.45, 1.85, 0.50, False),
- ('SR-30', 'Soil Release SR-30', 'HPP', 'Coatings and Finishes', 2.60, 1.98, 0.52, False),
- ('BL-200', 'Backcoat Latex BL-200', 'HPP', 'Coatings and Finishes', 0.98, 0.78, 0.16, False),
- ('TK-15', 'Thickener TK-15', 'HPP', 'Specialty Additives', 1.90, 1.45, 0.38, False),
- ('FR-8', 'Flame Retardant FR-8', 'HPP', 'Coatings and Finishes', 2.85, 2.15, 0.60, False),
- ('HD-75', 'Dispersant HD-75', 'HPP', 'Dispersants', 2.35, 1.74, 0.52, False),
- ('RX-1', 'Custom Repellent RX-1', 'HPP', 'Coatings and Finishes', 0, 3.10, 0.55, True),
- ('CC-10', 'Cleaning Concentrate CC-10', 'NetSuite Integration', 'Surfactants', 1.38, 1.05, 0.28, False),
- ('DG-4', 'Degreaser DG-4', 'NetSuite Integration', 'Surfactants', 1.55, 1.18, 0.31, False),
- ('FF-22', 'Floor Finish FF-22', 'NetSuite Integration', 'Coatings and Finishes', 2.10, 1.60, 0.42, False),
- ('NT-3', 'Neutralizer NT-3', 'NetSuite Integration', 'Specialty Additives', 1.25, 0.96, 0.24, False),
+ ('SQ-7', 'Metalworking Ester SQ-7', 'MFG', 'Esters', 1.35, 1.08, 0.22, False),
+ ('PB-2', 'Pigment Dispersant PB-2', 'MFG', 'Polymers', 1.12, 0.90, 0.18, False),
+ ('LB-60', 'Emollient Ester LB-60', 'MFG', 'Esters', 1.95, 1.52, 0.36, False),
+ ('AM-9', 'Custom Antimicrobial AM-9', 'MFG', 'Coatings Additives', 0, 2.65, 0.45, True),
+ # HPP (Sage): water treatment polymers
+ ('HD-60', 'Scale Inhibitor HD-60', 'HPP', 'Water Treatment', 2.20, 1.60, 0.50, False),
+ ('HS-12', 'Cooling Water Dispersant HS-12', 'HPP', 'Water Treatment', 2.45, 1.85, 0.50, False),
+ ('SR-30', 'Flocculant SR-30', 'HPP', 'Water Treatment', 2.60, 1.98, 0.52, False),
+ ('BL-200', 'Coagulant BL-200', 'HPP', 'Water Treatment', 0.98, 0.78, 0.16, False),
+ ('TK-15', 'Thickener TK-15', 'HPP', 'Polymers', 1.90, 1.45, 0.38, False),
+ ('FR-8', 'Friction Reducer FR-8', 'HPP', 'Mining and Energy', 2.85, 2.15, 0.60, False),
+ ('HD-75', 'Polyacrylate Dispersant HD-75', 'HPP', 'Polymers', 2.35, 1.74, 0.52, False),
+ ('RX-1', 'Custom Copolymer RX-1', 'HPP', 'Polymers', 0, 3.10, 0.55, True),
+ # NetSuite Integration: solid water treatment chemistry
+ ('CC-10', 'Solid Cooling Tower Treatment CC-10', 'NetSuite Integration', 'Solid Water Treatment', 1.38, 1.05, 0.28, False),
+ ('DG-4', 'Solid Boiler Treatment DG-4', 'NetSuite Integration', 'Solid Water Treatment', 1.55, 1.18, 0.31, False),
+ ('FF-22', 'Solid Biocide Tablet FF-22', 'NetSuite Integration', 'Solid Water Treatment', 2.10, 1.60, 0.42, False),
+ ('NT-3', 'Solid Corrosion Inhibitor NT-3', 'NetSuite Integration', 'Solid Water Treatment', 1.25, 0.96, 0.24, False),
 ]
 P = {p[0]: dict(code=p[0], name=p[1], div=p[2], cat=p[3], price=p[4], cost=p[5], target=p[6], qonly=p[7], key=key('prod', i + 1)) for i, p in enumerate(PRODUCTS)}
 ERP = {'MFG': 'Chempax', 'HPP': 'Sage', 'NetSuite Integration': 'NetSuite'}
@@ -80,9 +83,9 @@ PLACES = ['Crestline', 'Apex', 'Lookout Valley', 'Summit', 'Coosa', 'Pinecrest',
           'Overlook', 'Piedmont', 'Quarry Run', 'Rosewood', 'Sawmill', 'Timberline', 'Union Point', 'Vantage', 'Wexford', 'Yellow Creek',
           'Zephyr', 'Alder', 'Birchwood', 'Calloway', 'Driftwood', 'Emberly', 'Falcon', 'Granite', 'Heron', 'Indigo', 'Jasper', 'Kinsey',
           'Lantern', 'Marlowe', 'Nettle', 'Orchard', 'Pembrook', 'Quill', 'Rowan', 'Sable', 'Tidewater', 'Upland', 'Verity', 'Winslow']
-TYPES_TEX = ['Carpet Mills', 'Floorcovering', 'Textiles', 'Fibers', 'Rug Works', 'Yarns', 'Nonwovens', 'Dye House', 'Finishing', 'Tufting']
-TYPES_IND = ['Polymers', 'Coatings', 'Industrial', 'Manufacturing']
-TYPES_CLEAN = ['Facility Services', 'Janitorial Supply', 'Building Care', 'Sanitation Supply']
+TYPES_TEX = ['Coatings', 'Paint Co.', 'Industrial Finishes', 'Crop Solutions', 'Energy Services', 'Minerals', 'Personal Care Labs', 'Metalworking Fluids', 'Resins', 'Specialty Products']
+TYPES_IND = ['Water Services', 'Water Treatment', 'Paper Mill', 'Utility Services']
+TYPES_CLEAN = ['Water Solutions', 'Water Management', 'Cooling Systems', 'Boiler Services']
 FIRST = ['Dale', 'Teresa', 'Raj', 'Brenda', 'Greg', 'Angela', 'Marcus', 'Tonya', 'Kevin', 'Lisa', 'Darrell', 'Heather', 'Chris', 'Amy', 'Jason',
          'Melissa', 'Travis', 'Rhonda', 'Brian', 'Kelly', 'Scott', 'Dana', 'Wesley', 'Carmen', 'Luis', 'Priya', 'Hector', 'Monica', 'Derek',
          'Paula', 'Victor', 'Sheila', 'Andre', 'Tamara', 'Rick', 'Denise', 'Jamal', 'Kristin', 'Owen', 'Leah', 'Ray', 'Cheryl', 'Nate', 'Gina',
@@ -104,24 +107,24 @@ def make_name(kind):
         place = R.choice(PLACES)
         t = R.choice(TYPES_CLEAN if kind == 'clean' else (TYPES_IND if kind == 'ind' else TYPES_TEX))
         n = f'{place} {t}'
-        if n not in used_names and 'Ridgeway' not in n: used_names.add(n); return n
+        if n not in used_names and 'Ridgeway' not in n and not ('Paper Mill' in n and 'Mill' in place): used_names.add(n); return n
 def addr():
     c = R.choice(CITIES)
     return dict(BillingStreet=f'{R.randint(100, 4800)} {R.choice(c[3])}', BillingCity=c[0], BillingStateCode=c[1], BillingPostalCode=c[2],
                 BillingCountryCode='US', Phone=f'({c[4]}) 555-{R.randint(100, 999):04d}')
-def acct(name, size, divs, owner, industry='Textiles', special=None, **kw):
+def acct(name, size, divs, owner, industry='Manufacturing', special=None, **kw):
     a = dict(key=key('acct', len(accounts) + 1), Name=name, size=size, divs=divs, owner=owner, Industry=industry, special=special, **addr())
     a.update(kw); used_names.add(name); accounts.append(a); return a
 
-HERO = acct('Ridgeway Carpet Mills', 'large', ['MFG', 'HPP'], 'presenter', special='hero',
+HERO = acct('Ridgeway Coatings', 'large', ['MFG', 'HPP'], 'presenter', industry='Manufacturing', special='hero',
             BillingStreet='2200 S Thornton Ave', BillingCity='Dalton', BillingStateCode='GA', BillingPostalCode='30720', Phone='(706) 555-0190')
 CREST = acct('Crestline Polymers', 'xl', ['MFG', 'HPP'], 'rep-1', industry='Chemicals', special='outlier')
-LAPSED = [acct('Cohutta Rug Co.', 'mid', ['MFG'], 'rep-2', special='lapsed', lapse=214),
-          acct('Tunnel Hill Textiles', 'mid', ['MFG', 'HPP'], 'rep-3', special='lapsed', lapse=196),
+LAPSED = [acct('Cohutta Industrial Finishes', 'mid', ['MFG'], 'rep-2', special='lapsed', lapse=214),
+          acct('Tunnel Hill Water Services', 'mid', ['MFG', 'HPP'], 'rep-3', special='lapsed', lapse=196),
           acct(make_name('tex'), 'small', ['MFG'], 'rep-4', special='lapsed', lapse=232),
           acct(make_name('tex'), 'small', ['HPP'], 'rep-1', special='lapsed', lapse=188),
           acct(make_name('tex'), 'mid', ['MFG'], 'presenter', special='lapsed', lapse=261)]
-NSONLY = [acct(make_name('clean'), 'mid', ['NetSuite Integration'], o, industry='Consumer Services', special='netsuite_only') for o in ['rep-2', 'rep-3', 'presenter']]
+NSONLY = [acct(make_name('clean'), 'mid', ['NetSuite Integration'], o, industry='Environmental', special='netsuite_only') for o in ['rep-2', 'rep-3', 'presenter']]
 # owner weights: a clear leader and a laggard
 owner_cycle = ['rep-1'] * 23 + ['rep-2'] * 18 + ['presenter'] * 13 + ['rep-3'] * 18 + ['rep-4'] * 18
 R.shuffle(owner_cycle)
@@ -134,8 +137,11 @@ while len(accounts) < 100:
     elif r < 0.45: divs = ['MFG', 'NetSuite Integration']
     elif r < 0.72: divs = ['MFG']
     else: divs = ['HPP']
-    kind = 'ind' if R.random() < 0.2 else 'tex'
-    acct(make_name(kind), size, divs, owner_cycle.pop(), industry='Chemicals' if kind == 'ind' else 'Textiles')
+    kind = 'ind' if (R.random() < 0.2 or divs == ['HPP']) else 'tex'
+    nm = make_name(kind)
+    ind = ('Environmental' if 'Water' in nm else 'Utilities' if 'Utility' in nm else 'Manufacturing') if kind == 'ind' else \
+          ('Agriculture' if 'Crop' in nm else 'Energy' if 'Energy' in nm else 'Chemicals' if nm.endswith(('Resins', 'Specialty Products')) else 'Manufacturing')
+    acct(nm, size, divs, owner_cycle.pop(), industry=ind)
 
 # ======================= CUSTOMER PRODUCTS AND ORDERS =======================
 ANNUAL = {'xl': (330000, 420000), 'large': (90000, 260000), 'mid': (25000, 90000), 'small': (6000, 26000)}
@@ -144,8 +150,8 @@ cps, orders = [], []
 order_seq = {'Chempax': 118000, 'Sage': 52000, 'NetSuite': 30000}
 import datetime as _dt
 GEN_DAY = _dt.date(2026, 11, 2)
-MONTH_FACTOR = {1: 0.92, 2: 1.0, 3: 1.14, 4: 1.18, 5: 1.10, 6: 0.98, 7: 0.80, 8: 1.02, 9: 1.10, 10: 1.06, 11: 0.90, 12: 0.74}
-def season(day):  # carpet-mill seasonality: spring build, July shutdown, holiday slowdown
+MONTH_FACTOR = {1: 0.85, 2: 0.95, 3: 1.12, 4: 1.18, 5: 1.15, 6: 1.08, 7: 0.90, 8: 1.02, 9: 1.06, 10: 1.0, 11: 0.88, 12: 0.72}
+def season(day):  # coatings season: spring-summer build, July shutdown week, holiday slowdown
     return MONTH_FACTOR[(GEN_DAY + _dt.timedelta(days=day)).month]
 def make_cp(a, code, annual, growth, disc, stop_after=None, price_drift=0.0, first_back=730):
     p = P[code]; erp = ERP[p['div']]
@@ -209,9 +215,9 @@ for cp in cps:
         order_seq[cp['erp']] += R.randint(3, 40)
         num = {'Chempax': f'CPX-SO-{order_seq["Chempax"]}', 'Sage': f'SG-{order_seq["Sage"]}', 'NetSuite': f'NS-SO{order_seq["NetSuite"]}'}[cp['erp']]
         orders.append(dict(key=key('ph', len(orders) + 1), cp=cp, num=num, **x))
-HERO_NOTES = {'FS-80': 'Used on Lines 1 and 2 after scouring. Ships in 275-gal totes, CoA with every shipment. Dale reorders about every six weeks; gaps longer than that usually mean they are trialing someone else.',
-              'SC-3': 'Main scour for all three tufting lines. Bulk tanker deliveries, Tuesday dock appointments only.',
-              'HD-60': 'Dye house dispersant. Raj approves any formulation change in writing.'}
+HERO_NOTES = {'FS-80': 'Used in the architectural paint lines (1 and 2). Ships in 275-gal totes, CoA with every shipment. Dale reorders about every six weeks; gaps longer than that usually mean they are trialing someone else.',
+              'SC-3': 'Base surfactant for all three paint lines. Bulk tanker deliveries, Tuesday dock appointments only.',
+              'HD-60': 'Cooling tower scale inhibitor. Raj approves any formulation change in writing.'}
 for cp in cps:
     if cp['a'] is HERO and cp['code'] in HERO_NOTES: cp['notes'] = HERO_NOTES[cp['code']]
     elif R.random() < 0.25:
@@ -301,17 +307,17 @@ for c in contacts: by_acct_contacts[c['a']['key']].append(c)
 
 # ======================= LEADS =======================
 leads = []
-LEAD_INTERESTS = {'MFG': ['Backcoating latex additive for carpet', 'Scour and wetting package for new tufting line', 'Softener for polyester fiber',
-                          'Antistat for commercial carpet', 'Low-foam surfactant'],
-                  'HPP': ['Stain blocker for nylon carpet', 'Fluorine-free soil release', 'Flame retardant for contract carpet', 'Dispersant for disperse dyes'],
-                  'NetSuite Integration': ['Floor care program for a new facility', 'Industrial degreaser', 'Cleaning concentrate supply']}
+LEAD_INTERESTS = {'MFG': ['Wetting and leveling package for a new paint line', 'Defoamer for waterborne coatings', 'Emulsifier for an herbicide formulation',
+                          'Corrosion inhibitor for gathering lines', 'Flotation reagents for a copper mine'],
+                  'HPP': ['Scale inhibitor for cooling towers', 'Flocculant for wastewater treatment', 'Friction reducer for completions', 'Dispersant for boiler water'],
+                  'NetSuite Integration': ['Solid chemistry program for a new service territory', 'Solid biocide tablets', 'Boiler treatment supply']}
 sources = ['ZoomInfo'] * 55 + ['LinkedIn'] * 20 + ['Referral'] * 14 + ['Website'] * 11
 statuses = ['New'] * 30 + ['Working'] * 40 + ['Qualified'] * 15 + ['Unqualified'] * 15
 R.shuffle(sources); R.shuffle(statuses)
-leads.append(dict(key=key('lead', 1), FirstName='Carla', LastName='Mendes', Company='Chattahoochee Fiber Products', Title='Procurement Director',
-                  LeadSource='ZoomInfo', Status='Working', Industry='Textiles', AnnualRevenue=85000000, NumberOfEmployees=420,
+leads.append(dict(key=key('lead', 1), FirstName='Carla', LastName='Mendes', Company='Chattahoochee Paint Works', Title='Procurement Director',
+                  LeadSource='ZoomInfo', Status='Working', Industry='Manufacturing', AnnualRevenue=85000000, NumberOfEmployees=420,
                   City='Calhoun', StateCode='GA', PostalCode='30701', Street='450 Industrial Park Rd', div='MFG',
-                  interest='Backcoating latex additive for carpet', owner='rep-3', Phone='(706) 555-0148', Email='cmendes@chattahoocheefiber.example.com'))
+                  interest='Wetting and leveling package for a new paint line', owner='rep-3', Phone='(706) 555-0148', Email='cmendes@chattahoocheepaint.example.com'))
 sources.pop(); statuses.remove('Working')
 while len(leads) < 100:
     div = R.choices(['MFG', 'HPP', 'NetSuite Integration'], [55, 30, 15])[0]
@@ -319,7 +325,7 @@ while len(leads) < 100:
     comp = make_name('clean' if div == 'NetSuite Integration' else R.choice(['tex', 'tex', 'ind']))
     dom = ''.join(ch for ch in comp.lower() if ch.isalnum())[:18]
     leads.append(dict(key=key('lead', len(leads) + 1), FirstName=f, LastName=l, Company=comp, Title=R.choice(['Purchasing Manager', 'Plant Manager', 'VP of Operations', 'Quality Manager', 'Owner', 'Procurement Director']),
-                      LeadSource=sources.pop(), Status=statuses.pop(), Industry='Consumer Services' if div == 'NetSuite Integration' else R.choice(['Textiles', 'Chemicals', 'Manufacturing']),
+                      LeadSource=sources.pop(), Status=statuses.pop(), Industry='Environmental' if div == 'NetSuite Integration' else R.choice(['Manufacturing', 'Chemicals', 'Energy', 'Agriculture']),
                       AnnualRevenue=R.choice([8, 12, 20, 35, 60, 90, 140, 220]) * 1000000, NumberOfEmployees=R.choice([40, 75, 120, 200, 350, 600, 900]),
                       City=c[0], StateCode=c[1], PostalCode=c[2], Street=f'{R.randint(100, 4800)} {R.choice(c[3])}', div=div,
                       interest=R.choice(LEAD_INTERESTS[div]), owner=R.choice(OWNERS[1:]), Phone=f'({c[4]}) 555-{R.randint(1000, 9999)}',
@@ -345,10 +351,11 @@ for person in contacts + leads:
 
 # ======================= OPPORTUNITIES =======================
 opps = []
-NP_REQUESTS = ['Low-VOC antimicrobial finish for nylon carpet', 'High-temp dispersant for polyester dyeing', 'Fluorine-free stain resist',
-               'Low-odor backcoat additive', 'Bio-based fiber softener', 'Antistat for solution-dyed nylon', 'Phosphate-free scour',
-               'Low-foam wetting agent for jet dyeing', 'Halogen-free flame retardant', 'Soil release for PET carpet', 'Custom defoamer for a new range',
-               'Enzyme-compatible leveling agent', 'Odor control finish for rugs', 'Water repellent for outdoor fabric']
+NP_REQUESTS = ['Low-VOC antimicrobial additive for interior paint', 'APEO-free wetting agent', 'Bio-based defoamer for waterborne coatings',
+               'Phosphate-free scale inhibitor', 'Solid biocide for cooling towers', 'Friction reducer for produced water',
+               'Flotation collector for copper ore', 'Sulfate-free emulsifier for personal care', 'Ester lubricant for aluminum rolling',
+               'Adjuvant for crop protection', 'Corrosion inhibitor for gathering lines', 'High-temperature dispersant for boiler water',
+               'Non-yellowing flow additive', 'Low-odor coalescent']
 LAB_NOTES = {'In Review': ['Chemistry looks compatible with what we run now. Need the customer\'s current SDS to confirm.',
                            'Reviewing raw material availability for this formulation.', 'Bench trial scheduled; results expected next week.'],
              'Approved': ['Approved. Sample batch run on the pilot line; CoA attached to the sample.', 'Approved with our standard spec; no new raw materials needed.'],
@@ -358,7 +365,7 @@ def opp(a, rt, name, stage, close, amount, vol, owner=None, **kw):
              close=close, Amount=amount, vol=vol, owner=owner or a['owner'], **kw)
     opps.append(o); return o
 # hero deals
-HERO_NP = opp(HERO, 'New_Product_RPDemo', 'Low-VOC antimicrobial finish', 'Feasibility Review', 120, 96000, 40000, req='Low-VOC antimicrobial finish for nylon carpet',
+HERO_NP = opp(HERO, 'New_Product_RPDemo', 'Low-VOC antimicrobial additive', 'Feasibility Review', 120, 96000, 40000, req='Low-VOC antimicrobial additive for interior paint',
               fstat='In Review', fsub=-6, lab='Chemistry looks compatible with what we run now. Need the customer\'s current SDS to confirm. If approved, a sample batch is possible in about two weeks.')
 fs80 = next(c for c in cps if c['a'] is HERO and c['code'] == 'FS-80')
 HERO_EP = opp(HERO, 'Existing_Product_RPDemo', 'FS-80 volume win-back', 'Commercial Review', 46, 132000, 80000, cp=fs80)
@@ -504,12 +511,12 @@ while len(events) < 220:
     else: day = R.randint(2, 30)
     event(a, R.choice(VISITS), day, R.choice([13, 14, 15, 16, 18]), contact_for(a, R.choice(['Purchasing', 'Plant Manager'])), 'Visit notes logged after the meeting.')
 # notes
-HERO_SUMMARY = ('Customer since 2011. Buys scouring and softening chemistry for three tufting lines in Dalton, plus HPP dispersants for their dye house. '
+HERO_SUMMARY = ('Customer since 2011. Buys wetting, defoaming and flow additives for three paint lines in Dalton, plus HPP water treatment polymers for the plant cooling towers. '
                 'Purchasing runs through Dale; Teresa decides on anything that touches the lines. Quarterly reviews in person. '
                 'Price sensitive on FS-80 since a competitor started calling in 2025.')
 notes.append(dict(key=key('note', 1), Title='2026 annual review: summary and asks', Body='Reviewed volumes by product. Asks: tighter delivery windows, a lower-VOC finish for Line 3, and a better FS-80 price before renewal.', link=f'Account:{HERO["key"]}'))
 notes.append(dict(key=key('note', 2), Title='FS-80 pricing history and competitor notes', Body='We dropped from $1.66 to $1.58 over 2025 to hold the business. Competitor quoting near $1.60. Our $1.72 renewal was denied on price.', link=f'Account:{HERO["key"]}'))
-notes.append(dict(key=key('note', 3), Title='Line 3 retrofit: what they will need from us', Body='Retrofit in Q1. Needs the antimicrobial finish approved by the lab, sample batch before production.', link=f'Account:{HERO["key"]}'))
+notes.append(dict(key=key('note', 3), Title='Line 3 retrofit: what they will need from us', Body='Retrofit in Q1. Needs the antimicrobial additive approved by the lab, sample batch before production.', link=f'Account:{HERO["key"]}'))
 NOTE_T = [('Annual review summary', 'Reviewed volume by product and next year\'s forecast. No major changes expected.'),
           ('Relationship history', 'Long-time customer. Key decisions run through purchasing and the plant manager.'),
           ('Pricing discussion', 'Customer asked for a volume tier. Proposed holding price for six months.'),

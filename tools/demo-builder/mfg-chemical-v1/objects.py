@@ -225,7 +225,7 @@ field(O, 'Outcome_Reason_RPDemo__c', 'Loss Reason', 'Picklist', values=['Price',
 # ---------- Product ----------
 field('Product2', 'Division_RPDemo__c', 'Division', 'Picklist', **{'global': 'Division_RPDemo__gvs'})
 field('Product2', 'Product_Category_RPDemo__c', 'Product Category', 'Picklist',
-      values=['Textile Auxiliaries', 'Surfactants', 'Dispersants', 'Coatings and Finishes', 'Specialty Additives'])
+      values=['Surfactants', 'Coatings Additives', 'Polymers', 'Esters', 'Mining and Energy', 'Water Treatment', 'Solid Water Treatment'])
 field('Product2', 'Unit_of_Measure_RPDemo__c', 'Unit of Measure', 'Picklist', values=['lb'], default='lb')
 field('Product2', 'Cost_per_Lb_RPDemo__c', 'Cost per Lb', 'Currency', precision=10, scale=2)
 field('Product2', 'Target_Margin_per_Lb_RPDemo__c', 'Target Margin per Lb', 'Currency', precision=10, scale=2)
