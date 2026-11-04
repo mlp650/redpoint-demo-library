@@ -554,8 +554,8 @@ for a in accounts:
 PB_KEY = 'mfg-pricebook-0001'
 save('01_Product2.csv', [dict(RPDemo_Key__c=p['key'], Name=p['name'], ProductCode=f'{p["div"][:3].upper()}-{c}', IsActive='true', Division_RPDemo__c=p['div'],
                               Product_Category_RPDemo__c=p['cat'], Unit_of_Measure_RPDemo__c='lb', Cost_per_Lb_RPDemo__c=p['cost'],
-                              Target_Margin_per_Lb_RPDemo__c=p['target'], Quote_Only_RPDemo__c='true' if p['qonly'] else 'false') for c, p in P.items()],
-     ['RPDemo_Key__c', 'Name', 'ProductCode', 'IsActive', 'Division_RPDemo__c', 'Product_Category_RPDemo__c', 'Unit_of_Measure_RPDemo__c', 'Cost_per_Lb_RPDemo__c', 'Target_Margin_per_Lb_RPDemo__c', 'Quote_Only_RPDemo__c'])
+                              Target_Margin_per_Lb_RPDemo__c=p['target'], Quote_Only_RPDemo__c='true' if p['qonly'] else 'false', List_Price_per_Lb_RPDemo__c=p['price'] or '') for c, p in P.items()],
+     ['RPDemo_Key__c', 'Name', 'ProductCode', 'IsActive', 'Division_RPDemo__c', 'Product_Category_RPDemo__c', 'Unit_of_Measure_RPDemo__c', 'Cost_per_Lb_RPDemo__c', 'Target_Margin_per_Lb_RPDemo__c', 'Quote_Only_RPDemo__c', 'List_Price_per_Lb_RPDemo__c'])
 save('02_Pricebook2.csv', [dict(RPDemo_Key__c=PB_KEY, Name='MFG Price Book', IsActive='true', Description='MFG Chemical list prices per lb.')],
      ['RPDemo_Key__c', 'Name', 'IsActive', 'Description'])
 lp = lambda p: p['price'] if p['price'] else 0

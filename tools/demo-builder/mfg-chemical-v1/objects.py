@@ -230,6 +230,12 @@ field('Product2', 'Unit_of_Measure_RPDemo__c', 'Unit of Measure', 'Picklist', va
 field('Product2', 'Cost_per_Lb_RPDemo__c', 'Cost per Lb', 'Currency', precision=10, scale=2)
 field('Product2', 'Target_Margin_per_Lb_RPDemo__c', 'Target Margin per Lb', 'Currency', precision=10, scale=2)
 field('Product2', 'Quote_Only_RPDemo__c', 'Quote Only', 'Checkbox')
+field('Product2', 'List_Price_per_Lb_RPDemo__c', 'List Price per Lb', 'Currency', precision=10, scale=2,
+      help='Published list price per lb, the same price as in the MFG Price Book.')
+field('Product2', 'Published_Price_RPDemo__c', 'Published Price', 'Formula', returns='Text',
+      formula=('IF(Quote_Only_RPDemo__c, "Quote only, priced per customer", '
+               '"$" & TEXT(FLOOR(List_Price_per_Lb_RPDemo__c)) & "." & RIGHT("0" & TEXT(ROUND(MOD(List_Price_per_Lb_RPDemo__c, 1) * 100, 0)), 2) & " / lb")'),
+      help='What a rep can quote without asking: the list price per lb, or "Quote only" for specialty and custom products.')
 
 # ---------- Quote and lines ----------
 field('Quote', 'Decline_Reason_RPDemo__c', 'Decline Reason', 'Picklist', values=['Price', 'Competitor', 'No Response'])

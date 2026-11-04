@@ -67,9 +67,10 @@ restore; trap - EXIT
 while IFS= read -r PS; do
   [[ -z "$PS" ]] && continue
   OUT="$(sf org assign permset --target-org "$ORG" --name "$PS" 2>&1)"
-  if [[ $? -eq 0 ]]; then echo "     permission set $PS assigned"
-  elif grep -q "Duplicate PermissionSetAssignment" <<< "$OUT"; then echo "     permission set $PS already assigned"
-  else echo "     ! permission set $PS NOT assigned:"; echo "$OUT" | tail -5 | sed 's/^/       /'; fi
+  # Judge by the message, not the exit code: CLI update notices can change the exit code on a successful assignment.
+  if grep -q "Duplicate PermissionSetAssignment" <<< "$OUT"; then echo "     permission set $PS already assigned"
+  elif grep -qiE "error|failures" <<< "$OUT"; then echo "     ! permission set $PS NOT assigned:"; echo "$OUT" | tail -5 | sed 's/^/       /'
+  else echo "     permission set $PS assigned"; fi
 done < <(cfg permissionSets)
 
 if [[ "$OPTION" == "--skip-data" ]]; then

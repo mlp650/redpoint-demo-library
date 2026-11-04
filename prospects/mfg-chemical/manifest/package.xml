@@ -131,7 +131,9 @@
         <members>PricebookEntry.RPDemo_Key__c</members>
         <members>Product2.Cost_per_Lb_RPDemo__c</members>
         <members>Product2.Division_RPDemo__c</members>
+        <members>Product2.List_Price_per_Lb_RPDemo__c</members>
         <members>Product2.Product_Category_RPDemo__c</members>
+        <members>Product2.Published_Price_RPDemo__c</members>
         <members>Product2.Quote_Only_RPDemo__c</members>
         <members>Product2.RPDemo_Key__c</members>
         <members>Product2.Target_Margin_per_Lb_RPDemo__c</members>
@@ -238,6 +240,7 @@
         <members>Product2.MFG_HPP_Division_RPDemo</members>
         <members>Product2.MFG_MFG_Division_RPDemo</members>
         <members>Product2.MFG_NetSuite_Products_RPDemo</members>
+        <members>Product2.MFG_Price_List_RPDemo</members>
         <members>Product2.MFG_Quote_Only_RPDemo</members>
         <members>Quote.MFG_Accepted_Quotes_RPDemo</members>
         <members>Quote.MFG_All_Quotes_RPDemo</members>

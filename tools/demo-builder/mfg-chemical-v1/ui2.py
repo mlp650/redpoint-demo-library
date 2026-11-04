@@ -142,6 +142,7 @@ lv('Product2', 'MFG_MFG_Division_RPDemo', X + 'MFG Division', p_cols, [prt, ('Di
 lv('Product2', 'MFG_HPP_Division_RPDemo', X + 'HPP Division', p_cols, [prt, ('Division_RPDemo__c', 'equals', 'HPP')])
 lv('Product2', 'MFG_NetSuite_Products_RPDemo', X + 'NetSuite Integration', p_cols, [prt, ('Division_RPDemo__c', 'equals', 'NetSuite Integration')])
 lv('Product2', 'MFG_Quote_Only_RPDemo', X + 'Quote Only', p_cols, [prt, ('Quote_Only_RPDemo__c', 'equals', '1')])
+lv('Product2', 'MFG_Price_List_RPDemo', X + 'Price List', ['PRODUCT2.NAME', 'Division_RPDemo__c', 'Product_Category_RPDemo__c', 'Published_Price_RPDemo__c'], [prt])
 cp_cols = ['NAME', 'Account_RPDemo__c', 'Product_RPDemo__c', 'ERP_Source_RPDemo__c', 'Last_Order_Date_RPDemo__c', 'Lbs_Last_12_Months_RPDemo__c', 'Trend_RPDemo__c', 'Margin_per_Lb_12_Months_RPDemo__c']
 lv(CP, 'MFG_All_Customer_Products_RPDemo', X + 'All', cp_cols, [])
 lv(CP, 'MFG_Declining_Volume_RPDemo', X + 'Declining Volume', cp_cols, [('Volume_Trend_RPDemo__c', 'lessThan', '0')])

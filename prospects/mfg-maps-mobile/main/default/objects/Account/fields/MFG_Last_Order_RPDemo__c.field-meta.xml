@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFG_Last_Order_RPDemo__c</fullName>
+    <label>MFG Last Order</label>
+    <required>false</required>
+    <type>Date</type>
+</CustomField>

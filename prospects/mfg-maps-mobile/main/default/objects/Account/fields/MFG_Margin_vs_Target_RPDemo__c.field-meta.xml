@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFG_Margin_vs_Target_RPDemo__c</fullName>
+    <inlineHelpText>Products earning their target margin per lb.</inlineHelpText>
+    <label>MFG Margin vs Target</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

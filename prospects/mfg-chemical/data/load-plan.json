@@ -91,7 +91,7 @@
       "label": "Hero win-back deal",
       "file": "10_Opportunity.csv",
       "match": {
-        "Name": "Ridgeway – FS-80 volume win-back"
+        "Name": "Ridgeway \u2013 FS-80 volume win-back"
       },
       "fields": [
         "StageName",
@@ -103,7 +103,7 @@
       "label": "Hero FS-80",
       "file": "08_Customer_Product.csv",
       "match": {
-        "Name": "Ridgeway · Flow and Leveling Agent FS-80"
+        "Name": "Ridgeway \u00b7 Flow and Leveling Agent FS-80"
       },
       "fields": [
         "Last_Order_Date_RPDemo__c",

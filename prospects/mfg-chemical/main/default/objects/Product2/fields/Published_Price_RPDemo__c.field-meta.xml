@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Published_Price_RPDemo__c</fullName>
+    <formula>IF(Quote_Only_RPDemo__c, "Quote only, priced per customer", "$" &amp; TEXT(FLOOR(List_Price_per_Lb_RPDemo__c)) &amp; "." &amp; RIGHT("0" &amp; TEXT(ROUND(MOD(List_Price_per_Lb_RPDemo__c, 1) * 100, 0)), 2) &amp; " / lb")</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>What a rep can quote without asking: the list price per lb, or "Quote only" for specialty and custom products.</inlineHelpText>
+    <label>Published Price</label>
+    <type>Text</type>
+</CustomField>
