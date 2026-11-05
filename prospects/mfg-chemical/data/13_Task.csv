@@ -444,7 +444,7 @@
 "mfg-task-0443","Call with buyer: sample feedback","Completed","Normal","D-196","Call","Account:mfg-acct-0100","","rep-1","Sample performed well on the pilot run. Wants a second trial."
 "mfg-task-0444","Call with Dale: FS-80 volume","Completed","Normal","D-21","Call","Account:mfg-acct-0001","Contact:mfg-con-0001","presenter","Competitor quoting FS-80 near $1.60/lb."
 "mfg-task-0445","Email: Q3 price letter","Completed","Normal","D-60","Email","Account:mfg-acct-0001","Contact:mfg-con-0001","presenter","Sent the Q3 price letter."
-"mfg-task-0446","Send FS-80 win-back quote","Not Started","High","D+1","Task","Opportunity:mfg-opp-0002","Contact:mfg-con-0001","presenter","Price against last paid ($1.58) and target margin."
+"mfg-task-0446","Send FS-80 win-back quote","Not Started","High","D+0","Task","Opportunity:mfg-opp-0002","Contact:mfg-con-0001","presenter","Price against last paid ($1.58) and target margin."
 "mfg-task-0447","Send updated CoA for LB-60","Not Started","Normal","D+4","Task","Account:mfg-acct-0090","Contact:mfg-con-0317","rep-2",""
 "mfg-task-0448","Send updated CoA for SC-3","Not Started","Normal","D+2","Task","Account:mfg-acct-0074","Contact:mfg-con-0262","rep-4",""
 "mfg-task-0449","Send updated CoA for NS-90","Not Started","Normal","D+6","Task","Account:mfg-acct-0100","","rep-1",""
@@ -805,3 +805,7 @@ To: Carla Mendes <cmendes@chattahoocheepaint.example.com>
 Subject: RE: MFG coatings additives overview
 
 Carla, attached are the TDS for Wetting Agent WA-45 and Flow and Leveling Agent FS-80. Happy to send samples. Who should I work with in your lab?"
+"mfg-task-0782","Call Oak Hollow: orders have stopped","Not Started","High","D+0","Task","Account:mfg-acct-0007","Contact:mfg-con-0024","presenter","Grade D. Find out why orders stopped before planning the next visit."
+"mfg-task-0783","Get the low-VOC additive SDS from the lab for Teresa","Not Started","Normal","D+0","Task","Opportunity:mfg-opp-0001","Contact:mfg-con-0002","presenter","Raj needs the SDS before Ridgeway can run the Line 3 trial."
+"mfg-task-0784","Prep for the Greenway Minerals check-in","Not Started","Normal","D+0","Task","Account:mfg-acct-0028","Contact:mfg-con-0099","presenter","Grade C and slipping. Bring volume by product for the last 12 months."
+"mfg-task-0785","Research Granite Water Services before the intro visit","Not Started","Normal","D+0","Task","","Lead:mfg-lead-0007","presenter","ZoomInfo prospect, five minutes from Greenway. Interest: Flocculant for wastewater treatment"
