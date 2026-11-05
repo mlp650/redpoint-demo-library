@@ -4,7 +4,15 @@
     <description>Pricing and volume on products the customer already buys.</description>
     <isActive>true</isActive>
     <values>
-        <fullName>Closed Lost</fullName>
+        <fullName>Qualified</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pricing Review</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Price Negotiation</fullName>
         <default>false</default>
     </values>
     <values>
@@ -12,11 +20,7 @@
         <default>false</default>
     </values>
     <values>
-        <fullName>Commercial Review</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Qualified</fullName>
+        <fullName>Closed Lost</fullName>
         <default>false</default>
     </values>
 </BusinessProcess>

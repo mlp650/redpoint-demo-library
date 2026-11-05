@@ -69,12 +69,30 @@
         <won>false</won>
     </standardValue>
     <standardValue>
+        <fullName>Pricing Review</fullName>
+        <default>false</default>
+        <label>Pricing Review</label>
+        <closed>false</closed>
+        <forecastCategory>BestCase</forecastCategory>
+        <probability>50</probability>
+        <won>false</won>
+    </standardValue>
+    <standardValue>
         <fullName>Commercial Review</fullName>
         <default>false</default>
         <label>Commercial Review</label>
         <closed>false</closed>
         <forecastCategory>BestCase</forecastCategory>
         <probability>70</probability>
+        <won>false</won>
+    </standardValue>
+    <standardValue>
+        <fullName>Price Negotiation</fullName>
+        <default>false</default>
+        <label>Price Negotiation</label>
+        <closed>false</closed>
+        <forecastCategory>BestCase</forecastCategory>
+        <probability>75</probability>
         <won>false</won>
     </standardValue>
     <standardValue>

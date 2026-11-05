@@ -443,6 +443,14 @@ for l in qlines:
     if l['price'] == 0:
         p = P[l['code']]; l['price'] = round((p['price'] or p['cost'] + p['target'] + 0.15) * 0.97, 2)
 
+# Existing Product deals in Commercial Review become Pricing Review (no quote out yet) or Price Negotiation (a quote has been
+# presented: the customer has it). The hero win-back is in negotiation.
+for o in opps:
+    if o['rt'] == 'Existing_Product_RPDemo' and o['StageName'] == 'Commercial Review':
+        mine = [q for q in quotes if q['o'] is o]
+        latest = max(mine, key=lambda q: q['day'])['status'] if mine else 'Draft'
+        o['StageName'] = 'Price Negotiation' if (latest == 'Presented' or o is HERO_EP) else 'Pricing Review'
+
 # ======================= ACTIVITIES AND NOTES =======================
 tasks, events, notes = [], [], []
 CALLS = [('Call with {c}: reorder timing', 'Confirmed next reorder window and truck consolidation.'),
@@ -695,6 +703,8 @@ fr = [o for o in opps if o['StageName'] == 'Feasibility Review']
 ages = sorted(-o['fsub'] for o in fr)
 check('Feasibility reviews span green, amber and red', ages[0] < 14 and any(14 <= x <= 30 for x in ages) and ages[-1] > 30, str(ages))
 g = Counter(a['grade'] for a in accounts)
+ep_stages = Counter(o['StageName'] for o in opps if o['rt'] == 'Existing_Product_RPDemo')
+check('Existing Product deals use the new stages', ep_stages['Pricing Review'] > 0 and ep_stages['Price Negotiation'] > 0 and ep_stages['Commercial Review'] == 0 and HERO_EP['StageName'] == 'Price Negotiation', dict(ep_stages))
 check('Grade spread roughly A 22, B 35, C 28, D 15', all(abs(g[k] - v) <= 12 for k, v in dict(A=22, B=35, C=28, D=15).items()), dict(sorted(g.items())))
 check('Hero relationship is Strong', HERO['rel'] == 'Strong', HERO['rel'])
 check('Hero grades B', HERO['grade'] == 'B', f'{HERO["grade"]} ({HERO["score"]}): {HERO["rel"]}, growth {HERO["growth"]}, pressure {HERO["pressure"]}')

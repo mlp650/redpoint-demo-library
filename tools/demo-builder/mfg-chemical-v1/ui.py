@@ -8,7 +8,8 @@ def readvals(path):
 
 # ---------- standard value sets: the SDO's full list plus ours ----------
 t = open(f'{V}/standardValueSets/OpportunityStage.standardValueSet-meta.xml').read()
-new = [('Qualified', 10, 'Pipeline'), ('Feasibility Review', 25, 'Pipeline'), ('Sample / Evaluation', 45, 'BestCase'), ('Commercial Review', 70, 'BestCase')]
+new = [('Qualified', 10, 'Pipeline'), ('Feasibility Review', 25, 'Pipeline'), ('Sample / Evaluation', 45, 'BestCase'), ('Pricing Review', 50, 'BestCase'),
+       ('Commercial Review', 70, 'BestCase'), ('Price Negotiation', 75, 'BestCase')]
 ins = ''.join(f'''    <standardValue>
         <fullName>{esc(n)}</fullName>
         <default>false</default>
@@ -37,7 +38,7 @@ def bp(obj, name, values, default=None, desc=''):
           wrap('BusinessProcess', f'    <fullName>{name}</fullName>\n    <description>{esc(desc)}</description>\n    <isActive>true</isActive>{vals}'))
     add('BusinessProcess', f'{obj}.{name}')
 NEWP = ['Qualified', 'Feasibility Review', 'Sample / Evaluation', 'Commercial Review', 'Closed Won', 'Closed Lost']
-EXP = ['Qualified', 'Commercial Review', 'Closed Won', 'Closed Lost']
+EXP = ['Qualified', 'Pricing Review', 'Price Negotiation', 'Closed Won', 'Closed Lost']
 bp('Opportunity', 'New_Product_RPDemo', NEWP, desc='New chemical requests: lab feasibility before any quote.')
 bp('Opportunity', 'Existing_Product_RPDemo', EXP, desc='Pricing and volume on products the customer already buys.')
 bp('Lead', 'MFG_Lead_RPDemo', ['New', 'Working', 'Qualified', 'Unqualified', 'Converted'], default='New', desc='MFG lead process.')
@@ -110,8 +111,9 @@ path('MFG_New_Product_Path_RPDemo', 'MFG New Product (RPDemo)', 'Opportunity', '
     ('Closed Lost', ['Outcome_Reason_RPDemo__c'], 'Record why it was lost, including a lab decline.')])
 path('MFG_Existing_Product_Path_RPDemo', 'MFG Existing Product (RPDemo)', 'Opportunity', 'StageName', 'Existing_Product_RPDemo', [
     ('Qualified', ['Customer_Product_RPDemo__c', 'Estimated_Annual_Volume_Lbs_RPDemo__c'], 'Link the customer product so its price, margin and trend are on hand.'),
-    ('Commercial Review', ['Amount'], 'Quote per lb against the last price paid and the target margin.'),
-    ('Closed Lost', ['Outcome_Reason_RPDemo__c'], 'Record why it was lost.')])
+    ('Pricing Review', ['Amount', 'Estimated_Annual_Volume_Lbs_RPDemo__c'], 'Price per lb against the last price paid and the target margin before anything goes out.'),
+    ('Price Negotiation', ['Outcome_Reason_RPDemo__c'], 'Every revision is a new quote, so the full pricing history stays on the deal.'),
+    ('Closed Lost', ['Outcome_Reason_RPDemo__c'], 'Record why. Price and competitor losses feed the margin conversation.')])
 path('MFG_Lead_Path_RPDemo', 'MFG Lead (RPDemo)', 'Lead', 'Status', 'MFG_Lead_RPDemo', [
     ('New', ['LeadSource', 'Division_of_Interest_RPDemo__c'], 'New prospect. ZoomInfo fills in the company profile.'),
     ('Working', ['Product_Interest_RPDemo__c'], 'Capture what they need. It becomes the requested product on conversion.')])
