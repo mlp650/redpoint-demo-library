@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <compactLayouts>
+        <fullName>Max_Trans_Lead</fullName>
+        <fields>Name</fields>
+        <fields>Company</fields>
+        <fields>Priority_Score__c</fields>
+        <fields>Pool_Status__c</fields>
+        <fields>Phone</fields>
+        <fields>Email</fields>
+        <label>Max Trans Lead</label>
+    </compactLayouts>
+    <fields>
+        <fullName>Days_Since_Last_Contact__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(
+    ISBLANK(LastActivityDate),
+    NULL,
+    TODAY() - LastActivityDate
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Days Since Last Contact</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Employee_Count__c</fullName>
+        <externalId>false</externalId>
+        <label>Employee Count</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Estimated_Annual_Revenue__c</fullName>
+        <label>Estimated Annual Revenue</label>
+        <precision>16</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Expected_RFP_Date__c</fullName>
+        <label>Expected RFP Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Lane_Compatibility__c</fullName>
+        <label>Lane Compatibility</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Strong</fullName>
+                    <default>false</default>
+                    <label>Strong</label>
+                </value>
+                <value>
+                    <fullName>Moderate</fullName>
+                    <default>false</default>
+                    <label>Moderate</label>
+                </value>
+                <value>
+                    <fullName>Limited</fullName>
+                    <default>false</default>
+                    <label>Limited</label>
+                </value>
+                <value>
+                    <fullName>Unknown</fullName>
+                    <default>false</default>
+                    <label>Unknown</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Pause_Reason__c</fullName>
+        <label>Pause Reason</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Seasonal</fullName>
+                    <default>false</default>
+                    <label>Seasonal</label>
+                </value>
+                <value>
+                    <fullName>Call Back Later</fullName>
+                    <default>false</default>
+                    <label>Call Back Later</label>
+                </value>
+                <value>
+                    <fullName>Not Interested</fullName>
+                    <default>false</default>
+                    <label>Not Interested</label>
+                </value>
+                <value>
+                    <fullName>No Response</fullName>
+                    <default>false</default>
+                    <label>No Response</label>
+                </value>
+                <value>
+                    <fullName>Rep Left Company</fullName>
+                    <default>false</default>
+                    <label>Rep Left Company</label>
+                </value>
+                <value>
+                    <fullName>RFP Pending</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>RFP Pending</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Pool_Status__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(
+    LEFT(OwnerId, 3) = &quot;00G&quot;,
+    &quot;In pool&quot;,
+    IF(
+        ISPICKVAL(Pause_Reason__c, &quot;RFP Pending&quot;) &amp;&amp;
+        NOT(ISBLANK(Expected_RFP_Date__c)),
+        &quot;Protected: RFP expected &quot; &amp;
+        TEXT(Expected_RFP_Date__c),
+        IF(
+            ISBLANK(LastActivityDate),
+            &quot;Not yet contacted&quot;,
+            IF(
+                TODAY() - LastActivityDate &gt;= 30,
+                &quot;Overdue: returns to pool&quot;,
+                &quot;Returns to pool in &quot; &amp;
+                TEXT(30 - (TODAY() - LastActivityDate)) &amp;
+                &quot; days&quot;
+            )
+        )
+    )
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Pool Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Primary_Commodity__c</fullName>
+        <label>Primary Commodity</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Building Materials</fullName>
+                    <default>false</default>
+                    <label>Building Materials</label>
+                </value>
+                <value>
+                    <fullName>Steel &amp; Metals</fullName>
+                    <default>false</default>
+                    <label>Steel &amp; Metals</label>
+                </value>
+                <value>
+                    <fullName>Food &amp; Beverage</fullName>
+                    <default>false</default>
+                    <label>Food &amp; Beverage</label>
+                </value>
+                <value>
+                    <fullName>Consumer Goods</fullName>
+                    <default>false</default>
+                    <label>Consumer Goods</label>
+                </value>
+                <value>
+                    <fullName>Other</fullName>
+                    <default>false</default>
+                    <label>Other</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Priority__c</fullName>
+        <externalId>false</externalId>
+        <formula>TEXT(Rating)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Priority</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Priority_Reason__c</fullName>
+        <label>Priority Reason</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackHistory>false</trackHistory>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Priority_Score__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(
+    ISBLANK(Estimated_Annual_Revenue__c), 0,
+    IF(
+        Estimated_Annual_Revenue__c &gt;= 100000000, 30,
+        IF(
+            Estimated_Annual_Revenue__c &gt;= 25000000, 20,
+            IF(
+                Estimated_Annual_Revenue__c &gt;= 10000000, 10, 0
+            )
+        )
+    )
+)
++
+IF(
+    ISBLANK(Employee_Count__c), 0,
+    IF(
+        Employee_Count__c &gt;= 500, 15,
+        IF(
+            Employee_Count__c &gt;= 100, 10,
+            IF(Employee_Count__c &gt;= 25, 5, 0)
+        )
+    )
+)
++
+CASE(
+    TEXT(Primary_Commodity__c),
+    &quot;Building Materials&quot;, 20,
+    &quot;Steel &amp; Metals&quot;, 20,
+    &quot;Food &amp; Beverage&quot;, 15,
+    &quot;Consumer Goods&quot;, 10,
+    0
+)
++
+CASE(
+    TEXT(Lane_Compatibility__c),
+    &quot;Strong&quot;, 35,
+    &quot;Moderate&quot;, 20,
+    &quot;Limited&quot;, 5,
+    0
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Priority Score</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackHistory>false</trackHistory>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Source__c</fullName>
+        <externalId>false</externalId>
+        <formula>IMAGE(
+  CASE(
+    LeadSource,
+    &quot;Website&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/website.png&quot;,
+    &quot;Social Media&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/social.png&quot;,
+    &quot;Marketing Event&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/marketing.png&quot;,
+    &quot;Referral&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/referral.png&quot;,
+    &quot;Cold Call&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/coldcall.png&quot;,
+    &quot;Community&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/community.png&quot;,
+    &quot;Inbound Call&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/inboundcall.png&quot;,
+    &quot;Partner&quot;, &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/partner.png&quot;,
+    &quot;https://sdo-master.s3.us-west-1.amazonaws.com/icons/website.png&quot;
+  ),
+  &quot;&quot;, 22, 22
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Source</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <listViews>
+        <fullName>Prospect_Pool_Lead</fullName>
+        <filterScope>Queue</filterScope>
+        <label>Prospect Pool</label>
+        <queue>Prospect_Pool</queue>
+        <sharedTo>
+            <allInternalUsers></allInternalUsers>
+        </sharedTo>
+    </listViews>
+    <listViews>
+        <fullName>Max_Trans_Leads</fullName>
+        <columns>FULL_NAME</columns>
+        <columns>LEAD.COMPANY</columns>
+        <columns>Priority_Score__c</columns>
+        <columns>Pool_Status__c</columns>
+        <columns>LEAD.LEAD_SOURCE</columns>
+        <columns>CORE.USERS.ALIAS</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>LEAD.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Lead.Max_Trans_Lead_Record</value>
+        </filters>
+        <label>Max Trans Leads</label>
+    </listViews>
+    <recordTypes>
+        <fullName>Max_Trans_Lead_Record</fullName>
+        <active>true</active>
+        <businessProcess>Sales Lead</businessProcess>
+        <compactLayoutAssignment>Max_Trans_Lead</compactLayoutAssignment>
+        <label>Max Trans Lead Record</label>
+        <picklistValues>
+            <picklist>Industry</picklist>
+            <values>
+                <fullName>Agriculture</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Apparel</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Banking</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Biotechnology</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Chemicals</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Communications</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Construction</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Consulting</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Education</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Electronics</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Energy</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Engineering</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Entertainment</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Environmental</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Food %26 Beverage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Government</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Hospitality</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Machinery</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Manufacturing</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Media</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Not For Profit</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Recreation</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Retail</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Shipping</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Technology</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Telecommunications</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Transportation</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Utilities</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Lane_Compatibility__c</picklist>
+            <values>
+                <fullName>Limited</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Moderate</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Strong</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Unknown</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>LeadSource</picklist>
+            <values>
+                <fullName>Partner</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Name</picklist>
+            <values>
+                <fullName>Dr%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Mr%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Mrs%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Ms%2E</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Prof%2E</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Pause_Reason__c</picklist>
+            <values>
+                <fullName>Call Back Later</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>No Response</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Not Interested</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Rep Left Company</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Seasonal</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Primary_Commodity__c</picklist>
+            <values>
+                <fullName>Building Materials</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Consumer Goods</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Food %26 Beverage</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Other</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Steel %26 Metals</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+        <picklistValues>
+            <picklist>Rating</picklist>
+            <values>
+                <fullName>Hot</fullName>
+                <default>false</default>
+            </values>
+            <values>
+                <fullName>Warm</fullName>
+                <default>false</default>
+            </values>
+        </picklistValues>
+    </recordTypes>
+</CustomObject>

@@ -33,7 +33,7 @@ in ChatGPT. This folder is the demo exactly as built; the generic version is the
 - **App:** Max Trans Sales (Home, Leads, Accounts, Contacts, Quotes, Opportunities, Reports, Dashboards) with the
   MaxTrans theme.
 
-Data at capture: 71 accounts, 178 leads (`MT-` keys), 65 RFP opportunities, 202 Max Trans quotes, 763 McLeod Orders.
+Data at capture: 71 accounts, 141 contacts, 178 leads (`MT-` keys), 65 RFP opportunities, 202 Max Trans quotes, 763 McLeod Orders, 268 tasks, 5 events.
 Heroes: Great Lakes Bar & Steel (order history, stale-account story), Kevin Marsh claiming a lead, Riverbend
 Packaging returning to the pool, Southern Pine Building Products (live conversion on Oct 14).
 
@@ -65,4 +65,4 @@ Max Trans layouts also show leftovers from other demos (Project Role related lis
 
 ## Restore
 
-Not yet restorable. See the restore checklist in `docs/process.md`.
+See `restorable/README.md`: `bash archive/max-trans/restorable/restore.sh <org-alias>`.

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LeadConvertSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowOwnerChange>true</allowOwnerChange>
+    <objectMapping>
+        <inputObject>Lead</inputObject>
+        <mappingFields>
+            <inputField>Lane_Compatibility__c</inputField>
+            <outputField>Lane_Compatibility__c</outputField>
+        </mappingFields>
+        <mappingFields>
+            <inputField>Primary_Commodity__c</inputField>
+            <outputField>Primary_Commodity__c</outputField>
+        </mappingFields>
+        <mappingFields>
+            <inputField>Employee_Count__c</inputField>
+            <outputField>Employee_Count__c</outputField>
+        </mappingFields>
+        <mappingFields>
+            <inputField>Estimated_Annual_Revenue__c</inputField>
+            <outputField>Estimated_Annual_Revenue__c</outputField>
+        </mappingFields>
+        <outputObject>Account</outputObject>
+    </objectMapping>
+    <opportunityCreationOptions>VisibleOptional</opportunityCreationOptions>
+</LeadConvertSettings>
