@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pool_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    LEFT(OwnerId, 3) = &quot;00G&quot;,
+    &quot;In pool&quot;,
+    IF(
+        ISPICKVAL(Pause_Reason__c, &quot;RFP Pending&quot;) &amp;&amp;
+        NOT(ISBLANK(Expected_RFP_Date__c)),
+        &quot;Protected: RFP expected &quot; &amp;
+        TEXT(Expected_RFP_Date__c),
+        IF(
+            ISBLANK(LastActivityDate),
+            &quot;Not yet contacted&quot;,
+            IF(
+                TODAY() - LastActivityDate &gt;= 30,
+                &quot;Overdue: returns to pool&quot;,
+                &quot;Returns to pool in &quot; &amp;
+                TEXT(30 - (TODAY() - LastActivityDate)) &amp;
+                &quot; days&quot;
+            )
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Pool Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

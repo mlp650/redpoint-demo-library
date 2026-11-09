@@ -1,0 +1,1 @@
+SELECT Id, Name, Account__c, Account__r.Name, Ship_Date__c, Revenue__c, Cost__c, Margin__c, Margin_Pct__c, Origin__c, Destination__c, Team__c, External_ID__c, CreatedDate FROM McLeod_Order__c

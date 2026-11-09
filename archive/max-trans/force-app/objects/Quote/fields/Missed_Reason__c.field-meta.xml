@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Missed_Reason__c</fullName>
+    <label>Missed Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Response Delayed</fullName>
+                <default>false</default>
+                <label>Response Delayed</label>
+            </value>
+            <value>
+                <fullName>Customer Deadline Passed</fullName>
+                <default>false</default>
+                <label>Customer Deadline Passed</label>
+            </value>
+            <value>
+                <fullName>Request Overlooked</fullName>
+                <default>false</default>
+                <label>Request Overlooked</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

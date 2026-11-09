@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>QUOTE_NAME</field>
+    </columns>
+    <columns>
+        <field>QUOTE_NUMBER</field>
+    </columns>
+    <columns>
+        <field>Q.STATUS</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Q.GRAND_TOTAL</field>
+    </columns>
+    <currency>USD</currency>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Week</dateGranularity>
+        <field>Q.CREATED_DATE</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Quote Volume Over Time</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>QuoteWithoutOpp</reportType>
+    <scope>user</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Q.CREATED_DATE</dateColumn>
+        <endDate>2026-10-13</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2026-10-10</startDate>
+    </timeFrameFilter>
+</Report>

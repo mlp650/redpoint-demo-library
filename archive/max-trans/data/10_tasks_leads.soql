@@ -1,0 +1,1 @@
+SELECT Id, Subject, Status, Priority, ActivityDate, TaskSubtype, WhoId, Who.Name, Description, Owner.Name, CreatedDate FROM Task WHERE WhoId IN (SELECT Id FROM Lead WHERE RecordType.DeveloperName = 'Max_Trans_Lead_Record')

@@ -1,0 +1,1 @@
+SELECT Id, Name, AccountId, Account.Name, RecordType.DeveloperName, StageName, Amount, CloseDate, Probability, LeadSource, Type, NextStep, Description, Owner.Name, Bid_Due_Date__c, Days_Until_Bid_Due__c, Proposal_Sent_Date__c, External_ID__c, CreatedDate FROM Opportunity WHERE RecordType.DeveloperName = 'Max_Trans_Opportunity_Record'

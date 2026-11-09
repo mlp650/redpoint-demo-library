@@ -1,0 +1,1 @@
+SELECT Id, FirstName, LastName, Title, Email, Phone, MobilePhone, AccountId, Account.Name, RecordType.DeveloperName, MailingStreet, MailingCity, MailingState, MailingPostalCode, Owner.Name, External_ID__c, Description FROM Contact WHERE RecordType.DeveloperName = 'Max_Trans_Contact_Record'

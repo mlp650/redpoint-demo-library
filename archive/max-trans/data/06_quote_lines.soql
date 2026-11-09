@@ -1,0 +1,1 @@
+SELECT Id, QuoteId, Quote.Name, Product2.Name, Quantity, UnitPrice, TotalPrice, Description, Origin__c, Destination__c, Equipment__c, Pickup_Date__c FROM QuoteLineItem WHERE Quote.Account.RecordType.DeveloperName = 'Max_Trans_Account_Record'
