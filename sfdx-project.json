@@ -22,6 +22,9 @@
     },
     {
       "path": "prospects/mfg-maps-mobile"
+    },
+    {
+      "path": "demo-types/fuel-distribution"
     }
   ]
 }
