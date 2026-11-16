@@ -83,7 +83,9 @@
         <members>Account.Volume_Trend_RPDemo__c</members>
         <members>Account.Weight_Lbs_Sum_RPDemo__c</members>
         <members>Account.Weighted_Score_Sum_RPDemo__c</members>
+        <members>Activity.Competitor_Activity__c</members>
         <members>Activity.RPDemo_Key__c</members>
+        <members>Activity.Visit_Outcome__c</members>
         <members>Contact.Contact_Notes_RPDemo__c</members>
         <members>Contact.Customer_Role_RPDemo__c</members>
         <members>Contact.RPDemo_Key__c</members>

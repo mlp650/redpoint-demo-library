@@ -33,23 +33,13 @@ sf project retrieve start --manifest "$DEMO/manifest/package.xml" --target-org "
 SRC="$SCRATCH"; [[ -d "$SCRATCH/main/default" ]] && SRC="$SCRATCH/main/default"
 [[ -n "$(find "$SRC" -type f 2>/dev/null | head -1)" ]] || { echo "CAPTURE FAILED: the retrieve returned no files. Nothing in the repo was changed."; exit 1; }
 
-# Global value sets come back without the __gvs ending the manifest uses: keep this folder's file names.
-if [[ -d "$SRC/globalValueSets" ]]; then
-  for f in "$SRC"/globalValueSets/*.globalValueSet-meta.xml; do
-    [[ -f "$f" ]] || continue
-    B="$(basename "$f" .globalValueSet-meta.xml)"
-    [[ "$B" != *__gvs && -f "$DEST/globalValueSets/${B}__gvs.globalValueSet-meta.xml" ]] && mv "$f" "$SRC/globalValueSets/${B}__gvs.globalValueSet-meta.xml"
-  done
-fi
-# The foundation's files (the RPDemo key fields) are in every manifest but live in foundation/, not in the demo folder.
-while IFS= read -r f; do rm -f "$SRC/${f#foundation/main/default/}"; done < <(find foundation/main/default -type f)
-
-COUNT="$(find "$SRC" -type f | wc -l | tr -d ' ')"
-cp -r "$SRC"/. "$DEST"/
+# Copy into this demo folder only. capture-merge.js puts each file over the folder's existing file for the same
+# component (the org spells some file names differently), and leaves the foundation's key fields out.
+"$NODE" "$REPO_ROOT/scripts/capture-merge.js" "$SRC" "$DEST" "$REPO_ROOT/foundation/main/default" || { echo "CAPTURE STOPPED while copying. Review with: git status --short -- $DEMO"; exit 1; }
 # A retrieved profile carries the org's whole Admin profile (system permissions, login IP ranges).
 # The demo only ships layout assignments and record type visibility, so trim it back every time.
 if [[ -f "$PROFILE" ]]; then
   "$NODE" "$REPO_ROOT/scripts/trim-profile.js" "$PROFILE" "$BEFORE" || { echo "CAPTURE STOPPED: could not trim the Admin profile. Do not commit $PROFILE."; exit 1; }
 fi
-echo "Captured $COUNT files from $ORG into $DEMO. No other folder was touched."
+echo "Captured from $ORG into $DEMO. No other folder was touched."
 echo "Review with: git status --short -- $DEMO"
