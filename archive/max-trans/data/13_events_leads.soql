@@ -1,0 +1,1 @@
+SELECT Id, Subject, StartDateTime, EndDateTime, Location, WhatId, What.Name, WhoId, Who.Name, Description, Owner.Name FROM Event WHERE WhoId IN (SELECT Id FROM Lead WHERE RecordType.DeveloperName = 'Max_Trans_Lead_Record')

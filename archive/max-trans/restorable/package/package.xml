@@ -10,6 +10,8 @@
     </types>
     <types>
         <members>Lead.Max_Trans_Lead</members>
+        <members>Opportunity.Max_Trans_RFP_Compact</members>
+        <members>Account.Max_Trans_Account_Compact</members>
         <name>CompactLayout</name>
     </types>
     <types>
@@ -86,6 +88,7 @@
     <types>
         <members>Max_Trans_Sales_UtilityBar</members>
         <members>Max_Trans_Account_Page</members>
+        <members>Max_Trans_Home</members>
         <members>Max_Trans_Lead_Page</members>
         <name>FlexiPage</name>
     </types>
@@ -109,6 +112,7 @@
     </types>
     <types>
         <members>Lead.Prospect_Pool_Lead</members>
+        <members>Lead.Unclaimed_Leads</members>
         <members>McLeod_Order__c.All</members>
         <members>Account.Max_Trans_Accounts</members>
         <members>Lead.Max_Trans_Leads</members>

@@ -1,0 +1,4 @@
+Id,Subject,StartDateTime,EndDateTime,Location,WhatId,What.Name,WhoId,Who.Name,Description,Owner.Name
+00UHo00000T5py7MAB,GLBS RFP kickoff call,2026-10-02T15:00:00.000+0000,2026-10-02T15:30:00.000+0000,Teams,006Ho00000dIjcYIAS,GLBS 2027 Dry Van & Flatbed RFP,003Ho00002EseeHIAR,Linda Ortiz,Linda walked through the 2027 RFP timeline and lane file.,Marc Parsons
+00UHo00000T5py8MAB,GLBS RFP clarification call,2026-10-15T16:00:00.000+0000,2026-10-15T16:30:00.000+0000,Teams,006Ho00000dIjcYIAS,GLBS 2027 Dry Van & Flatbed RFP,003Ho00002EseeHIAR,Linda Ortiz,Questions on Southeast volumes and flatbed tarping requirements.,Marc Parsons
+00UHo00000T5py9MAB,GLBS bid readout with procurement,2026-11-06T16:00:00.000+0000,2026-11-06T16:45:00.000+0000,"Great Lakes HQ, Chicago",006Ho00000dIjcYIAS,GLBS 2027 Dry Van & Flatbed RFP,003Ho00002EseeHIAR,Linda Ortiz,Walk Linda through the submitted bid.,Marc Parsons

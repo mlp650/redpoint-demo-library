@@ -1,44 +1,50 @@
 # Max Trans: restorable version
 
-The as-built archive (`archive/max-trans/force-app`) is the untouched record. This folder is a copy that deploys into
-an SDO with one command and shows the demo in its own app:
+The as-built archive (`archive/max-trans/force-app`) is the untouched record. This folder is a copy that restores
+the demo into an SDO so it looks and behaves the way it did when it was shown on Oct 14, 2026:
 
-    bash archive/max-trans/restorable/restore.sh <org-alias>
+    bash archive/max-trans/restorable/restore.sh <org-alias>              # relabels Opportunity org-wide, as Max Trans did
+    bash archive/max-trans/restorable/restore.sh <org-alias> --keep-labels # leaves the Opportunity label alone
 
-Then: App Launcher > **Max Trans Sales**. List views: Max Trans Accounts, Max Trans Leads, Prospect Pool, Max Trans RFPs.
+Then: App Launcher > **Max Trans Sales**. To match the demo's red theme and logo, activate the MaxTrans theme
+(Setup > Themes and Branding > MaxTrans > Activate); that applies to the whole org.
+
+## What it restores
+
+- **The full data set** from `archive/max-trans/data`: 71 accounts, 141 contacts, 178 leads (68 in the Prospect
+  Pool), 65 RFPs, 200 spot quotes, 763 McLeod Orders, and their tasks, calls, emails and events.
+- **Dates shifted so the load day plays demo day.** Every date moves by the same number of days, so "due in 7 days",
+  "90 days since contact" and the overdue tasks read as they did on Oct 14. The fixed dates in the reports move by
+  the same amount.
+- **The Max Trans screens:** the Home page with the embedded Max Trans Sales Overview dashboard, the Account and Lead
+  pages, the headers (compact layouts) Max Trans showed, the Unclaimed Leads and Prospect Pool list views, all 21
+  reports and 3 dashboards.
+- Leads that were converted live in the demo (Southern Pine) come back unconverted, ready to convert again.
 
 ## What was changed to make it deploy
 
-- Report and dashboard folders: the share to the old org's user replaced with All Internal Users (view).
-- Prospect Pool queue: the old org's user removed as a member (leads are owned by the queue directly).
-- Dashboards: running user and owner swapped to the installing user at restore time.
-- Account record type: Honc's compact layout unassigned. Contact record type: picklist sections for fields a fresh SDO
-  doesn't have (Gender, Marital Status) removed.
-- Layouts: fields and related lists from other demos removed (Project Role, Honc contact fields, the April model's
-  External ID Number on Contact and Quote, Honc/Blue Ridge cost and markup fields on Quote Line Item).
-- Quotes report type: columns for Honc and April-model quote fields removed.
-- Lead Priority: the badge used images by document Id that exist only in the old org; here it shows the Rating as text.
-- Max Trans edited the SDO's default Account and Lead pages. Here they are their own pages (Max Trans Account Page,
-  Max Trans Lead Page), shown only for Max Trans records inside the Max Trans Sales app, so the org's defaults stay put.
-- The SDO's Sales Lead process is left alone (not redeployed).
-- Picklists are merged add-only at restore time: the org keeps every value it has, and gains Lusha, Optimus and
-  Seamless (Lead Source), the four RFP stages, and Sent, Countered and Rejected (Quote Status; Rejected is reactivated
-  if the org had deactivated it).
-- Added: Max Trans Archive Access permission set (fields, record types, McLeod Orders, the app), Admin layout
-  assignments, three list views, and the McLeod Orders tab in the app.
+- Folder shares and queue membership that pointed at the old org's user; dashboard running user set to the installer.
+- Max Trans edited SDO components that every demo in an org shares (the default Account and Lead pages, the Sales
+  Home page, the Opportunity and Account headers). Here they are the restorable's own copies, shown only for Max Trans
+  records in the Max Trans Sales app.
+- Leftovers from other demos in the old org removed from layouts, record types and the Quotes report type.
+- Picklists merged add-only at restore time (Lead Source, RFP stages, quote statuses); nothing in the org is turned off.
+- Access through the Max Trans Archive Access permission set.
+- Two things Max Trans switched off after its data existed would block reloading it: the "RFP Pending" Pause Reason
+  (inactive, still on 10 leads) and the Standard Lead Duplicate Rule (on; the Southern Pine reset leads are
+  duplicates by design). The restore loads with them relaxed, then puts both back exactly as built.
+- A scratch account in the old org ("TEST DELETE", no legacy key) is not loaded.
 
-## Org-wide effects (kept as built)
+## Known differences from the original
 
-The Quote and Quote Line Item layouts, Lead conversion settings, the Standard Lead Duplicate Rule (activated) and the
-MaxTrans theme (deployed, not activated) apply to the whole org.
+- **Lead Priority badge:** its images never existed in the old org, so it shows Hot/Warm/Cool as text.
+- **Quote header:** Max Trans set Quote's header org-wide; it's left alone here so other demos' quotes keep theirs.
+- **Created dates:** restored records are created on the load day, so views grouped by created date (Quote Volume
+  Over Time) bunch up on that day.
+- **Quote line items** (lane details on quote lines) aren't loaded; nothing in the demo showed them.
+- **Theme:** deployed but not switched on (one click, above).
 
-## Sample records
+## Fidelity check
 
-`data/load-sample.js` loads, by the legacy `External_ID__c`: Great Lakes Bar & Steel with 3 contacts, its RFP
-(GLBS 2027 Dry Van & Flatbed RFP) and 147 McLeod Orders; and 4 leads: Kevin Marsh and Chris Duval (Southern Pine,
-unconverted, ready to convert live), Stephanie Brooks (Riverbend Packaging, overdue to return to the pool) and
-Susan Harper (Bridgeport Toys, in the Prospect Pool queue). Dates are as built (Oct 2026).
-
-## Not included
-
-The full data set, a sample spot quote (added once the quote export is rerun), Maps, users.
+Compare against the reference screenshots in `archive/max-trans/screens/` (Home, Great Lakes Bar & Steel,
+a lead, Unclaimed Leads, the GLBS RFP, the Chicago to Atlanta spot quote, the Sales Overview dashboard).

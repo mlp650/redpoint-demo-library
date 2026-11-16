@@ -303,6 +303,28 @@ CASE(
         <unique>false</unique>
     </fields>
     <listViews>
+        <fullName>Unclaimed_Leads</fullName>
+        <columns>FULL_NAME</columns>
+        <columns>LEAD.COMPANY</columns>
+        <columns>LEAD.PHONE</columns>
+        <columns>Days_Since_Last_Contact__c</columns>
+        <columns>Priority_Score__c</columns>
+        <columns>Pause_Reason__c</columns>
+        <filterScope>Queue</filterScope>
+        <filters>
+            <field>LEAD.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Lead.Max_Trans_Lead_Record</value>
+        </filters>
+        <filters>
+            <field>LEAD.STATUS</field>
+            <operation>equals</operation>
+            <value>Working</value>
+        </filters>
+        <label>Unclaimed Leads</label>
+        <queue>Prospect_Pool</queue>
+    </listViews>
+    <listViews>
         <fullName>Prospect_Pool_Lead</fullName>
         <filterScope>Queue</filterScope>
         <label>Prospect Pool</label>

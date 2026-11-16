@@ -11,6 +11,9 @@ in ChatGPT. This folder is the demo exactly as built; the generic version is the
 | `max-trans-archive.xml` | The named-component manifest used for the capture |
 | `force-app/` | Configuration as built (see below) |
 | `data/` | Export queries, `export.sh`, and the exported CSVs |
+| `labels/` | The Opportunity relabel, retrieved separately |
+| `screens/` | Reference screenshots of the live demo, for the fidelity check |
+| `restorable/` | One-command restore into an SDO (see its README) |
 
 ## The demo
 
@@ -47,13 +50,18 @@ Packaging returning to the pool, Southern Pine Building Products (live conversio
 - **Opportunity Stage** list replaced: RFP stages added (alongside Honc's), Discovery removed.
 - **Quote Status** list replaced: only Sent, Countered, Accepted and Rejected are active.
 - **Standard Lead Duplicate Rule** activated (it is off in a fresh SDO).
-- **Opportunity** label: TBD (check Setup > Rename Tabs and Labels).
+- **Opportunity** relabeled **Request for Proposal / Requests for Proposal** (Rename Tabs and Labels).
+- The SDO's **Sales Home** page edited to show only the embedded Max Trans Sales Overview dashboard.
+- The SDO's Opportunity header (compact layout) set org-wide with Bid Due Date; Max Trans accounts used Honc's
+  account header (Estimated Annual Revenue, Last Load Date, Phone).
 
 ## Not captured as configuration
 
 - Queue membership (the Prospect Pool queue has no members; leads are owned by it directly).
 - Users: records are spread across several SDO users to show a team.
-- The Lead **Priority** badge field uses images by document Id that exist only in this org; it won't render elsewhere.
+- The Lead **Priority** badge field points at images that were never uploaded to this org (checked Nov 10, 2026).
+- The **Unclaimed Leads** list view (Prospect Pool queue, status Working) was a personal list view; it is
+  recreated in the restorable copy.
 - Report and dashboard folders are shared to the build user only (fix before any restore).
 
 ## Shared with other demos in this org

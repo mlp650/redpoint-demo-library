@@ -3,3 +3,7 @@
 .localdevserver/
 node_modules/.install-backup/
 .tmp/
+
+*.zip
+*-failed-records.csv
+*-success-records.csv
