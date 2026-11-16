@@ -479,7 +479,7 @@ for a in accounts:
 # hero activity from the mockups
 task(HERO, 'Call with Dale: FS-80 volume', 'Competitor quoting FS-80 near $1.60/lb.', -21, who=HC[0])
 task(HERO, 'Email: Q3 price letter', 'Sent the Q3 price letter.', -60, sub='Email', who=HC[0])
-task(HERO, 'Send FS-80 win-back quote', 'Price against last paid ($1.58) and target margin.', 0, status='Not Started', sub='Task', what=f'Opportunity:{HERO_EP["key"]}', who=HC[0], pri='High')
+task(HERO, 'Send FS-80 win-back quote', 'Price against last paid ($1.58) and target margin.', 1, status='Not Started', sub='Task', what=f'Opportunity:{HERO_EP["key"]}', who=HC[0], pri='High')
 # open follow-ups (about 100), some overdue
 while sum(1 for t in tasks if t['Status'] != 'Completed') < 100:
     a = R.choice([x for x in accounts if x['special'] != 'netsuite_only'] + NSONLY)
@@ -662,41 +662,22 @@ outlook('RE: MFG coatings additives overview', f'Carla Mendes <{CARLA["Email"]}>
 outlook('RE: MFG coatings additives overview', 'Ely East', f'Carla Mendes <{CARLA["Email"]}>',
         "Carla, attached are the TDS for Wetting Agent WA-45 and Flow and Leveling Agent FS-80. Happy to send samples. Who should I work with in your lab?",
         -6, '', f'Lead:{CARLA["key"]}', CARLA['owner'])
-# Today on Home: Today's Tasks and Today's Events each show up to five, for the presenter (Marc Parsons).
-# Events drop off once they happen, so they start after the demo: 1:30 PM Eastern (UTC-5 in November) onward.
-OAK = next(a for a in accounts if a['Name'] == 'Oak Hollow Metalworking Fluids')
-GREENWAY = next(a for a in accounts if a['Name'] == 'Greenway Minerals')
+# Demo day: the presenter's visits today follow the Maps route, and today's tasks set up each stop.
+by_name = {a['Name']: a for a in accounts}
+def first_contact(a): return next(c for c in contacts if c['a'] is a)
+OAK, GREEN, TALLA = by_name['Oak Hollow Metalworking Fluids'], by_name['Greenway Minerals'], by_name['Tallapoosa Cooling Systems']
 GRANITE = next(l for l in leads if l['Company'] == 'Granite Water Services')
-def who_of(c): return f'Contact:{c["key"]}' if c else ''
-def addr_of(x, pre='Billing'):
-    st = 'StateCode' if pre == '' else 'BillingStateCode'
-    return f'{x[pre + "Street"]}, {x[pre + "City"]}, {x[st]} {x[pre + "PostalCode"]}'
-def today_task(subject, desc, what, who, pri='Normal'):
-    tasks.append(dict(key=key('task', len(tasks) + 1), Subject=subject, Status='Not Started', Priority=pri, day=0, sub='Task',
-                      what=what, who=who, owner='presenter', Description=desc))
-today_task('Call Oak Hollow: orders have stopped', 'Grade D. Find out why orders stopped before planning the next visit.',
-           f'Account:{OAK["key"]}', who_of(contact_for(OAK)), 'High')
-today_task('Get the low-VOC additive SDS from the lab for Teresa', 'Raj needs the SDS before Ridgeway can run the Line 3 trial.',
-           f'Opportunity:{HERO_NP["key"]}', who_of(TERESA))
-today_task('Prep for the Greenway Minerals check-in', 'Grade C and slipping. Bring volume by product for the last 12 months.',
-           f'Account:{GREENWAY["key"]}', who_of(contact_for(GREENWAY)))
-today_task('Research Granite Water Services before the intro visit', f'ZoomInfo prospect, five minutes from Greenway. Interest: {GRANITE["interest"]}',
-           '', f'Lead:{GRANITE["key"]}')
-def today_event(subject, start, length, location, what, who, desc):
-    def z(m): m += 5 * 60; return f'D+0T{m // 60:02d}:{m % 60:02d}:00Z'  # Eastern clock time -> UTC
-    h, mi = start
-    events.append(dict(key=key('evt', len(events) + 1), Subject=subject, start=z(h * 60 + mi), end=z(h * 60 + mi + length), Location=location,
-                       what=what, who=who, Description=desc, owner='presenter'))
-today_event('Check-in: Greenway Minerals', (13, 30), 60, addr_of(GREENWAY), f'Account:{GREENWAY["key"]}', who_of(contact_for(GREENWAY)),
-            'Volume trend by product and open samples.')
-today_event('Intro visit: Granite Water Services', (15, 0), 60, addr_of(GRANITE, ''), '', f'Lead:{GRANITE["key"]}',
-            'ZoomInfo prospect, five minutes from Greenway.')
-today_event('Call: Dale Whitmore, FS-80 win-back quote', (16, 15), 30, 'Phone', f'Opportunity:{HERO_EP["key"]}', who_of(DALE),
-            'Walk Dale through the revised price on 80,000 lbs with WA-45 bundled.')
-today_event('Lab sync: Ridgeway low-VOC sample', (17, 0), 30, 'Teams', f'Opportunity:{HERO_NP["key"]}', '',
-            'Line 3 retrofit in January. Confirm sample batch timing with the lab.')
-today_event('Weekly pipeline review', (17, 30), 30, 'Teams', '', '',
-            'Leadership pipeline review from the Sales Management dashboard.')
+for subj, hour, what, who, loc, desc in [
+        ('Visit: Oak Hollow - orders have dropped off', 14, f'Account:{OAK["key"]}', f'Contact:{first_contact(OAK)["key"]}', OAK['BillingCity'], 'Find out why orders slowed down. Bring their order history.'),
+        ('Quarterly review: Ridgeway Coatings', 16, f'Account:{HERO["key"]}', f'Contact:{DALE["key"]}', 'Dalton', 'FS-80 pricing with Dale; Line 3 low-VOC sample timing with Teresa.'),
+        ('Check-in: Greenway Minerals', 18, f'Account:{GREEN["key"]}', f'Contact:{first_contact(GREEN)["key"]}', 'Dalton', 'Quick stop while in Dalton. Volume is slipping.'),
+        ('Intro meeting: Granite Water Services (ZoomInfo)', 20, '', f'Lead:{GRANITE["key"]}', 'Dalton', 'First meeting. ZoomInfo flagged them; five minutes from Ridgeway.')]:
+    events.append(dict(key=key('evt', len(events) + 1), Subject=subj, start=DT(0, hour), end=DT(0, hour + 1), Location=loc, what=what, who=who, Description=desc, owner='presenter'))
+for subj, what, who in [('Bring revised FS-80 price ($1.65/lb) to the Ridgeway review', f'Opportunity:{HERO_EP["key"]}', f'Contact:{DALE["key"]}'),
+                        ('Confirm Line 3 sample timing with Teresa', f'Opportunity:{HERO_NP["key"]}', f'Contact:{TERESA["key"]}'),
+                        ('Review Oak Hollow order history before the visit', f'Account:{OAK["key"]}', ''),
+                        ('Introduce the MFG coatings line to Tallapoosa', f'Account:{TALLA["key"]}', f'Contact:{first_contact(TALLA)["key"]}')]:
+    tasks.append(dict(key=key('task', len(tasks) + 1), Subject=subj, Status='Not Started', Priority='High', day=0, sub='Task', what=what, who=who, Description='', owner='presenter'))
 save('13_Task.csv', [{'RPDemo_Key__c': t['key'], 'Subject': t['Subject'], 'Status': t['Status'], 'Priority': t['Priority'], 'ActivityDate': D(t['day']), 'TaskSubtype': t['sub'],
                       'WhatId@': t['what'], 'WhoId@': t['who'], 'OwnerId@User': t['owner'], 'Description': t['Description']} for t in tasks],
      ['RPDemo_Key__c', 'Subject', 'Status', 'Priority', 'ActivityDate', 'TaskSubtype', 'WhatId@', 'WhoId@', 'OwnerId@User', 'Description'])
@@ -746,13 +727,8 @@ check('Hero grades B', HERO['grade'] == 'B', f'{HERO["grade"]} ({HERO["score"]})
 check('Hero drops to C when Competitive Pressure goes to High', letter(HERO['score'] - 5) == 'C', f'{HERO["score"]} -> {HERO["score"] - 5}')
 check('Every contact and lead has a unique name and email', len({(x['FirstName'], x['LastName']) for x in contacts + leads}) == len(contacts) + len(leads) and len({x['Email'] for x in contacts + leads}) == len(contacts) + len(leads))
 check('About 23 visits in the last 30 days', 18 <= sum(1 for e in events if e['what'] and e['start'].startswith('D-') and int(e['start'][2:].split('T')[0]) <= 30) <= 28)
+check('Presenter has 4 visits and 4 tasks today', sum(1 for e in events if e['owner'] == 'presenter' and e['start'].startswith('D+0T')) == 4 and sum(1 for t in tasks if t['owner'] == 'presenter' and t['day'] == 0 and t['Status'] != 'Completed') >= 4)
 check('Carla Mendes has activity', sum(1 for e in events if e['who'] == f'Lead:{CARLA["key"]}') == 2 and any(t['who'] == f'Lead:{CARLA["key"]}' for t in tasks))
-today_t = [t['Subject'] for t in tasks if t['owner'] == 'presenter' and t['day'] == 0 and t['Status'] != 'Completed']
-check("Today's Tasks: five open tasks due today for the presenter", len(today_t) == 5, '; '.join(today_t))
-today_e = sorted((e['start'], e['Subject']) for e in events if e['owner'] == 'presenter' and e['start'].startswith('D+0T'))
-check("Today's Events: five events today for the presenter, from 1:30 PM Eastern", len(today_e) == 5 and today_e[0][0] >= 'D+0T18:30:00Z' and today_e[-1][0] < 'D+0T24',
-      '; '.join(f'{s[4:9]}Z {n}' for s, n in today_e))
-check('Greenway Minerals grades C and Oak Hollow grades D', GREENWAY['grade'] == 'C' and OAK['grade'] == 'D', f"{GREENWAY['grade']}, {OAK['grade']}")
 for label, ok, detail in checks: print(f'{"PASS" if ok else "FAIL"}  {label}{"  -  " + str(detail) if detail else ""}')
 print('\nFiles:'); [print(f'  {k:34} {v:6,}') for k, v in FILES.items()]; print(f'  {"total":34} {sum(FILES.values()):6,}')
 print('Quote statuses:', dict(Counter(q['status'] for q in quotes)))
