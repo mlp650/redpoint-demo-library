@@ -117,6 +117,8 @@
         <members>Account.Max_Trans_Accounts</members>
         <members>Lead.Max_Trans_Leads</members>
         <members>Opportunity.Max_Trans_RFPs</members>
+        <members>Contact.Max_Trans_Contacts</members>
+        <members>Quote.Max_Trans_Spot_Quotes</members>
         <name>ListView</name>
     </types>
     <types>

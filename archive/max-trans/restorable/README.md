@@ -19,6 +19,9 @@ Then: App Launcher > **Max Trans Sales**. To match the demo's red theme and logo
 - **The Max Trans screens:** the Home page with the embedded Max Trans Sales Overview dashboard, the Account and Lead
   pages, the headers (compact layouts) Max Trans showed, the Unclaimed Leads and Prospect Pool list views, all 21
   reports and 3 dashboards.
+- **A list view per tab** that shows only the Max Trans records, so they are easy to find in an org that holds other
+  demos: Max Trans Accounts, Max Trans Contacts, Max Trans Leads, Max Trans RFPs, Max Trans Spot Quotes, and All
+  on McLeod Orders.
 - Leads that were converted live in the demo (Southern Pine) come back unconverted, ready to convert again.
 
 ## What was changed to make it deploy

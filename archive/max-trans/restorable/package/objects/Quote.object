@@ -89,6 +89,22 @@
         <trackHistory>false</trackHistory>
         <type>Date</type>
     </fields>
+    <listViews>
+        <fullName>Max_Trans_Spot_Quotes</fullName>
+        <columns>QUOTE.QUOTENUMBER</columns>
+        <columns>QUOTE.NAME</columns>
+        <columns>QUOTE.STATUS</columns>
+        <columns>Quoted_Price__c</columns>
+        <columns>Estimate_Date__c</columns>
+        <columns>Lost_Reason__c</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>External_ID__c</field>
+            <operation>startsWith</operation>
+            <value>MT-QUO</value>
+        </filters>
+        <label>Max Trans Spot Quotes</label>
+    </listViews>
     <webLinks>
         <fullName>New_Spot_Quote</fullName>
         <availability>online</availability>

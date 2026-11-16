@@ -56,4 +56,5 @@ sf project deploy start --metadata-dir "$WORK/final" --target-org "$ORG" --wait 
 grep -q "Status: Succeeded" "$WORK/final.txt" && echo "     done" || echo "     did not deploy (see $WORK/final.txt)"
 echo
 echo "Max Trans restored into $ORG. App Launcher > Max Trans Sales."
+echo "Open it:  sf org open --target-org $ORG --path lightning/app/c__Max_Trans_Sales"
 echo "To match the demo's colors and logo: Setup > Themes and Branding > MaxTrans > Activate (org-wide)."
