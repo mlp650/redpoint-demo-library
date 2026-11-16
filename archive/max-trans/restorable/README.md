@@ -26,11 +26,15 @@ Then: App Launcher > **Max Trans Sales**. To match the demo's red theme and logo
 
 ## What the org needs
 
-Spot quotes attach straight to an account, with no opportunity (`Quote.QuoteAccountId`). That field only exists
-when Setup > Quote Settings > **Create Quotes Without a Related Opportunity** is on. It was on in the original org
-and in test-sdo, and off in build-sdo and mfg-sdo. `restore.sh` switches it on when it is off (an org-wide
-setting; it only makes the opportunity optional on a quote) and stops, changing nothing else, if the field
-still is not there.
+Spot quotes attach straight to an account, with no opportunity, through the **Account for Quote** field
+(`Quote.QuoteAccountId`). Two things decide whether an org has it, and `restore.sh` handles both before it starts:
+
+| What the org may be missing | What the restore does |
+|---|---|
+| Setup > Quote Settings > **Create Quotes Without a Related Opportunity** is off | Switches it on (`prereq/setting`). Org-wide; it only makes the opportunity optional on a quote |
+| The setting is on but the field is hidden from the user (build-sdo) | Deploys and assigns the `Max Trans Quote Account` permission set (`prereq/access`) |
+
+If the field still is not available it stops, changes nothing else, and prints whether the field exists in the org.
 
 ## Restoring into an org that holds another demo
 

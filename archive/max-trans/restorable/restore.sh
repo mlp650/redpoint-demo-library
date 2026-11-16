@@ -22,25 +22,33 @@ cp -r "$DIR/package" "$WORK/package"
 USERNAME="$(sf org display --target-org "$ORG" --json 2>/dev/null | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).result.username||"")}catch(e){}})')"
 [[ -n "$USERNAME" ]] || { echo "Org '$ORG' is not connected. Run: sf org login web --alias $ORG"; exit 1; }
 echo "Restoring Max Trans into $ORG as $USERNAME${SHARED:+ (shared-org mode)}"
-# Spot quotes hang off the account with no opportunity (Quote.QuoteAccountId). The field only exists when the org's
-# Quote Settings allow "Create Quotes Without a Related Opportunity", so that is switched on if it is off.
+# Spot quotes hang off the account with no opportunity (Quote.QuoteAccountId, "Account for Quote"). The field exists
+# only when Quote Settings allow "Create Quotes Without a Related Opportunity", and an org can still hide it from the
+# user. Both are put right here, before anything else, because the dry run needs the field.
 has_quote_account() { sf sobject describe --sobject Quote --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"'; }
 if ! has_quote_account; then
-  echo "0/6  This org's quotes must belong to an opportunity. Switching on: Quote Settings > Create Quotes Without a Related Opportunity"
-  rm -rf "$WORK/quote-setting"; mkdir -p "$WORK/quote-setting/settings"
-  printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<QuoteSettings xmlns="http://soap.sforce.com/2006/04/metadata">' '    <enableQuote>true</enableQuote>' '    <enableQuotesWithoutOppEnabled>true</enableQuotesWithoutOppEnabled>' '</QuoteSettings>' > "$WORK/quote-setting/settings/Quote.settings"
-  printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<Package xmlns="http://soap.sforce.com/2006/04/metadata">' '    <types>' '        <members>Quote</members>' '        <name>Settings</name>' '    </types>' '    <version>62.0</version>' '</Package>' > "$WORK/quote-setting/package.xml"
-  sf project deploy start --metadata-dir "$WORK/quote-setting" --target-org "$ORG" --wait 15 > "$WORK/quote-setting.txt" 2>&1
+  echo "0/6  Getting this org ready for spot quotes (quotes that attach to an account, with no opportunity)"
+  sf project deploy start --metadata-dir "$DIR/prereq/setting" --target-org "$ORG" --wait 15 > "$WORK/quote-setting.txt" 2>&1
+  grep -q "Status: Succeeded" "$WORK/quote-setting.txt" && echo "     Quote Settings > Create Quotes Without a Related Opportunity: on" || echo "     could not switch the quote setting on (see $WORK/quote-setting.txt)"
   sleep 5
   if ! has_quote_account; then
+    sf project deploy start --metadata-dir "$DIR/prereq/access" --target-org "$ORG" --wait 15 > "$WORK/quote-access.txt" 2>&1
+    grep -q "Status: Succeeded" "$WORK/quote-access.txt" && echo "     Account for Quote field: was hidden from users, access granted" || echo "     could not grant access to the Account for Quote field (see $WORK/quote-access.txt)"
+    sf org assign permset --target-org "$ORG" --name Max_Trans_Quote_Account > "$WORK/quote-access-assign.txt" 2>&1
+    sleep 5
+  fi
+  if ! has_quote_account; then
     echo; echo "STOPPED. Nothing else was changed."
-    echo "This org still has no Quote Account field (QuoteAccountId), so it cannot hold Max Trans spot quotes."
-    echo "The account page, Quote layout, Quotes report type, 3 reports and the Sales Overview dashboard depend on it."
-    echo "Try by hand: Setup > Quote Settings > tick 'Create Quotes Without a Related Opportunity' > Save, then rerun."
-    echo "Details: $WORK/quote-setting.txt"
+    echo "The Account for Quote field (Quote.QuoteAccountId) is still not available in this org, and the account page,"
+    echo "Quote layout, Quotes report type, 3 reports and the Sales Overview dashboard depend on it."
+    sf data query --use-tooling-api --query "SELECT QualifiedApiName FROM FieldDefinition WHERE EntityDefinition.QualifiedApiName = 'Quote' AND QualifiedApiName = 'QuoteAccountId'" --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"' \
+      && echo "What was found: the field EXISTS in this org but stays hidden from $USERNAME." \
+      || echo "What was found: the field does NOT exist in this org, even with the quote setting on."
+    echo "--- quote setting"; grep -E "Status:|rror" "$WORK/quote-setting.txt" | head -5
+    echo "--- field access"; grep -E "Status:|rror|Problem|Max_Trans_Quote_Account" "$WORK/quote-access.txt" 2>/dev/null | head -8
     exit 1
   fi
-  echo "     on. Quotes can now attach straight to an account."
+  echo "     ready."
 fi
 
 echo "1/6  Pointing the dashboards at this org's user, moving report dates to match the data"

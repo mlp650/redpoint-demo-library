@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Makes the Account for Quote field visible, so a spot quote can attach straight to an account. Assigned by the Max Trans restore when the org hides the field.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Quote.QuoteAccountId</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Max Trans Quote Account</label>
+</PermissionSet>
