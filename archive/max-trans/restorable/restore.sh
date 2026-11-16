@@ -22,14 +22,25 @@ cp -r "$DIR/package" "$WORK/package"
 USERNAME="$(sf org display --target-org "$ORG" --json 2>/dev/null | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).result.username||"")}catch(e){}})')"
 [[ -n "$USERNAME" ]] || { echo "Org '$ORG' is not connected. Run: sf org login web --alias $ORG"; exit 1; }
 echo "Restoring Max Trans into $ORG as $USERNAME${SHARED:+ (shared-org mode)}"
-# Spot quotes hang off the account with no opportunity (Quote.QuoteAccountId). Only orgs with that quoting feature have the field.
-if ! sf sobject describe --sobject Quote --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"'; then
-  echo; echo "STOPPED. Nothing was changed."
-  echo "This org cannot hold Max Trans spot quotes: its Quote object has no Quote Account field (QuoteAccountId),"
-  echo "so a quote here must belong to an opportunity. The account page, Quote layout, Quotes report type,"
-  echo "3 reports and the Sales Overview dashboard all depend on it. Restore into an org that has the field."
-  echo "Check an org:  sf sobject describe --sobject Quote --target-org <alias> --json | grep -c QuoteAccountId"
-  exit 1
+# Spot quotes hang off the account with no opportunity (Quote.QuoteAccountId). The field only exists when the org's
+# Quote Settings allow "Create Quotes Without a Related Opportunity", so that is switched on if it is off.
+has_quote_account() { sf sobject describe --sobject Quote --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"'; }
+if ! has_quote_account; then
+  echo "0/6  This org's quotes must belong to an opportunity. Switching on: Quote Settings > Create Quotes Without a Related Opportunity"
+  rm -rf "$WORK/quote-setting"; mkdir -p "$WORK/quote-setting/settings"
+  printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<QuoteSettings xmlns="http://soap.sforce.com/2006/04/metadata">' '    <enableQuote>true</enableQuote>' '    <enableQuotesWithoutOppEnabled>true</enableQuotesWithoutOppEnabled>' '</QuoteSettings>' > "$WORK/quote-setting/settings/Quote.settings"
+  printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<Package xmlns="http://soap.sforce.com/2006/04/metadata">' '    <types>' '        <members>Quote</members>' '        <name>Settings</name>' '    </types>' '    <version>62.0</version>' '</Package>' > "$WORK/quote-setting/package.xml"
+  sf project deploy start --metadata-dir "$WORK/quote-setting" --target-org "$ORG" --wait 15 > "$WORK/quote-setting.txt" 2>&1
+  sleep 5
+  if ! has_quote_account; then
+    echo; echo "STOPPED. Nothing else was changed."
+    echo "This org still has no Quote Account field (QuoteAccountId), so it cannot hold Max Trans spot quotes."
+    echo "The account page, Quote layout, Quotes report type, 3 reports and the Sales Overview dashboard depend on it."
+    echo "Try by hand: Setup > Quote Settings > tick 'Create Quotes Without a Related Opportunity' > Save, then rerun."
+    echo "Details: $WORK/quote-setting.txt"
+    exit 1
+  fi
+  echo "     on. Quotes can now attach straight to an account."
 fi
 
 echo "1/6  Pointing the dashboards at this org's user, moving report dates to match the data"
