@@ -44,8 +44,9 @@ if ! has_quote_account; then
     sf data query --use-tooling-api --query "SELECT QualifiedApiName FROM FieldDefinition WHERE EntityDefinition.QualifiedApiName = 'Quote' AND QualifiedApiName = 'QuoteAccountId'" --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"' \
       && echo "What was found: the field EXISTS in this org but stays hidden from $USERNAME." \
       || echo "What was found: the field does NOT exist in this org, even with the quote setting on."
-    echo "--- quote setting"; grep -E "Status:|rror" "$WORK/quote-setting.txt" | head -5
-    echo "--- field access"; grep -E "Status:|rror|Problem|Max_Trans_Quote_Account" "$WORK/quote-access.txt" 2>/dev/null | head -8
+    echo "--- quote setting"; grep -E "Status: (Succeeded|Failed)|rror|Unchanged|Changed" "$WORK/quote-setting.txt" | head -5
+    echo "--- field access"; grep -E "Status: (Succeeded|Failed)|rror|Problem|Unchanged|Changed|Created" "$WORK/quote-access.txt" 2>/dev/null | head -8; head -5 "$WORK/quote-access-assign.txt" 2>/dev/null
+    echo "For the full picture:  bash archive/max-trans/restorable/diagnose.sh"
     exit 1
   fi
   echo "     ready."
