@@ -87,8 +87,9 @@ One installer, capture script and loader serve every demo folder. Each folder su
 | `data/load-plan.json` | Key prefix, load order, record type per step, user aliases, offline checks |
 
 ```bash
-bash scripts/install.sh <demo-folder> <org-alias> [--skip-data]
+bash scripts/install.sh <demo-folder> <org-alias> [--skip-data | --validate-only]
 bash scripts/capture.sh <demo-folder> [org-alias]
+bash scripts/org-inventory.sh <demo-folder> [org-alias]
 node scripts/load.js <demo-folder> <org-alias> [--check | --reset]
 ```
 
@@ -97,3 +98,19 @@ Data file conventions the loader understands: `Field@Object` columns hold RPDemo
 user's name in `load-plan.json` (anyone not found falls back to the user running the load);
 `Pricebook2Id@Pricebook2` accepts `STANDARD`. `--check` runs offline and reports duplicate keys and keys that point
 at nothing. Temporary files, logs and the dashboard backup go to `.tmp/` at the repo root, never inside a package folder.
+
+## One demo folder at a time (Nov 16)
+
+Several demo folders ship their own copy of shared components: the Opportunity stage list, Lead Source and the Admin
+profile. The Salesforce CLI treats the whole repo as one project, so those copies collided.
+
+| Snag | Fix |
+|---|---|
+| Installing by manifest from the repo packaged another folder's stage list (the last folder in `sfdx-project.json` won) and a profile merged from every folder | `install.sh` deploys from a staged copy, `.tmp/stage/<demo>`, holding only that demo folder and the foundation |
+| A capture wrote the org's stage list and Admin profile over other demo folders' copies | `capture.sh` retrieves into `.tmp/capture/<demo>` and copies into that demo folder only |
+| A capture dropped components it couldn't place (global value sets) into `foundation/` | Same fix. The foundation holds the RPDemo key fields and nothing else |
+| A full Admin profile (system permissions, login IP ranges, field access) got committed | `trim-profile.js` runs in every capture and again on the staged copy in every install |
+| Things built by hand in the org but never added to the manifest are missed by a capture | Run `org-inventory.sh` first; it lists what the org holds so the manifest can be completed |
+
+`--validate-only` runs the installer's dry run and stops: a safe way to check a demo folder against an org.
+Never run a full install into an org that has hand edits not yet captured: the install deploys the repo's version over them.
