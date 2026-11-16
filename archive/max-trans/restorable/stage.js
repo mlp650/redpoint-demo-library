@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Two things in Max Trans were switched off after its data was created, and would block reloading that data:
-// the "RFP Pending" Pause Reason (inactive, but 10 leads still carry it) and the Standard Lead Duplicate Rule
+// the "RFP Pending" Pause Reason (inactive on a restricted picklist, but 10 leads still carry it) and the Standard Lead Duplicate Rule
 // (active, but the Southern Pine reset leads are duplicates by design). The restore deploys them switched on/off
 // so the data loads, then puts them back exactly as built.
 //   node stage.js <package-dir> <final-dir>
@@ -17,7 +17,11 @@ fs.writeFileSync(path.join(FINAL, 'objects', 'Lead.object'), `<?xml version="1.0
 fs.writeFileSync(path.join(FINAL, 'duplicateRules', path.basename(rule)), ruleXml);
 fs.writeFileSync(path.join(FINAL, 'package.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<Package xmlns="http://soap.sforce.com/2006/04/metadata">\n    <types>\n        <members>Lead.Pause_Reason__c</members>\n        <name>CustomField</name>\n    </types>\n    <types>\n        <members>Lead.Standard_Lead_Duplicate_Rule</members>\n        <name>DuplicateRule</name>\n    </types>\n    <version>62.0</version>\n</Package>\n`);
 // For the load: RFP Pending active, duplicate rule off
-const openField = field.replace(/(<fullName>RFP Pending<\/fullName>[\s\S]*?)\s*<isActive>false<\/isActive>/, '$1');
+// Leaving isActive out does not switch an inactive value back on, so it is set to true outright. The picklist is also
+// unrestricted for the load, so the 10 leads load even if the org is slow to pick up the reactivated value.
+const openField = field.replace(/(<fullName>RFP Pending<\/fullName>[\s\S]*?<isActive>)false(<\/isActive>)/, '$1true$2')
+  .replace('<restricted>true</restricted>', '<restricted>false</restricted>');
+if (openField === field) { console.error('stage.js: could not open up Pause_Reason__c for the load'); process.exit(1); }
 fs.writeFileSync(lead, t.replace(field, openField));
 fs.writeFileSync(rule, ruleXml.replace('<isActive>true</isActive>', '<isActive>false</isActive>'));
 console.log('     staged: RFP Pending on and the lead duplicate rule off for the load; both go back as built afterwards');

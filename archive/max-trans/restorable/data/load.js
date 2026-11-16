@@ -55,8 +55,10 @@ function bulk(op, obj, rows, ext) {
     : op === 'insert' ? `data import bulk --sobject ${obj} --file "${f}" --wait 30`
     : `data delete bulk --sobject ${obj} --file "${f}" --wait 30`;
   let j = {}; try { j = JSON.parse(sf(cmd)); } catch {}
-  const info = j.result?.jobInfo || j.result || {};
-  const failed = Number(info.failedRecords ?? info.numberRecordsFailed ?? 0), processed = Number(info.processedRecords ?? info.numberRecordsProcessed ?? rows.length);
+  const info = j.result?.jobInfo || j.result || j.data?.jobInfo || j.data || {};
+  // When some rows fail the CLI reports an error instead of a result, and the count is only in its message
+  const said = /failed to process (\d+) record/.exec(j.message || '');
+  const failed = Number(info.failedRecords ?? info.numberRecordsFailed ?? (said ? said[1] : 0)), processed = Number(info.processedRecords ?? info.numberRecordsProcessed ?? rows.length);
   console.log(`   ${op.padEnd(6)} ${obj.padEnd(16)} ${String(rows.length).padStart(4)} sent, ${processed - failed} ok, ${failed} failed`);
   if (j.status !== 0 || failed) {
     if (j.message) console.log('   ' + j.message);
@@ -127,5 +129,8 @@ bulk('insert', 'Event', E.map(r => ({ Subject: r.Subject, StartDateTime: dt(r.St
 
 console.log('4/4  Check');
 const n = (o, w = "External_ID__c LIKE 'MT%'") => query(`SELECT Id FROM ${o} WHERE ${w}`).length;
-console.log(`   In the org: ${n('Account')}/${A.length} accounts, ${n('Contact')}/${C.length} contacts, ${n('Lead')}/${L.length} leads, ${n('Opportunity')}/${O.length} RFPs, ` +
-  `${n('Quote')}/${Q.length} quotes, ${n('McLeod_Order__c')}/${M.length} McLeod Orders`);
+const counts = [['accounts', n('Account'), A.length], ['contacts', n('Contact'), C.length], ['leads', n('Lead'), L.length], ['RFPs', n('Opportunity'), O.length],
+  ['quotes', n('Quote'), Q.length], ['McLeod Orders', n('McLeod_Order__c'), M.length]];
+console.log('   In the org: ' + counts.map(([l, got, want]) => `${got}/${want} ${l}`).join(', '));
+const short = counts.filter(([, got, want]) => got < want);
+console.log(short.length ? `   NOT COMPLETE: missing ${short.map(([l, got, want]) => `${want - got} ${l}`).join(', ')}. See the failed-records file named above.` : '   COMPLETE: every record loaded.');
