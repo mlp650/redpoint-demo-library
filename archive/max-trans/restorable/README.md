@@ -24,6 +24,12 @@ Then: App Launcher > **Max Trans Sales**. To match the demo's red theme and logo
   on McLeod Orders.
 - Leads that were converted live in the demo (Southern Pine) come back unconverted, ready to convert again.
 
+## What the org needs
+
+Spot quotes attach straight to an account, with no opportunity (`Quote.QuoteAccountId`). Not every SDO has that
+field: test-sdo does, mfg-sdo (the SDO with Maps) does not. `restore.sh` checks first and stops, changing nothing,
+if the field is missing.
+
 ## Restoring into an org that holds another demo
 
 ```bash
