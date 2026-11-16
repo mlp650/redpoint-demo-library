@@ -24,6 +24,33 @@ Then: App Launcher > **Max Trans Sales**. To match the demo's red theme and logo
   on McLeod Orders.
 - Leads that were converted live in the demo (Southern Pine) come back unconverted, ready to convert again.
 
+## Restoring into an org that holds another demo
+
+```bash
+bash archive/max-trans/restorable/restore.sh <org-alias> --shared
+```
+
+The plain restore changes a few things for the whole org, because Max Trans did. `--shared` leaves those alone:
+
+| Org-wide change in a plain restore | With `--shared` |
+|---|---|
+| Opportunity relabeled "Request for Proposal" | Skipped |
+| Lead conversion field mapping replaced with Max Trans's | Skipped; the org keeps its own mapping |
+| Standard Quote Line Item layout replaced | Skipped |
+| Lead duplicate rule set as Max Trans had it | The org's own rule is switched off for the load, then put back as found |
+| Standard Quote layout replaced (quotes with no record type) | Still replaced; the org's version is saved first in `.tmp/restore/max-trans/before` |
+| Lead Source, Opportunity Stage, Quote Status | Add-only, as always |
+
+The Max Trans records still land in the same org as the other demo's, so reports, dashboards, Home components and
+Maps layers that are not filtered to the other demo's record types will pick them up. To take them out again:
+
+```bash
+node archive/max-trans/restorable/data/unload.js <org-alias>
+```
+
+It deletes only records on the Max Trans record types, the `MT-QUO` spot quotes, McLeod Orders, and their tasks
+and events. The app, fields and pages stay; they are not visible outside the Max Trans Sales app.
+
 ## What was changed to make it deploy
 
 - Folder shares and queue membership that pointed at the old org's user; dashboard running user set to the installer.

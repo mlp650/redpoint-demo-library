@@ -4,9 +4,14 @@
 # Loads the full data set with dates shifted so today plays demo day (Oct 14, 2026).
 # Org-wide lists change add-only (Lead Source, Opportunity Stage, Quote Status): nothing in the org is deactivated.
 # Also relabels Opportunity as "Request for Proposal" org-wide, as Max Trans did; add --keep-labels to skip that.
+# --shared: for an org that holds another live demo. Skips the relabel and the lead conversion mapping, leaves the
+#   Quote Line Item layout alone, and puts the lead duplicate rule back the way THIS org had it. Saves the org's
+#   current Quote layout, lists and rule to .tmp/restore/max-trans/before first.
+#   To take the Max Trans records out again: node archive/max-trans/restorable/data/unload.js <org-alias>
 set -uo pipefail
-ORG="${1:-}"; [[ -n "$ORG" ]] || { echo "Usage: bash archive/max-trans/restorable/restore.sh <org-alias> [--keep-labels]"; exit 2; }
-KEEP_LABELS="${2:-}"
+ORG="${1:-}"; [[ -n "$ORG" ]] || { echo "Usage: bash archive/max-trans/restorable/restore.sh <org-alias> [--keep-labels | --shared]"; exit 2; }
+KEEP_LABELS=""; SHARED=""
+for a in "${@:2}"; do case "$a" in --keep-labels) KEEP_LABELS="--keep-labels";; --shared) SHARED=1; KEEP_LABELS="--keep-labels";; *) echo "Unknown option: $a"; exit 2;; esac; done
 DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd -- "$DIR/../../.." && pwd)"; cd "$ROOT"
 NODE="$(command -v node 2>/dev/null || true)"
@@ -16,7 +21,7 @@ cp -r "$DIR/package" "$WORK/package"
 
 USERNAME="$(sf org display --target-org "$ORG" --json 2>/dev/null | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).result.username||"")}catch(e){}})')"
 [[ -n "$USERNAME" ]] || { echo "Org '$ORG' is not connected. Run: sf org login web --alias $ORG"; exit 1; }
-echo "Restoring Max Trans into $ORG as $USERNAME"
+echo "Restoring Max Trans into $ORG as $USERNAME${SHARED:+ (shared-org mode)}"
 
 echo "1/6  Pointing the dashboards at this org's user, moving report dates to match the data"
 for f in "$WORK"/package/dashboards/*/*.dashboard; do
@@ -28,6 +33,12 @@ rm -rf "$WORK/final"; "$NODE" "$DIR/stage.js" "$WORK/package" "$WORK/final"
 echo "2/6  Merging picklists with this org's current lists (add-only)"
 sf project retrieve start --metadata StandardValueSet:LeadSource --metadata StandardValueSet:OpportunityStage --metadata StandardValueSet:QuoteStatus --target-org "$ORG" --output-dir "$WORK/target" > "$WORK/retrieve-values.txt" 2>&1
 "$NODE" "$DIR/merge-values.js" "$WORK/package" "$WORK/target"
+if [[ -n "$SHARED" ]]; then
+  sf project retrieve start --metadata "DuplicateRule:Lead.Standard_Lead_Duplicate_Rule" --metadata "Layout:Quote-Quote Layout" --target-org "$ORG" --output-dir "$WORK/target" > "$WORK/retrieve-shared.txt" 2>&1
+  [[ -d "$WORK/before" ]] || cp -r "$WORK/target" "$WORK/before"
+  echo "     shared-org mode: this org's current Quote layout, lists and duplicate rule saved to .tmp/restore/max-trans/before"
+  "$NODE" "$DIR/shared.js" "$WORK/package" "$WORK/final" "$WORK/target" || exit 1
+fi
 
 echo "3/6  Validating (dry run, changes nothing)"
 sf project deploy start --metadata-dir "$WORK/package" --target-org "$ORG" --dry-run --wait 30 2>&1 | tee "$WORK/validate.txt"
@@ -51,10 +62,15 @@ else echo "     not captured. By hand: Setup > Rename Tabs and Labels > Opportun
 
 echo "6/6  Data"
 "$NODE" "$DIR/data/load.js" "$ORG"
-echo "     putting RFP Pending and the lead duplicate rule back as built"
+[[ -n "$SHARED" ]] && echo "     putting RFP Pending back as built and the lead duplicate rule back as this org had it" || echo "     putting RFP Pending and the lead duplicate rule back as built"
 sf project deploy start --metadata-dir "$WORK/final" --target-org "$ORG" --wait 15 > "$WORK/final.txt" 2>&1
 grep -q "Status: Succeeded" "$WORK/final.txt" && echo "     done" || echo "     did not deploy (see $WORK/final.txt)"
 echo
 echo "Max Trans restored into $ORG. App Launcher > Max Trans Sales."
 echo "Open it:  sf org open --target-org $ORG --path lightning/app/c__Max_Trans_Sales"
-echo "To match the demo's colors and logo: Setup > Themes and Branding > MaxTrans > Activate (org-wide)."
+if [[ -n "$SHARED" ]]; then
+  echo "Shared-org mode: Opportunity keeps this org's label, and the MaxTrans theme was NOT activated (it would restyle the whole org)."
+  echo "To take the Max Trans records out again:  node archive/max-trans/restorable/data/unload.js $ORG"
+else
+  echo "To match the demo's colors and logo: Setup > Themes and Branding > MaxTrans > Activate (org-wide)."
+fi
