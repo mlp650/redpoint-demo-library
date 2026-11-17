@@ -10,6 +10,8 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | Logistics | Lead pool, spot quotes, RFPs, TMS order and margin history | Max Trans | Not started |
 | Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc | Not started |
 | Commercial Services | Building-centric selling, lease triggers, Closed Won to Work Order in FSL | ExServ | Not started |
+| Fuel Distribution | Customer tanks running low, scheduled and missed deliveries, supply deals | Walthall Oil discovery | Ready. Designed from scratch, no source org |
+| Manufacturing | Purchase history across ERPs, customer grade, lab feasibility for new products, margin per lb on quotes | MFG Chemical | Not started. To be harvested from `prospects/mfg-chemical` |
 
 ## Archive
 
@@ -17,6 +19,13 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 |---|---|---|
 | Camosy | Captured (configuration and data) | Yes: `bash archive/camosy/restorable/restore.sh <org>` |
 | Max Trans, Honc, ExServ, Anchor | Not yet captured | No |
+
+## Prospect demos
+
+| Demo | What it is | Status |
+|---|---|---|
+| MFG Chemical (`prospects/mfg-chemical`) | Specialty chemical manufacturer selling across three ERPs. Built from a recipe with generated data | Captured as shown from `mfg-sdo`. Installs with `bash scripts/install.sh prospects/mfg-chemical <org>` |
+| MFG Chemical Maps kit (`prospects/mfg-maps-mobile`) | Just enough of MFG Chemical to run the Maps story in a shared org | Installed in `demo-org` |
 
 ## Install a demo type
 

@@ -22,4 +22,11 @@ bash scripts/install.sh prospects/mfg-chemical <org-alias>
 
 ## What the org needs
 
-An SDO with Salesforce Maps. Lead field mapping and Maps layers are set up by hand (see demo.json postInstall).
+An SDO with Salesforce Maps. Lead field mapping and the Maps setup are done by hand after the install:
+see `demo.json` (postInstall) and `maps-setup.md`.
+
+## State
+
+Captured from `mfg-sdo` on Nov 16, 2026, as it was shown: record pages, layouts, the app, both dashboards, the price
+list, the visit fields and the Visit Check-Out field set. The data in `data/` is the demo-day set (the presenter's
+tasks and visits follow the Maps route). `prospects/mfg-maps-mobile` is the light kit used for mobile Maps in `demo-org`.

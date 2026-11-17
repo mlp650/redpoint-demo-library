@@ -180,6 +180,10 @@
         <name>Dashboard</name>
     </types>
     <types>
+        <members>Task.Visit_Check_Out</members>
+        <name>FieldSet</name>
+    </types>
+    <types>
         <members>MFG_Account_RPDemo</members>
         <members>MFG_Contact_RPDemo</members>
         <members>MFG_Customer_Product_RPDemo</members>
