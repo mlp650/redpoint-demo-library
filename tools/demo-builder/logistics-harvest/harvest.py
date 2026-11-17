@@ -387,6 +387,14 @@ def do_app(text):
                                               f'<pageOrSobjectType>{obj}</pageOrSobjectType>'])
                     for obj, page in (('Account', 'Logistics_Account_RPDemo'), ('Lead', 'Logistics_Lead_RPDemo'), ('Quote', 'Logistics_Quote_RPDemo')))
     text = swap(text, '    <brand>', pages + '    <brand>')
+    # Also assign each page to the demo's own record type for System Administrators, as every other demo type does.
+    # The app default alone was not enough: in build-sdo the Logistics accounts opened on the SDO's generic page.
+    by_rt = ''.join(block('profileActionOverrides', ['<actionName>View</actionName>', f'<content>{page}</content>', '<formFactor>Large</formFactor>',
+                                                     f'<pageOrSobjectType>{obj}</pageOrSobjectType>', f'<recordType>{obj}.{rt}</recordType>',
+                                                     '<type>Flexipage</type>', '<profile>Admin</profile>'])
+                    for obj, page, rt in (('Account', 'Logistics_Account_RPDemo', 'Logistics_RPDemo'), ('Lead', 'Logistics_Lead_RPDemo', 'Logistics_RPDemo'),
+                                          ('Quote', 'Logistics_Quote_RPDemo', 'Logistics_Spot_Quote_RPDemo')))
+    text = swap(text, '    <tabs>standard-home</tabs>', by_rt + '    <tabs>standard-home</tabs>')
     text = swap(text, '<headerColor>#0070D2</headerColor>', '<headerColor>#1B5E7B</headerColor>')
     text = swap(text, '    <formFactors>Small</formFactors>', '    <description>RedPoint demo: freight brokerage and logistics sales. Prospect pool, spot quotes, RFPs and customer load history.</description>\n    <formFactors>Small</formFactors>')
     return swap(text, '<label>Logistics Sales</label>', '<label>RedPoint Logistics</label>')
