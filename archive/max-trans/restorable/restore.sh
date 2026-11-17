@@ -25,7 +25,9 @@ echo "Restoring Max Trans into $ORG as $USERNAME${SHARED:+ (shared-org mode)}"
 # Spot quotes hang off the account with no opportunity (Quote.QuoteAccountId, "Account for Quote"). The field exists
 # only when Quote Settings allow "Create Quotes Without a Related Opportunity", and an org can still hide it from the
 # user. Both are put right here, before anything else, because the dry run needs the field.
-has_quote_account() { sf sobject describe --sobject Quote --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"'; }
+# The answer is read into a variable first. Piping it straight into "grep -q" reports a miss even when the field is
+# there: grep stops reading at the first match, the sf command fails on the closed pipe, and pipefail counts that.
+has_quote_account() { local d; d="$(sf sobject describe --sobject Quote --target-org "$ORG" --json 2>/dev/null)"; [[ "$d" == *'"QuoteAccountId"'* ]]; }
 # An org takes a while to show the field after the change (build-sdo took longer than a few seconds), so keep checking.
 wait_for_quote_account() { local i; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do has_quote_account && return 0; sleep 15; done; return 1; }
 if ! has_quote_account; then
