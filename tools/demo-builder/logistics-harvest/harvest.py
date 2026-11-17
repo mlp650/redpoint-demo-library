@@ -400,6 +400,8 @@ def field_item(api, ident):
 
 def do_flexipage(name, text):
     text = rename(text)
+    # Opportunity keeps its name in a demo type (conventions.md); Max Trans labeled its related list for the relabel.
+    text = text.replace('<value>Requests for Proposal</value>', '<value>Opportunities</value>')
     if name == 'Max_Trans_Lead_Page':
         # Prospecting Tool sits under Pause Reason, in Prospect Management.
         anchor = '                <fieldItem>Record.Pause_Reason_RPDemo__c</fieldItem>\n                <identifier>RecordPause_Reason_cField</identifier>\n            </fieldInstance>\n        </itemInstances>\n'
