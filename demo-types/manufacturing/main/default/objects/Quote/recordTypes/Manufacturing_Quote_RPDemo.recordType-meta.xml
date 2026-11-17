@@ -27,10 +27,6 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Approved</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Denied</fullName>
             <default>false</default>
         </values>
@@ -48,10 +44,6 @@
         </values>
         <values>
             <fullName>Presented</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Rejected</fullName>
             <default>false</default>
         </values>
     </picklistValues>

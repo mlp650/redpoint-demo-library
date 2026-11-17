@@ -118,6 +118,25 @@ TEXT_PATTERNS = [
 ]
 APP_LABEL = ('<label>Manufacturing</label>', '<label>RedPoint Manufacturing</label>')   # applied to the app file only
 
+# The Quote record type listed every SDO quote status. Other demo types replace the org-wide status list
+# (Construction drops Approved and Rejected), and a record type cannot offer a value the org does not have.
+# The demo data only uses Draft, Presented, Accepted and Denied, so the two at risk are left off.
+QUOTE_STATUS_DROP = ('Approved', 'Rejected')
+QUOTE_RECORD_TYPE = 'main/default/objects/Quote/recordTypes/Manufacturing_Quote_RPDemo.recordType-meta.xml'
+
+
+def trim_quote_statuses(s):
+    def fix(m):
+        block = m.group(0)
+        if '<picklist>Status</picklist>' not in block:
+            return block
+        for v in QUOTE_STATUS_DROP:
+            block, n = re.subn(r'[ \t]*<values>\s*<fullName>' + v + r'</fullName>.*?</values>\n', '', block, flags=re.S)
+            if n != 1:
+                sys.exit(f'harvest: expected one {v} entry in the Quote record type, found {n}')
+        return block
+    return re.sub(r'<picklistValues>.*?</picklistValues>', fix, s, flags=re.S)
+
 # ---- 3. Data files. ------------------------------------------------------------------------------------------
 EXACT = {'MFG': 'Industrial', 'HPP': 'Performance Products', 'NetSuite Integration': 'Specialty', 'Chempax': 'Epicor'}
 DATA_PATTERNS = [
@@ -155,6 +174,12 @@ def config_text(s, rel):
     if rel.replace(os.sep, '/').startswith('main/default/applications/'):
         s = s.replace(*APP_LABEL)
     return s
+
+
+def finish(text, dest_rel):
+    if dest_rel.replace(os.sep, '/') == QUOTE_RECORD_TYPE:
+        return trim_quote_statuses(text)
+    return text
 
 
 def data_cell(v):
@@ -211,7 +236,7 @@ def main():
                 out = data_cell(text.replace('"keyPrefix": "mfg-"', '"keyPrefix": "manufacturing-"')
                                 .replace("LIKE 'mfg-", "LIKE 'manufacturing-")).encode('utf-8')
             else:
-                out = config_text(text, rel).encode('utf-8')
+                out = finish(config_text(text, rel), new_path(rel)).encode('utf-8')
             dest = os.path.join(DEST, new_path(rel))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             open(dest, 'wb').write(out)

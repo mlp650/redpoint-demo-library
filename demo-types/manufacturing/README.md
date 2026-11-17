@@ -48,13 +48,15 @@ gone quiet), Greenway Minerals (grade C), and the lead Granite Water Services (f
 
 ## Known limits
 
-- Not yet installed in a fresh SDO. Everything in this folder packages cleanly and the data passes the loader's
-  offline check, but the first dry run against an org is still to come.
+- Not yet installed in a fresh SDO. The dry run passes against `build-sdo` (which holds Construction and Fuel
+  Distribution), and the data passes the loader's offline check.
 - Sold by the pound. About 60 fields are per-lb; a unit-based manufacturer would be a separate demo type.
 - The ERP names are labels and picklist values (the API names are ERP1, ERP2, ERP3), so relabeling for a prospect is
   a find-and-replace on labels, not a rebuild.
 - Installing this into an SDO that already holds another demo type replaces the Opportunity stage list with the
   SDO's list plus this demo type's stages, which drops the other demo type's stages. Use a fresh SDO.
+- Manufacturing quotes offer six statuses: Draft, Needs Review, In Review, Presented, Accepted, Denied. Approved and
+  Rejected are left off because other demo types remove them from the org's status list.
 - Not included: Maps layers and settings (manual, `maps-setup.md`), account notes (the data file exists but is not
   loaded), a written demo walkthrough.
 
