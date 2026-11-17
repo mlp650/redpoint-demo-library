@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ERP3_Price_per_Lb_RPDemo__c</fullName>
+    <formula>IF(ERP3_Lbs_12_Mo_RPDemo__c &gt; 0, ERP3_Revenue_12_Mo_RPDemo__c / ERP3_Lbs_12_Mo_RPDemo__c, NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>NetSuite Price per Lb</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

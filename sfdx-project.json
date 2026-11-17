@@ -25,6 +25,9 @@
     },
     {
       "path": "demo-types/fuel-distribution"
+    },
+    {
+      "path": "demo-types/manufacturing"
     }
   ]
 }

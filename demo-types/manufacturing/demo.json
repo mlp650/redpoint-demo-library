@@ -1,0 +1,10 @@
+{
+  "name": "Manufacturing demo",
+  "buildOrg": "manufacturing-sdo",
+  "permissionSets": ["Manufacturing_Access_RPDemo"],
+  "postInstall": [
+    "Lead field mapping: Setup > Object Manager > Lead > Fields & Relationships > Map Lead Fields: Product Interest -> Requested Product.",
+    "Open the App Launcher, search \"RedPoint\", and open RedPoint Manufacturing.",
+    "Maps (optional): follow demo-types/manufacturing/maps-setup.md."
+  ]
+}

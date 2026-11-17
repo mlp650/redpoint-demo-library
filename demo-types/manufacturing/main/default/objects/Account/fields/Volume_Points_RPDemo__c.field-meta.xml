@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volume_Points_RPDemo__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Lbs_Last_12_Months_RPDemo__c &gt;= 500000, 15, IF(Lbs_Last_12_Months_RPDemo__c &gt;= 200000, 10, IF(Lbs_Last_12_Months_RPDemo__c &gt;= 50000, 5, 0)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Account Size (points)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

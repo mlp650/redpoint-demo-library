@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Order_Date_RPDemo__c</fullName>
+    <label>Last Order</label>
+    <summarizedField>Customer_Product_RPDemo__c.Last_Order_Date_RPDemo__c</summarizedField>
+    <summaryForeignKey>Customer_Product_RPDemo__c.Account_RPDemo__c</summaryForeignKey>
+    <summaryOperation>max</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

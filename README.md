@@ -11,7 +11,7 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc | Not started |
 | Commercial Services | Building-centric selling, lease triggers, Closed Won to Work Order in FSL | ExServ | Not started |
 | Fuel Distribution | Customer tanks running low, scheduled and missed deliveries, supply deals | Walthall Oil discovery | Ready. Designed from scratch, no source org |
-| Manufacturing | Purchase history across ERPs, customer grade, lab feasibility for new products, margin per lb on quotes | MFG Chemical | Not started. To be harvested from `prospects/mfg-chemical` |
+| Manufacturing | Purchase history across ERPs, customer grade, lab feasibility for new products, margin per lb on quotes | MFG Chemical | Built by harvest from `prospects/mfg-chemical`. Not yet installed in a fresh SDO |
 
 ## Archive
 

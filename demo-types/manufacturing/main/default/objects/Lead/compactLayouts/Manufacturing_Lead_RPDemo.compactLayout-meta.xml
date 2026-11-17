@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturing_Lead_RPDemo</fullName>
+    <fields>Name</fields>
+    <fields>Company</fields>
+    <fields>LeadSource</fields>
+    <fields>Status</fields>
+    <fields>Division_of_Interest_RPDemo__c</fields>
+    <fields>OwnerId</fields>
+    <label>Manufacturing (RPDemo)</label>
+</CompactLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturing_Quote_Only_RPDemo</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>Product_Category_RPDemo__c</columns>
+    <columns>Division_RPDemo__c</columns>
+    <columns>Cost_per_Lb_RPDemo__c</columns>
+    <columns>Target_Margin_per_Lb_RPDemo__c</columns>
+    <columns>Quote_Only_RPDemo__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Division_RPDemo__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>Quote_Only_RPDemo__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Manufacturing – Quote Only</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Weight_Lbs_Sum_RPDemo__c</fullName>
+    <label>Weight Lbs Sum</label>
+    <summarizedField>Customer_Product_RPDemo__c.Weight_Lbs_RPDemo__c</summarizedField>
+    <summaryForeignKey>Customer_Product_RPDemo__c.Account_RPDemo__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Divisions_RPDemo__c</fullName>
+    <externalId>false</externalId>
+    <formula>SUBSTITUTE(SUBSTITUTE(TRIM(IF(ISBLANK(ERP1_Last_Order_RPDemo__c), &quot;&quot;, &quot;Industrial &quot;) &amp; IF(ISBLANK(ERP2_Last_Order_RPDemo__c), &quot;&quot;, &quot;Performance_Products &quot;) &amp; IF(ISBLANK(ERP3_Last_Order_RPDemo__c), &quot;&quot;, &quot;Specialty&quot;)), &quot; &quot;, &quot;, &quot;), &quot;_&quot;, &quot; &quot;)</formula>
+    <label>Divisions</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

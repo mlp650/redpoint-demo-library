@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturing_Quote_RPDemo</fullName>
+    <fields>Name</fields>
+    <fields>Status</fields>
+    <fields>Subtotal</fields>
+    <fields>Total_Lbs_RPDemo__c</fields>
+    <fields>ExpirationDate</fields>
+    <label>Manufacturing (RPDemo)</label>
+</CompactLayout>

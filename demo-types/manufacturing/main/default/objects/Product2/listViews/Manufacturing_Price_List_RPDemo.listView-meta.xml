@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturing_Price_List_RPDemo</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>Division_RPDemo__c</columns>
+    <columns>Product_Category_RPDemo__c</columns>
+    <columns>Published_Price_RPDemo__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Division_RPDemo__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Manufacturing – Price List</label>
+</ListView>

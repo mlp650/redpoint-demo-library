@@ -117,3 +117,22 @@ profile. The Salesforce CLI treats the whole repo as one project, so those copie
 
 `--validate-only` runs the installer's dry run and stops: a safe way to check a demo folder against an org.
 Never run a full install into an org that has hand edits not yet captured: the install deploys the repo's version over them.
+
+## Harvesting a prospect demo into a demo type (Nov 16)
+
+A prospect demo keeps the prospect's name and language. Once it has been shown and captured, the demo type is made
+from it by a scripted rename, not a rebuild, so hand-built pages carry over exactly.
+
+1. Capture the prospect folder as shown (`org-inventory.sh` first, then `capture.sh`) and commit.
+2. Agree the keep/cut list: the demo type's name, what replaces the prospect's divisions, product lines and systems.
+3. Write the rename rules as a script under `tools/demo-builder/<type>-harvest/` and run it. It writes
+   `demo-types/<type>` and fails if a prospect name survives or a renamed API name passes 40 characters.
+4. Write the demo type's `README.md`, `demo.json` and `maps-setup.md` by hand. The harvest leaves those alone.
+5. `bash scripts/install.sh demo-types/<type> <fresh-sdo> --validate-only`, fix what the dry run finds in the
+   harvest script (not in the output), rerun the harvest, repeat until it validates. Then install.
+6. From then on the demo type is curated in its own SDO and captured. Do not rerun the harvest over a curated folder.
+
+Things the rename has to handle, learned on Manufacturing: list view labels stop at 40 characters; API names stop
+at 40; a formula that joined one-word names breaks on a two-word name; reports that filter on the record key
+prefix; component names inside Lightning pages; hand-built fields that never got the `RPDemo` ending.
+
