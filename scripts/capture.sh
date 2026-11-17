@@ -25,21 +25,27 @@ SCRATCH=".tmp/capture/$NAME"
 DEST="$DEMO/main/default"
 PROFILE="$DEST/profiles/Admin.profile-meta.xml"
 BEFORE="$REPO_ROOT/.tmp/capture-profile-before-$NAME.xml"
-rm -rf "$SCRATCH"; mkdir -p "$SCRATCH" "$DEST"
+LOG="$REPO_ROOT/.tmp/logs/$NAME"
+OK_MARK="$REPO_ROOT/.tmp/capture/$NAME.ok"
+rm -rf "$SCRATCH" "$OK_MARK"; mkdir -p "$SCRATCH" "$DEST" "$LOG"
 # Keep the profile as it was: entries that hide the SDO's own record types aren't in the manifest, so a retrieve drops them.
 rm -f "$BEFORE"; [[ -f "$PROFILE" ]] && cp "$PROFILE" "$BEFORE"
 
-sf project retrieve start --manifest "$DEMO/manifest/package.xml" --target-org "$ORG" --output-dir "$SCRATCH" || { echo "CAPTURE FAILED: nothing in the repo was changed."; exit 1; }
+echo "Retrieving from the org (about a minute). Full output goes to .tmp/logs/$NAME/capture.txt"
+sf project retrieve start --manifest "$DEMO/manifest/package.xml" --target-org "$ORG" --output-dir "$SCRATCH" > "$LOG/capture.txt" 2>&1
+# Judge success by the status line, not the exit code: the CLI has reported failure on successful runs (see docs/process.md).
+grep -q "Status: Succeeded" "$LOG/capture.txt" || { echo "CAPTURE FAILED: the retrieve did not succeed. Nothing in the repo was changed. Send .tmp/logs/$NAME/capture.txt"; exit 1; }
 SRC="$SCRATCH"; [[ -d "$SCRATCH/main/default" ]] && SRC="$SCRATCH/main/default"
-[[ -n "$(find "$SRC" -type f 2>/dev/null | head -1)" ]] || { echo "CAPTURE FAILED: the retrieve returned no files. Nothing in the repo was changed."; exit 1; }
+[[ -n "$(find "$SRC" -type f 2>/dev/null | head -1)" ]] || { echo "CAPTURE FAILED: the retrieve returned no files. Nothing in the repo was changed. Send .tmp/logs/$NAME/capture.txt"; exit 1; }
 
 # Copy into this demo folder only. capture-merge.js puts each file over the folder's existing file for the same
 # component (the org spells some file names differently), and leaves the foundation's key fields out.
-"$NODE" "$REPO_ROOT/scripts/capture-merge.js" "$SRC" "$DEST" "$REPO_ROOT/foundation/main/default" || { echo "CAPTURE STOPPED while copying. Review with: git status --short -- $DEMO"; exit 1; }
+"$NODE" "$REPO_ROOT/scripts/capture-merge.js" "$SRC" "$DEST" "$REPO_ROOT/foundation/main/default" "$DEMO/manifest/package.xml" || { echo "CAPTURE STOPPED while copying. Review with: git status --short -- $DEMO"; exit 1; }
 # A retrieved profile carries the org's whole Admin profile (system permissions, login IP ranges).
 # The demo only ships layout assignments and record type visibility, so trim it back every time.
 if [[ -f "$PROFILE" ]]; then
   "$NODE" "$REPO_ROOT/scripts/trim-profile.js" "$PROFILE" "$BEFORE" || { echo "CAPTURE STOPPED: could not trim the Admin profile. Do not commit $PROFILE."; exit 1; }
 fi
-echo "Captured from $ORG into $DEMO. No other folder was touched."
+: > "$OK_MARK"
+echo "CAPTURE OK: $ORG into $DEMO. No other folder was touched."
 echo "Review with: git status --short -- $DEMO"

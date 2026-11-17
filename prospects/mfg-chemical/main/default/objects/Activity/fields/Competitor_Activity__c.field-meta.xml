@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Competitor_Activity__c</fullName>
+    <label>Competitor Activity</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None heard</fullName>
+                <default>false</default>
+                <label>None heard</label>
+            </value>
+            <value>
+                <fullName>Competitor calling</fullName>
+                <default>false</default>
+                <label>Competitor calling</label>
+            </value>
+            <value>
+                <fullName>Competitor quoting</fullName>
+                <default>false</default>
+                <label>Competitor quoting</label>
+            </value>
+            <value>
+                <fullName>Lost business to competitor</fullName>
+                <default>false</default>
+                <label>Lost business to competitor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -3,6 +3,72 @@
     <fullName>Product_Category_RPDemo__c</fullName>
     <label>Product Category</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
-    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>Surfactants</fullName><default>false</default><label>Surfactants</label></value><value><fullName>Coatings Additives</fullName><default>false</default><label>Coatings Additives</label></value><value><fullName>Polymers</fullName><default>false</default><label>Polymers</label></value><value><fullName>Esters</fullName><default>false</default><label>Esters</label></value><value><fullName>Mining and Energy</fullName><default>false</default><label>Mining and Energy</label></value><value><fullName>Water Treatment</fullName><default>false</default><label>Water Treatment</label></value><value><fullName>Solid Water Treatment</fullName><default>false</default><label>Solid Water Treatment</label></value></valueSetDefinition></valueSet>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Surfactants</fullName>
+                <default>false</default>
+                <label>Surfactants</label>
+            </value>
+            <value>
+                <fullName>Coatings Additives</fullName>
+                <default>false</default>
+                <label>Coatings Additives</label>
+            </value>
+            <value>
+                <fullName>Polymers</fullName>
+                <default>false</default>
+                <label>Polymers</label>
+            </value>
+            <value>
+                <fullName>Esters</fullName>
+                <default>false</default>
+                <label>Esters</label>
+            </value>
+            <value>
+                <fullName>Mining and Energy</fullName>
+                <default>false</default>
+                <label>Mining and Energy</label>
+            </value>
+            <value>
+                <fullName>Water Treatment</fullName>
+                <default>false</default>
+                <label>Water Treatment</label>
+            </value>
+            <value>
+                <fullName>Solid Water Treatment</fullName>
+                <default>false</default>
+                <label>Solid Water Treatment</label>
+            </value>
+            <value>
+                <fullName>Coatings and Finishes</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Coatings and Finishes</label>
+            </value>
+            <value>
+                <fullName>Dispersants</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dispersants</label>
+            </value>
+            <value>
+                <fullName>Specialty Additives</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Specialty Additives</label>
+            </value>
+            <value>
+                <fullName>Textile Auxiliaries</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Textile Auxiliaries</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

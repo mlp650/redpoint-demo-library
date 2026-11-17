@@ -111,6 +111,8 @@ profile. The Salesforce CLI treats the whole repo as one project, so those copie
 | A capture dropped components it couldn't place (global value sets) into `foundation/` | Same fix. The foundation holds the RPDemo key fields and nothing else |
 | A full Admin profile (system permissions, login IP ranges, field access) got committed | `trim-profile.js` runs in every capture and again on the staged copy in every install |
 | The org spells some file names differently from the repo (`(RPDemo)` comes back as `%28RPDemo%29`; global value sets come back without `__gvs`) | `capture-merge.js` puts each retrieved file over the demo folder's existing file for the same component |
+| The CLI reported failure on a retrieve that had succeeded (same as the dry-run snag above) | `capture.sh` judges by `Status: Succeeded` in the saved output, `.tmp/logs/<demo>/capture.txt` |
+| Retrieving fields on standard objects also returns each object's definition file (`Account.object-meta.xml`) | `capture-merge.js` leaves those out |
 | Things built by hand in the org but never added to the manifest are missed by a capture | Run `org-inventory.sh` first; it lists what the org holds so the manifest can be completed |
 
 `--validate-only` runs the installer's dry run and stops: a safe way to check a demo folder against an org.

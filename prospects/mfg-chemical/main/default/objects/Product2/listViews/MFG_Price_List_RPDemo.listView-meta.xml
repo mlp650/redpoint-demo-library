@@ -9,7 +9,6 @@
     <filters>
         <field>Division_RPDemo__c</field>
         <operation>notEqual</operation>
-        <value></value>
     </filters>
     <label>MFG Chemical – Price List</label>
 </ListView>

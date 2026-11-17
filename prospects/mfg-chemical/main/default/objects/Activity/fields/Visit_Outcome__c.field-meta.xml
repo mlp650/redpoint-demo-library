@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visit_Outcome__c</fullName>
+    <label>Visit Outcome</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sample requested</fullName>
+                <default>false</default>
+                <label>Sample requested</label>
+            </value>
+            <value>
+                <fullName>Pricing discussion</fullName>
+                <default>false</default>
+                <label>Pricing discussion</label>
+            </value>
+            <value>
+                <fullName>Reorder confirmed</fullName>
+                <default>false</default>
+                <label>Reorder confirmed</label>
+            </value>
+            <value>
+                <fullName>Issue raised</fullName>
+                <default>false</default>
+                <label>Issue raised</label>
+            </value>
+            <value>
+                <fullName>Follow-up needed</fullName>
+                <default>false</default>
+                <label>Follow-up needed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
