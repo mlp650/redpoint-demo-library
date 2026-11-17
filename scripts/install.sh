@@ -9,6 +9,8 @@
 # The deploy runs from a staged copy (.tmp/stage/<demo>) holding only this demo folder and the foundation.
 # Several demo folders ship their own copy of shared components (the stage list, Lead Source, the Admin profile).
 # Deploying straight from the repo let another folder's copy win; the staged copy can only hold this demo's.
+# In the staged copy the Admin profile is trimmed, and the demo's standard picklist values are added to the lists
+# the org already has, so installing a second demo type into an SDO keeps the first one's stages and lead sources.
 #   e.g.  bash scripts/install.sh demo-types/construction build-sdo
 #
 # The demo folder needs demo.json, manifest/package.xml and (for data) data/load-plan.json.
@@ -67,6 +69,20 @@ fi
 STAGED_PROFILE="$STAGE/demo/main/default/profiles/Admin.profile-meta.xml"
 if [[ -f "$STAGED_PROFILE" ]]; then
   printf '     '; "$NODE" "$REPO_ROOT/scripts/trim-profile.js" "$STAGED_PROFILE" || fail "could not trim the Admin profile."
+fi
+# Standard picklists (Opportunity stages, Lead sources) are one list for the whole org. Deploying this demo's copy as
+# it is would switch off the values other demo types added, so its values are added to the org's current list instead.
+SVS_DIR="$STAGE/demo/main/default/standardValueSets"
+if [[ -n "$(find "$SVS_DIR" -name '*.standardValueSet-meta.xml' 2>/dev/null | head -1)" ]]; then
+  echo "     adding this demo's picklist values to the org's lists"
+  ORG_LISTS=".tmp/stage/$(basename "$DEMO")-org-picklists"
+  rm -rf "$REPO_ROOT/$ORG_LISTS"; mkdir -p "$REPO_ROOT/$ORG_LISTS"
+  SVS_ARGS=()
+  while IFS= read -r f; do SVS_ARGS+=(--metadata "StandardValueSet:$(basename "$f" .standardValueSet-meta.xml)"); done < <(find "$SVS_DIR" -name '*.standardValueSet-meta.xml' | sort)
+  (cd "$REPO_ROOT" && sf project retrieve start "${SVS_ARGS[@]}" --target-org "$ORG" --output-dir "$ORG_LISTS" > "$LOGS/install-picklists.txt" 2>&1)
+  # Judge by the status line, not the exit code (see docs/process.md).
+  grep -q "Status: Succeeded" "$LOGS/install-picklists.txt" || fail "could not read the org's picklists, so nothing was deployed. See $LOGS/install-picklists.txt."
+  "$NODE" "$REPO_ROOT/scripts/merge-value-sets.js" "$REPO_ROOT/$ORG_LISTS" "$SVS_DIR" || fail "could not merge the picklists, so nothing was deployed."
 fi
 cd "$STAGE"
 

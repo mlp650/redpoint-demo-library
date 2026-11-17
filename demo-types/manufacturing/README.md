@@ -24,7 +24,7 @@ Then, once per org: map the Lead field **Product Interest** to the Opportunity f
 
 ## What the org needs
 
-- A fresh Salesforce SDO with Quotes enabled. Salesforce Maps only if the Maps story is shown.
+- A Salesforce SDO with Quotes enabled and Salesforce Maps installed (the app has a Maps tab). A fresh SDO is cleanest.
 - Salesforce CLI and Node.js on the computer running the install (see `docs/process.md`).
 
 ## What's included
@@ -53,8 +53,9 @@ gone quiet), Greenway Minerals (grade C), and the lead Granite Water Services (f
 - Sold by the pound. About 60 fields are per-lb; a unit-based manufacturer would be a separate demo type.
 - The ERP names are labels and picklist values (the API names are ERP1, ERP2, ERP3), so relabeling for a prospect is
   a find-and-replace on labels, not a rebuild.
-- Installing this into an SDO that already holds another demo type replaces the Opportunity stage list with the
-  SDO's list plus this demo type's stages, which drops the other demo type's stages. Use a fresh SDO.
+- It can share an SDO with other demo types: the installer adds its stages and lead sources to the org's lists
+  instead of replacing them. One thing does change for the whole org: the Manufacturing record types become the
+  default for System Administrators.
 - Manufacturing quotes offer six statuses: Draft, Needs Review, In Review, Presented, Accepted, Denied. Approved and
   Rejected are left off because other demo types remove them from the org's status list.
 - Not included: Maps layers and settings (manual, `maps-setup.md`), account notes (the data file exists but is not
