@@ -113,6 +113,7 @@ profile. The Salesforce CLI treats the whole repo as one project, so those copie
 | The org spells some file names differently from the repo (`(RPDemo)` comes back as `%28RPDemo%29`; global value sets come back without `__gvs`) | `capture-merge.js` puts each retrieved file over the demo folder's existing file for the same component |
 | The CLI reported failure on a retrieve that had succeeded (same as the dry-run snag above) | `capture.sh` judges by `Status: Succeeded` in the saved output, `.tmp/logs/<demo>/capture.txt` |
 | Retrieving fields on standard objects also returns each object's definition file (`Account.object-meta.xml`) | `capture-merge.js` leaves those out |
+| Installing a second demo type into an SDO replaced the stage list and lead sources, switching off the first demo type's values | `install.sh` reads the org's current lists and adds the demo's values to them (`merge-value-sets.js`), in the staged copy |
 | Things built by hand in the org but never added to the manifest are missed by a capture | Run `org-inventory.sh` first; it lists what the org holds so the manifest can be completed |
 
 `--validate-only` runs the installer's dry run and stops: a safe way to check a demo folder against an org.
@@ -176,11 +177,12 @@ Two things a demo folder can now ask the installer for, both first used by Logis
 | In the demo folder | What the installer does |
 |---|---|
 | `prereq/<n>-<name>/` folders, plus `prerequisitePermissionSets` and `requiresFields` in `demo.json` | If a required field is missing, deploys each prereq package in order, assigns the permission sets, and waits up to 3 minutes for the field. Skipped when the org already has the field, and in `--validate-only` (which warns instead) |
-| `"valueSets": "add-only"` in `demo.json` | The folder's standard value sets hold only the values the demo needs. Before the dry run they are merged into the org's own lists (`scripts/merge-value-sets.js`): nothing is removed, deactivated or made default, and new open stages go ahead of the closed ones |
+| Nothing: every demo type's standard value sets are merged | Before the dry run the folder's stages, lead sources and statuses are merged into the org's own lists (`scripts/merge-value-sets.js`): nothing is removed or reordered, an added value is never the default, and a value the demo needs that the org switched off is switched back on (written as `<isActive>true</isActive>`). New open stages go ahead of the closed ones |
 
 Why add-only: a demo folder that ships a whole stage or status list replaces the org's list, and takes away values
-another demo type's record types depend on. Construction and Manufacturing still ship whole lists; move them to
-add-only when they are next touched.
+another demo type's record types depend on. Two sessions built this the same night (Nov 16, Logistics and the
+Manufacturing install); they were combined into one script that runs for every demo type, so `"valueSets"` in
+`demo.json` is no longer needed.
 
 The loader also takes `OwnerId@Queue` (a queue's developer name) so leads can load straight into a queue.
 

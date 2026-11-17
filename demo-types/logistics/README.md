@@ -60,7 +60,7 @@ Each module stands on its own in the demo; skip the ones the audience does not n
 |---|---|---|
 | Quote Settings: "Create Quotes Without a Related Opportunity" switched on (`prereq/1-quote-setting`) | A spot quote attaches to the account through the Account for Quote field, which only exists with this setting | None: an opportunity becomes optional on a quote |
 | Logistics Quote Account permission set (`prereq/2-quote-account-access`) | Some SDOs hide the Account for Quote field from users | None |
-| Opportunity Stage gains RFP Identified, RFP Received, Bid Preparation, Submitted. Quote Status gains whichever of Sent, Countered, Accepted, Rejected the org lacks | The org's own lists are kept and these are added (`"valueSets": "add-only"`) | None. A demo type that replaces the status list afterwards can remove them; reinstall Logistics to add them back |
+| Opportunity Stage gains RFP Identified, RFP Received, Bid Preparation, Submitted. Quote Status gains whichever of Sent, Countered, Accepted, Rejected the org lacks | The org's own lists are kept and these are added (the installer does this for every demo type) | None |
 | Logistics Spot Quote becomes the Admin profile's default Quote record type | The New Spot Quote button cannot name a record type, so it uses the default | Manufacturing sets its own quote record type as the default too, so in an org with both, whichever was installed last wins. New quotes made by hand start as that type unless you pick the other |
 
 It relies on one thing every SDO ships: the "Sales Lead" lead process.

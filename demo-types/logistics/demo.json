@@ -1,10 +1,15 @@
 {
   "name": "Logistics demo",
   "buildOrg": "build-sdo",
-  "permissionSets": ["Logistics_Access_RPDemo"],
-  "prerequisitePermissionSets": ["Logistics_Quote_Account_RPDemo"],
-  "requiresFields": ["Quote.QuoteAccountId"],
-  "valueSets": "add-only",
+  "permissionSets": [
+    "Logistics_Access_RPDemo"
+  ],
+  "prerequisitePermissionSets": [
+    "Logistics_Quote_Account_RPDemo"
+  ],
+  "requiresFields": [
+    "Quote.QuoteAccountId"
+  ],
   "postInstall": [
     "Open the App Launcher, search \"RedPoint\", and open RedPoint Logistics.",
     "Lead field mapping (only if you will convert a lead in the demo): Setup > Object Manager > Lead > Fields & Relationships > Map Lead Fields: Primary Commodity, Lane Compatibility, Estimated Annual Revenue and Employee Count to the account fields of the same name."

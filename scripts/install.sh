@@ -9,17 +9,17 @@
 # The deploy runs from a staged copy (.tmp/stage/<demo>) holding only this demo folder and the foundation.
 # Several demo folders ship their own copy of shared components (the stage list, Lead Source, the Admin profile).
 # Deploying straight from the repo let another folder's copy win; the staged copy can only hold this demo's.
+# In the staged copy the Admin profile is trimmed, and the demo's standard picklist values are added to the lists
+# the org already has, so installing a second demo type into an SDO keeps the first one's stages and lead sources.
 #   e.g.  bash scripts/install.sh demo-types/construction build-sdo
 #
 # The demo folder needs demo.json, manifest/package.xml and (for data) data/load-plan.json.
 #
-# Two optional extras, for demos that need the org itself made ready or that add to an org-wide picklist:
+# One optional extra, for demos that need the org itself made ready:
 #   prereq/<n>-<name>/   Small packages (package.xml + files, Metadata API layout) deployed in name order BEFORE the
 #                        dry run: an org setting to switch on, then a permission set for a field the setting adds.
 #                        demo.json "prerequisitePermissionSets" are assigned next, and the install waits for every
 #                        "requiresFields" entry (e.g. "Quote.QuoteAccountId") to show up before it goes on.
-#   "valueSets": "add-only" in demo.json   The folder's standard value sets (stages, quote statuses) hold only the
-#                        values the demo needs. They are merged into the org's own lists, never replacing them.
 set -uo pipefail
 
 DEMO="${1:-}"; DEMO="${DEMO%/}"
@@ -76,6 +76,20 @@ STAGED_PROFILE="$STAGE/demo/main/default/profiles/Admin.profile-meta.xml"
 if [[ -f "$STAGED_PROFILE" ]]; then
   printf '     '; "$NODE" "$REPO_ROOT/scripts/trim-profile.js" "$STAGED_PROFILE" || fail "could not trim the Admin profile."
 fi
+# Standard picklists (Opportunity stages, Lead sources) are one list for the whole org. Deploying this demo's copy as
+# it is would switch off the values other demo types added, so its values are added to the org's current list instead.
+SVS_DIR="$STAGE/demo/main/default/standardValueSets"
+if [[ -n "$(find "$SVS_DIR" -name '*.standardValueSet-meta.xml' 2>/dev/null | head -1)" ]]; then
+  echo "     adding this demo's picklist values to the org's lists"
+  ORG_LISTS=".tmp/stage/$(basename "$DEMO")-org-picklists"
+  rm -rf "$REPO_ROOT/$ORG_LISTS"; mkdir -p "$REPO_ROOT/$ORG_LISTS"
+  SVS_ARGS=()
+  while IFS= read -r f; do SVS_ARGS+=(--metadata "StandardValueSet:$(basename "$f" .standardValueSet-meta.xml)"); done < <(find "$SVS_DIR" -name '*.standardValueSet-meta.xml' | sort)
+  (cd "$REPO_ROOT" && sf project retrieve start "${SVS_ARGS[@]}" --target-org "$ORG" --output-dir "$ORG_LISTS" > "$LOGS/install-picklists.txt" 2>&1)
+  # Judge by the status line, not the exit code (see docs/process.md).
+  grep -q "Status: Succeeded" "$LOGS/install-picklists.txt" || fail "could not read the org's picklists, so nothing was deployed. See $LOGS/install-picklists.txt."
+  "$NODE" "$REPO_ROOT/scripts/merge-value-sets.js" "$REPO_ROOT/$ORG_LISTS" "$SVS_DIR" || fail "could not merge the picklists, so nothing was deployed."
+fi
 cd "$STAGE"
 
 # A field is "there" when the API shows it to this user. The answer goes into a variable first: piped straight into
@@ -106,14 +120,6 @@ if [[ -d "$REPO_ROOT/$DEMO/prereq" || -n "$(cfg requiresFields)" ]]; then
     [[ -z "$MISSING" ]] || fail "this org still does not show:$MISSING. Nothing else was changed. The setting and access are in place, so wait a few minutes and run the same command again. Logs: $LOGS/prereq-*.txt"
     echo "       ready"
   fi
-fi
-
-if [[ "$(cfg valueSets)" == "add-only" && -d "$STAGE/demo/main/default/standardValueSets" ]]; then
-  echo "     Adding this demo's stages and statuses to the org's own lists (nothing is removed)"
-  SETS=(); for F in "$STAGE"/demo/main/default/standardValueSets/*.standardValueSet-meta.xml; do SETS+=(--metadata "StandardValueSet:$(basename "$F" .standardValueSet-meta.xml)"); done
-  rm -rf "$REPO_ROOT/.tmp/valuesets/$(basename "$DEMO")"
-  sf project retrieve start "${SETS[@]}" --target-org "$ORG" --output-dir "$REPO_ROOT/.tmp/valuesets/$(basename "$DEMO")" > "$LOGS/install-valuesets.txt" 2>&1
-  "$NODE" "$REPO_ROOT/scripts/merge-value-sets.js" "$STAGE/demo" "$REPO_ROOT/.tmp/valuesets/$(basename "$DEMO")" || fail "could not merge the picklist values."
 fi
 
 echo "3/5  Validating (dry run, changes nothing)"
