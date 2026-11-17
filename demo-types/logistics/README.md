@@ -51,6 +51,7 @@ Each module stands on its own in the demo; skip the ones the audience does not n
 | Navigation | RedPoint Logistics app: Home, Leads, Accounts, Contacts, Quotes, Opportunities, TMS Orders, Reports, Dashboards. A "Logistics ..." list view on Leads, Accounts, Contacts, Quotes and Opportunities; All on TMS Orders |
 | Reporting | 1 custom report type (spot quotes with their account), 13 reports, 2 dashboards. All org-wide, filtered to this demo's records, with no fixed dates or customer names |
 | Access | Logistics Access permission set. The Admin profile file carries layout assignments and record type visibility only |
+| Prospect Pool | A Lead queue with All Internal Users as members, so any rep can claim from it |
 | Demo data | 18 customers and 6 shipping locations, 45 contacts, 60 leads (22 in the pool), 22 RFPs, 59 spot quotes, 250 TMS orders, 103 tasks, 7 events. Dates are relative to the load day |
 
 ## What it changes for the whole org
@@ -60,7 +61,7 @@ Each module stands on its own in the demo; skip the ones the audience does not n
 | Quote Settings: "Create Quotes Without a Related Opportunity" switched on (`prereq/1-quote-setting`) | A spot quote attaches to the account through the Account for Quote field, which only exists with this setting | None: an opportunity becomes optional on a quote |
 | Logistics Quote Account permission set (`prereq/2-quote-account-access`) | Some SDOs hide the Account for Quote field from users | None |
 | Opportunity Stage gains RFP Identified, RFP Received, Bid Preparation, Submitted. Quote Status gains whichever of Sent, Countered, Accepted, Rejected the org lacks | The org's own lists are kept and these are added (`"valueSets": "add-only"`) | None. A demo type that replaces the status list afterwards can remove them; reinstall Logistics to add them back |
-| Logistics Spot Quote becomes the Admin profile's default Quote record type | The New Spot Quote button cannot name a record type, so it uses the default | New quotes made by hand in another demo start as a spot quote unless you pick that demo's record type |
+| Logistics Spot Quote becomes the Admin profile's default Quote record type | The New Spot Quote button cannot name a record type, so it uses the default | Manufacturing sets its own quote record type as the default too, so in an org with both, whichever was installed last wins. New quotes made by hand start as that type unless you pick the other |
 
 It relies on one thing every SDO ships: the "Sales Lead" lead process.
 
@@ -75,16 +76,14 @@ It relies on one thing every SDO ships: the "Sales Lead" lead process.
 - Left out: the red theme, lead conversion mapping, the duplicate rule, the quote line fields (no line data was ever
   loaded), the superseded dashboard, and two account fields left over from another demo.
 - Reports that listed five customers by name or started on a fixed date now cover every Logistics record.
+- Bar charts by customer or prospecting tool sort biggest first. Max Trans sorted them alphabetically.
 
 ## Status and known limits
 
 - **Not yet installed in an org.** Checked offline only: every file is well-formed, every manifest member resolves to
   a file, every field a page, layout, report or permission names is defined, and the data passes the loader's check.
   The first dry run against `build-sdo` is the next step; expect it to find things.
-- The Prospect Pool queue has no members. An administrator sees its leads anyway; add users or "All Internal Users"
-  in Setup > Queues before a rep-level login is used.
 - Lead conversion does not carry the scoring fields to the account until the field mapping is set (post-install note).
-- Dashboard bar charts sort by label, as built. Sorting by value is one click in the dashboard editor; capture after.
 - Completed tasks show the load day in the activity timeline (Salesforce sets that date).
 
 ## Maintaining

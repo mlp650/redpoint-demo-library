@@ -368,6 +368,13 @@ def do_dashboard(text):
         text = swap(text, '<groupingColumn>LEAD_SOURCE</groupingColumn>', '<groupingColumn>Lead.Prospecting_Tool_RPDemo__c</groupingColumn>')
         text = swap(text, '<header>Leads by Source</header>', '<header>Leads by Prospecting Tool</header>')
         text = swap(text, '<header>Spot Quote Conversion Rate (YTD)</header>', '<header>Spot Quote Win Rate (YTD)</header>')
+    # Bars of customers or prospecting tools read best biggest first. Months, stages and statuses keep their order.
+    def by_value(m):
+        c = m.group(0)
+        if '<componentType>Bar</componentType>' in c and re.search(r'<header>[^<]*(by Customer|by Prospecting Tool)</header>', c):
+            c = c.replace('<sortBy>RowLabelAscending</sortBy>', '<sortBy>RowValueDescending</sortBy>')
+        return c
+    text = re.sub(r'<dashboardComponent>.*?</dashboardComponent>', by_value, text, flags=re.S)
     return text
 
 
@@ -697,7 +704,9 @@ def configuration():
             elif top == 'layouts':
                 write(f'layouts/{rename(stem)}.layout-meta.xml', do_layout(stem, text))
             elif top == 'queues':
-                write(f'queues/{rename(stem)}.queue-meta.xml', rename(text))
+                # Decided Nov 17: every internal user is a member, so any rep login can claim from the pool.
+                q = swap(rename(text), '    <queueSobject>', '    <queueMembers>\n        <publicGroups>\n            <publicGroup>AllInternalUsers</publicGroup>\n        </publicGroups>\n    </queueMembers>\n    <queueSobject>')
+                write(f'queues/{rename(stem)}.queue-meta.xml', q)
             elif top == 'tabs':
                 write(f'tabs/{rename(stem)}.tab-meta.xml', rename(text))
             elif top == 'reportTypes':
