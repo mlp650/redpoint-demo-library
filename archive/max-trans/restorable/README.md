@@ -32,9 +32,10 @@ Spot quotes attach straight to an account, with no opportunity, through the **Ac
 | What the org may be missing | What the restore does |
 |---|---|
 | Setup > Quote Settings > **Create Quotes Without a Related Opportunity** is off | Switches it on (`prereq/setting`). Org-wide; it only makes the opportunity optional on a quote |
-| The setting is on but the field is hidden from the user (build-sdo) | Deploys and assigns the `Max Trans Quote Account` permission set (`prereq/access`) |
+| The field is not visible to the user (build-sdo) | Deploys and assigns the `Max Trans Quote Account` permission set (`prereq/access`) |
 
-If the field still is not available it stops, changes nothing else, and prints whether the field exists in the org.
+The org can take a minute or two to show the field after that, so the restore waits up to 3 minutes for it. If it
+still has not appeared it stops, changing nothing else; run the same command again a few minutes later.
 
 ## Restoring into an org that holds another demo
 

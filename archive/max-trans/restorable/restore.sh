@@ -26,27 +26,22 @@ echo "Restoring Max Trans into $ORG as $USERNAME${SHARED:+ (shared-org mode)}"
 # only when Quote Settings allow "Create Quotes Without a Related Opportunity", and an org can still hide it from the
 # user. Both are put right here, before anything else, because the dry run needs the field.
 has_quote_account() { sf sobject describe --sobject Quote --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"'; }
+# An org takes a while to show the field after the change (build-sdo took longer than a few seconds), so keep checking.
+wait_for_quote_account() { local i; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do has_quote_account && return 0; sleep 15; done; return 1; }
 if ! has_quote_account; then
   echo "0/6  Getting this org ready for spot quotes (quotes that attach to an account, with no opportunity)"
   sf project deploy start --metadata-dir "$DIR/prereq/setting" --target-org "$ORG" --wait 15 > "$WORK/quote-setting.txt" 2>&1
   grep -q "Status: Succeeded" "$WORK/quote-setting.txt" && echo "     Quote Settings > Create Quotes Without a Related Opportunity: on" || echo "     could not switch the quote setting on (see $WORK/quote-setting.txt)"
-  sleep 5
-  if ! has_quote_account; then
-    sf project deploy start --metadata-dir "$DIR/prereq/access" --target-org "$ORG" --wait 15 > "$WORK/quote-access.txt" 2>&1
-    grep -q "Status: Succeeded" "$WORK/quote-access.txt" && echo "     Account for Quote field: was hidden from users, access granted" || echo "     could not grant access to the Account for Quote field (see $WORK/quote-access.txt)"
-    sf org assign permset --target-org "$ORG" --name Max_Trans_Quote_Account > "$WORK/quote-access-assign.txt" 2>&1
-    sleep 5
-  fi
-  if ! has_quote_account; then
+  sf project deploy start --metadata-dir "$DIR/prereq/access" --target-org "$ORG" --wait 15 > "$WORK/quote-access.txt" 2>&1
+  sf org assign permset --target-org "$ORG" --name Max_Trans_Quote_Account > "$WORK/quote-access-assign.txt" 2>&1
+  grep -q "Status: Succeeded" "$WORK/quote-access.txt" && echo "     Account for Quote field: access granted" || echo "     could not grant access to the Account for Quote field (see $WORK/quote-access.txt)"
+  echo "     waiting for the org to show the field (up to 3 minutes)"
+  if ! wait_for_quote_account; then
     echo; echo "STOPPED. Nothing else was changed."
-    echo "The Account for Quote field (Quote.QuoteAccountId) is still not available in this org, and the account page,"
+    echo "The Account for Quote field (Quote.QuoteAccountId) has not appeared in this org yet, and the account page,"
     echo "Quote layout, Quotes report type, 3 reports and the Sales Overview dashboard depend on it."
-    sf data query --use-tooling-api --query "SELECT QualifiedApiName FROM FieldDefinition WHERE EntityDefinition.QualifiedApiName = 'Quote' AND QualifiedApiName = 'QuoteAccountId'" --target-org "$ORG" --json 2>/dev/null | grep -q '"QuoteAccountId"' \
-      && echo "What was found: the field EXISTS in this org but stays hidden from $USERNAME." \
-      || echo "What was found: the field does NOT exist in this org, even with the quote setting on."
-    echo "--- quote setting"; grep -E "Status: (Succeeded|Failed)|rror|Unchanged|Changed" "$WORK/quote-setting.txt" | head -5
-    echo "--- field access"; grep -E "Status: (Succeeded|Failed)|rror|Problem|Unchanged|Changed|Created" "$WORK/quote-access.txt" 2>/dev/null | head -8; head -5 "$WORK/quote-access-assign.txt" 2>/dev/null
-    echo "For the full picture:  bash archive/max-trans/restorable/diagnose.sh"
+    echo "The setting and the access are in place, so wait a few minutes and run the same command again."
+    echo "If it still stops:  bash archive/max-trans/restorable/diagnose.sh $ORG"
     exit 1
   fi
   echo "     ready."

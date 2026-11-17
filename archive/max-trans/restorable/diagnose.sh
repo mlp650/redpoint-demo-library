@@ -11,7 +11,8 @@ SHOW='let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{let j;try{j=JSON.p
 const strip=o=>{if(o&&typeof o==="object"){delete o.attributes;Object.values(o).forEach(strip)}return o};
 const r=j.result&&j.result.records;if(!r){console.log("   ERROR: "+(j.message||JSON.stringify(j).slice(0,300)));return}
 if(!r.length)console.log("   (no rows)");r.forEach(x=>console.log("   "+JSON.stringify(strip(x))))})'
-q() { sf data query --query "$2" --target-org "$1" $3 --json 2>/dev/null | "$NODE" -e "$SHOW"; }
+# A query typed on the command line gets mangled on Windows (sf is a .cmd file), so it goes through a file, as load.js does.
+q() { printf '%s' "$2" > "$WORK/q.soql"; sf data query --file "$WORK/q.soql" --target-org "$1" $3 --json 2>/dev/null | "$NODE" -e "$SHOW"; }
 {
 echo "Max Trans spot-quote diagnosis  $(date)"
 for o in "${ORGS[@]}"; do
@@ -40,7 +41,7 @@ done
 echo; echo "================ last restore attempt (local files)"
 for f in quote-setting quote-access quote-access-assign validate deploy; do
   p="$ROOT/.tmp/restore/max-trans/$f.txt"; [[ -f "$p" ]] || continue
-  echo "-- $f.txt"; grep -E "Status: (Succeeded|Failed)|rror|Problem|Unchanged|Changed|Created|ssigned|not found|nvalid|Target Org" "$p" | head -25 | cut -c1-260
+  echo "-- $f.txt"; grep -E "Status: (Succeeded|Failed)|rror|Problem|Unchanged|Changed|Created|ssigned|not found|nvalid" "$p" | sort -u | head -25 | cut -c1-260
 done
 } 2>&1 | tee "$OUT"
 echo; echo "Saved to $OUT  -- attach that file in the chat."
