@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Quote</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Logistics Spot Quote (RPDemo)</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Quoted_Price_RPDemo__c</fieldNames>
+        <fieldNames>Estimate_Date_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;The price is with the customer. Follow up the same day: most spot loads are awarded within hours.&lt;/p&gt;</info>
+        <picklistValueName>Sent</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Quoted_Price_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;The customer came back with a number. Update the price if you move, then accept or reject.&lt;/p&gt;</info>
+        <picklistValueName>Countered</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Lost_Reason_RPDemo__c</fieldNames>
+        <info>&lt;p&gt;Record why it was lost. Price and capacity losses drive the spot quote outcome report.&lt;/p&gt;</info>
+        <picklistValueName>Rejected</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Logistics_Spot_Quote_RPDemo</recordTypeName>
+</PathAssistant>

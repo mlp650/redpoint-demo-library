@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Logistics_Spot_Quote_RPDemo</fullName>
+    <active>true</active>
+    <description>Spot quotes: a price for one load, attached straight to the account with no opportunity.</description>
+    <label>Logistics Spot Quote</label>
+    <picklistValues>
+        <picklist>Lost_Reason_RPDemo__c</picklist>
+        <values>
+            <fullName>Capacity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Missed_Reason_RPDemo__c</picklist>
+        <values>
+            <fullName>Customer Deadline Passed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request Overlooked</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Response Delayed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Countered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sent</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>

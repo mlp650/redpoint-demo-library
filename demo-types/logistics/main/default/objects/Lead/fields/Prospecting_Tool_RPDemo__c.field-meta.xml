@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prospecting_Tool_RPDemo__c</fullName>
+    <description>Where the rep found this prospect. Kept off Lead Source so the org's own source list stays as it is.</description>
+    <externalId>false</externalId>
+    <label>Prospecting Tool</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AI Prospecting Tool</fullName>
+                <default>false</default>
+                <label>AI Prospecting Tool</label>
+            </value>
+            <value>
+                <fullName>Contact Database</fullName>
+                <default>false</default>
+                <label>Contact Database</label>
+            </value>
+            <value>
+                <fullName>Purchased List</fullName>
+                <default>false</default>
+                <label>Purchased List</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

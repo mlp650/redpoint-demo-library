@@ -136,3 +136,59 @@ Things the rename has to handle, learned on Manufacturing: list view labels stop
 at 40; a formula that joined one-word names breaks on a two-word name; reports that filter on the record key
 prefix; component names inside Lightning pages; hand-built fields that never got the `RPDemo` ending.
 
+
+## Restoring an archive so it looks like the day it was shown (Nov 16)
+
+An archive that restores as a thin sample is not worth keeping. Proven on Max Trans; Camosy's restorable still
+has the thin-data gap and should get the same treatment.
+
+1. **Reference screenshots first.** Before anything changes in the source org, screenshot the dashboard, the hero
+   lead, account, opportunity and quote, and the main list view. Save them in `archive/<demo>/screens`.
+2. **Capture by dependency.** Anything a page, app or report uses goes in, whoever built it. Pages the demo edited
+   in place (the SDO's default account, lead and Home pages) are copied under the demo's own name and assigned in
+   the demo's app only.
+3. **Restore all the data, with dates moved to demo day.** The loader shifts every date by (today - demo day), and
+   report date filters move with it. Created-date windows are left open-ended.
+4. **Restore into an org that has never held the demo**, open each screenshot next to the same screen, and fix
+   every difference that is not on the README's known list. Check the org first:
+   `sf org display --target-org <alias>` shows the username and Org Id. A faithful restore looks like the original,
+   so the look of the org proves nothing.
+5. **An archive is done when it has restored into a fresh SDO.** Same bar as a demo type's acceptance test.
+
+| Snag | Fix |
+|---|---|
+| A picklist value that was switched off after the data existed (10 leads carried "RFP Pending") | Stage it: deploy the value explicitly active for the load, then redeploy it as built. Leaving `isActive` out does not switch a value back on |
+| A duplicate rule blocked rows that were duplicates in the original | Switch the rule off for the load, then put it back |
+| A partly failed bulk job printed "0 failed" | The CLI returns an error, not a result, when rows fail. Read the count from its message and end the load with COMPLETE or NOT COMPLETE |
+| The restore worked in one org and failed in the next with 8 errors, all from one cause | Spot quotes need Quote Settings > Create Quotes Without a Related Opportunity; with it off the Account for Quote field (`Quote.QuoteAccountId`) does not exist. Switch it on before the dry run |
+| The setting was on and the field still was not there | The org hid the field from users. Deploy and assign a small permission set for it, then wait: the field took longer than a few seconds to appear |
+| The script reported the field missing when it was there | `sf ... --json \| grep -q` under `set -o pipefail`: grep stops at the first match, the CLI fails on the closed pipe, and the pipeline counts as failed. Read the output into a variable and test that |
+| A query typed on the command line returned nothing on Windows | `sf` is a `.cmd` file there and mangles the query. Write it to a file and use `--file`, as the loaders do |
+| `git pull` opened a text editor in the middle of a one-line command | Local and remote had both changed. Use `git pull --no-edit` in instructions; to leave the editor, Esc, `:wq`, Enter |
+| Restoring into an org that holds another demo changed that demo (Opportunity relabel, lead conversion mapping, quote line layout, duplicate rule) | `restore.sh <org> --shared` skips the org-wide parts and puts the duplicate rule back as that org had it. `data/unload.js` takes the records out again |
+| Permission dependencies stopped the deploy one at a time | Read on Account needs Read on Contact. View All or Modify All on a detail object needs the same on its master |
+| `!` inside a pasted command in Git Bash | History expansion. Run `set +H` first, or keep `!` out of commands |
+
+## Org preparation and add-only picklists (Nov 16)
+
+Two things a demo folder can now ask the installer for, both first used by Logistics:
+
+| In the demo folder | What the installer does |
+|---|---|
+| `prereq/<n>-<name>/` folders, plus `prerequisitePermissionSets` and `requiresFields` in `demo.json` | If a required field is missing, deploys each prereq package in order, assigns the permission sets, and waits up to 3 minutes for the field. Skipped when the org already has the field, and in `--validate-only` (which warns instead) |
+| `"valueSets": "add-only"` in `demo.json` | The folder's standard value sets hold only the values the demo needs. Before the dry run they are merged into the org's own lists (`scripts/merge-value-sets.js`): nothing is removed, deactivated or made default, and new open stages go ahead of the closed ones |
+
+Why add-only: a demo folder that ships a whole stage or status list replaces the org's list, and takes away values
+another demo type's record types depend on. Construction and Manufacturing still ship whole lists; move them to
+add-only when they are next touched.
+
+The loader also takes `OwnerId@Queue` (a queue's developer name) so leads can load straight into a queue.
+
+## Harvesting an archive into a demo type (Nov 16)
+
+Logistics was harvested from the restorable Max Trans archive, not from a prospect folder
+(`tools/demo-builder/logistics-harvest`). Same idea as the prospect harvest above, with three differences: the
+archive is in Metadata API layout, so the script splits each object file into one file per field, record type and
+list view; nothing in it has the RPDemo ending yet, so every name is mapped explicitly; and the data is a slice of
+the archive's export, re-keyed, with dates relative to demo day. The script stops and says what it expected when
+the archive no longer matches a rule, so a change to the archive cannot slip through silently.

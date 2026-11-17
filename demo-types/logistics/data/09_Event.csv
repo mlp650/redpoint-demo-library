@@ -1,0 +1,8 @@
+"RPDemo_Key__c","WhatId@","WhoId@","Subject","StartDateTime","EndDateTime","Location","Description"
+"logistics-event-001","Account:logistics-acc-001","Contact:logistics-con-015","Lane review meeting: Great Lakes","D-119T15:00:00Z","D-119T16:00:00Z","Great Lakes HQ, Chicago","Reviewed Gary flatbed volume and Q3 outlook with Tom."
+"logistics-event-002","Account:logistics-acc-001","Contact:logistics-con-014","Re-engagement call: Great Lakes","D+0T20:00:00Z","D+0T20:30:00Z","Phone","Win-back call with Rachel after the Chicago to Atlanta quote."
+"logistics-event-003","Account:logistics-acc-003","Contact:logistics-con-023","Site visit: Ozark Fresh Foods","D+7T14:00:00Z","D+7T16:00:00Z","Little Rock, AR","Walk the reefer dock; discuss added volume out of Memphis."
+"logistics-event-004","Account:logistics-acc-005","Contact:logistics-con-037","Margin review: Hoosier Auto Components","D+1T15:00:00Z","D+1T15:45:00Z","Teams","Review declining margin on Indianapolis lanes since July."
+"logistics-event-005","Opportunity:logistics-rfp-002","Contact:logistics-con-016","GLBS RFP kickoff call","D-12T15:00:00Z","D-12T15:30:00Z","Teams","Linda walked through the 2027 RFP timeline and lane file."
+"logistics-event-006","Opportunity:logistics-rfp-002","Contact:logistics-con-016","GLBS RFP clarification call","D+1T16:00:00Z","D+1T16:30:00Z","Teams","Questions on Southeast volumes and flatbed tarping requirements."
+"logistics-event-007","Opportunity:logistics-rfp-002","Contact:logistics-con-016","GLBS bid readout with procurement","D+23T16:00:00Z","D+23T16:45:00Z","Great Lakes HQ, Chicago","Walk Linda through the submitted bid."

@@ -1,0 +1,121 @@
+{
+  "keyPrefix": "logistics-",
+  "steps": [
+    {
+      "file": "01_Account.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Logistics_RPDemo",
+      "blankUnknownPicklists": [
+        "Type",
+        "Industry"
+      ]
+    },
+    {
+      "file": "02_Account_Location.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Logistics_RPDemo",
+      "blankUnknownPicklists": [
+        "Type",
+        "Industry"
+      ]
+    },
+    {
+      "file": "03_Contact.csv",
+      "object": "Contact",
+      "mode": "upsert",
+      "recordType": "Logistics_RPDemo"
+    },
+    {
+      "file": "04_Lead.csv",
+      "object": "Lead",
+      "mode": "upsert",
+      "recordType": "Logistics_RPDemo",
+      "blankUnknownPicklists": [
+        "LeadSource"
+      ]
+    },
+    {
+      "file": "05_Opportunity.csv",
+      "object": "Opportunity",
+      "mode": "upsert",
+      "recordType": "Logistics_RPDemo",
+      "blankUnknownPicklists": [
+        "Type"
+      ]
+    },
+    {
+      "file": "06_Quote.csv",
+      "object": "Quote",
+      "mode": "upsert",
+      "recordType": "Logistics_Spot_Quote_RPDemo"
+    },
+    {
+      "file": "07_TMS_Order.csv",
+      "object": "TMS_Order_RPDemo__c",
+      "mode": "upsert"
+    },
+    {
+      "file": "08_Task.csv",
+      "object": "Task",
+      "mode": "replace"
+    },
+    {
+      "file": "09_Event.csv",
+      "object": "Event",
+      "mode": "replace"
+    }
+  ],
+  "check": [
+    {
+      "label": "Hero account",
+      "file": "01_Account.csv",
+      "match": {
+        "Name": "Great Lakes Bar & Steel"
+      },
+      "fields": [
+        "Estimated_Annual_Revenue_RPDemo__c",
+        "Lane_Compatibility_RPDemo__c",
+        "Last_Load_Date_RPDemo__c"
+      ]
+    },
+    {
+      "label": "Hero lead",
+      "file": "04_Lead.csv",
+      "match": {
+        "LastName": "Owens",
+        "FirstName": "Ashley"
+      },
+      "fields": [
+        "Pause_Reason_RPDemo__c",
+        "Expected_RFP_Date_RPDemo__c",
+        "Prospecting_Tool_RPDemo__c"
+      ]
+    },
+    {
+      "label": "Hero RFP",
+      "file": "05_Opportunity.csv",
+      "match": {
+        "Name": "GLBS 2027"
+      },
+      "fields": [
+        "StageName",
+        "Bid_Due_Date_RPDemo__c",
+        "Amount"
+      ]
+    },
+    {
+      "label": "Hero spot quote",
+      "file": "06_Quote.csv",
+      "match": {
+        "Name": "Chicago to Atlanta"
+      },
+      "fields": [
+        "Status",
+        "Quoted_Price_RPDemo__c",
+        "Lost_Reason_RPDemo__c"
+      ]
+    }
+  ]
+}

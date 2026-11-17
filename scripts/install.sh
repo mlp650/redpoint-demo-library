@@ -12,6 +12,14 @@
 #   e.g.  bash scripts/install.sh demo-types/construction build-sdo
 #
 # The demo folder needs demo.json, manifest/package.xml and (for data) data/load-plan.json.
+#
+# Two optional extras, for demos that need the org itself made ready or that add to an org-wide picklist:
+#   prereq/<n>-<name>/   Small packages (package.xml + files, Metadata API layout) deployed in name order BEFORE the
+#                        dry run: an org setting to switch on, then a permission set for a field the setting adds.
+#                        demo.json "prerequisitePermissionSets" are assigned next, and the install waits for every
+#                        "requiresFields" entry (e.g. "Quote.QuoteAccountId") to show up before it goes on.
+#   "valueSets": "add-only" in demo.json   The folder's standard value sets (stages, quote statuses) hold only the
+#                        values the demo needs. They are merged into the org's own lists, never replacing them.
 set -uo pipefail
 
 DEMO="${1:-}"; DEMO="${DEMO%/}"
@@ -69,6 +77,44 @@ if [[ -f "$STAGED_PROFILE" ]]; then
   printf '     '; "$NODE" "$REPO_ROOT/scripts/trim-profile.js" "$STAGED_PROFILE" || fail "could not trim the Admin profile."
 fi
 cd "$STAGE"
+
+# A field is "there" when the API shows it to this user. The answer goes into a variable first: piped straight into
+# "grep -q", the sf command fails on the closed pipe and pipefail reports a miss for a field that exists.
+has_field() { local d; d="$(sf sobject describe --sobject "${1%%.*}" --target-org "$ORG" --json 2>/dev/null)"; [[ "$d" == *"\"${1#*.}\""* ]]; }
+missing_fields() { local f out=""; while IFS= read -r f; do [[ -z "$f" ]] && continue; has_field "$f" || out="$out $f"; done < <(cfg requiresFields); echo "$out"; }
+
+if [[ -d "$REPO_ROOT/$DEMO/prereq" || -n "$(cfg requiresFields)" ]]; then
+  MISSING="$(missing_fields)"
+  if [[ -z "$MISSING" ]]; then
+    echo "     this org is already set up for $NAME"
+  elif [[ "$OPTION" == "--validate-only" ]]; then
+    echo "     ! this org is missing:$MISSING. A full install switches that on first; --validate-only does not, so this dry run will likely fail on it."
+  else
+    echo "     Getting this org ready (it is missing:$MISSING)"
+    for P in "$REPO_ROOT/$DEMO"/prereq/*/; do
+      [[ -f "$P/package.xml" ]] || continue
+      LOG="$LOGS/prereq-$(basename "$P").txt"
+      sf project deploy start --metadata-dir "$P" --target-org "$ORG" --wait 15 > "$LOG" 2>&1
+      grep -q "Status: Succeeded" "$LOG" && echo "       $(basename "$P"): done" || echo "       ! $(basename "$P"): did not deploy (see $LOG)"
+    done
+    while IFS= read -r PS; do
+      [[ -z "$PS" ]] && continue
+      sf org assign permset --target-org "$ORG" --name "$PS" > "$LOGS/prereq-assign-$PS.txt" 2>&1
+    done < <(cfg prerequisitePermissionSets)
+    echo "       waiting for the org to show the new field (up to 3 minutes)"
+    for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do MISSING="$(missing_fields)"; [[ -z "$MISSING" ]] && break; sleep 15; done
+    [[ -z "$MISSING" ]] || fail "this org still does not show:$MISSING. Nothing else was changed. The setting and access are in place, so wait a few minutes and run the same command again. Logs: $LOGS/prereq-*.txt"
+    echo "       ready"
+  fi
+fi
+
+if [[ "$(cfg valueSets)" == "add-only" && -d "$STAGE/demo/main/default/standardValueSets" ]]; then
+  echo "     Adding this demo's stages and statuses to the org's own lists (nothing is removed)"
+  SETS=(); for F in "$STAGE"/demo/main/default/standardValueSets/*.standardValueSet-meta.xml; do SETS+=(--metadata "StandardValueSet:$(basename "$F" .standardValueSet-meta.xml)"); done
+  rm -rf "$REPO_ROOT/.tmp/valuesets/$(basename "$DEMO")"
+  sf project retrieve start "${SETS[@]}" --target-org "$ORG" --output-dir "$REPO_ROOT/.tmp/valuesets/$(basename "$DEMO")" > "$LOGS/install-valuesets.txt" 2>&1
+  "$NODE" "$REPO_ROOT/scripts/merge-value-sets.js" "$STAGE/demo" "$REPO_ROOT/.tmp/valuesets/$(basename "$DEMO")" || fail "could not merge the picklist values."
+fi
 
 echo "3/5  Validating (dry run, changes nothing)"
 sf project deploy start --target-org "$ORG" --manifest demo/manifest/package.xml --dry-run --wait 30 2>&1 | tee "$LOGS/install-validate.txt"

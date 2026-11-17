@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Makes the Account for Quote field visible, so a spot quote can attach straight to an account. Assigned by the Logistics installer before it deploys the demo (RPDemo).</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Quote.QuoteAccountId</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Logistics Quote Account (RPDemo)</label>
+</PermissionSet>

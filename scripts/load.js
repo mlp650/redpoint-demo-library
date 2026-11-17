@@ -6,7 +6,8 @@
 //   node scripts/load.js <demo-folder> <org-alias> --reset   delete this demo's records
 //
 // Data files store dates relative to the load day ("D+14", "D-30", "D+3T15:00:00Z"), relationships as
-// RPDemo keys ("Field@Object" columns), record types by developer name, and owners by user alias.
+// RPDemo keys ("Field@Object" columns), record types by developer name, and owners by user alias
+// ("OwnerId@User") or by queue developer name ("OwnerId@Queue"; blank = the user running the load).
 // Nothing org-specific lives in the files.
 'use strict';
 const fs = require('fs');
@@ -85,7 +86,7 @@ function offlineCheck() {
     for (const col of Object.keys(s.rows[0] || {})) {
       if (!col.includes('@')) continue;
       const obj = col.split('@')[1];
-      if (['RecordType', 'User', 'Pricebook2'].includes(obj) && !keysByObject[obj]) continue;
+      if (['RecordType', 'User', 'Queue', 'Pricebook2'].includes(obj) && !keysByObject[obj]) continue;
       const broken = s.rows.filter(r => {
         const v = r[col]; if (!v || (obj === 'Pricebook2' && v === 'STANDARD')) return false;
         if (!obj) { const [o, k] = v.split(':'); return !(keysByObject[o] && keysByObject[o].has(k)); }
@@ -264,6 +265,17 @@ for (const [alias, name] of Object.entries(plan.users || {})) {
   if (!byName[name]) console.log(`   note: user "${name}" (${alias}) not found; using ${me}`);
 }
 
+// Queues by developer name ("OwnerId@Queue" = "Prospect_Pool_RPDemo"). A queue the org doesn't have falls back to the user running the load.
+const queues = {};
+function queueId(name) {
+  if (!(name in queues)) {
+    const q = query(`SELECT Id FROM Group WHERE Type = 'Queue' AND DeveloperName = '${name.replace(/'/g, "\\'")}'`)[0];
+    queues[name] = q ? q.Id : meId;
+    if (!q) console.log(`   note: queue "${name}" not found; using ${me}`);
+  }
+  return queues[name];
+}
+
 let unresolved = 0;
 function resolve(s) {
   return s.rows.map(r => {
@@ -275,6 +287,7 @@ function resolve(s) {
       if (!v) id = '';
       else if (obj === 'RecordType') id = rt[`${s.object}.${v}`] || '';
       else if (obj === 'User') id = maps.User[v] || meId;
+      else if (obj === 'Queue') id = queueId(v);
       else if (obj === 'Pricebook2' && v === 'STANDARD') id = maps.StandardPricebook || (maps.StandardPricebook = query('SELECT Id FROM Pricebook2 WHERE IsStandard = true')[0].Id);
       else if (!obj) { const [o, key] = v.split(':'); id = (maps[o] || {})[key] || ''; }
       else id = (maps[obj] || {})[v] || '';

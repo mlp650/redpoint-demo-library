@@ -7,7 +7,7 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | Demo type | What it shows | Inspired by | Status |
 |---|---|---|---|
 | Construction | Project intake from Dodge/ConstructConnect, go/no-go and bidding, award and Procore handoff, PM and superintendent team planning, pipeline dashboard | Camosy, IET | Ready. Tested in a fresh SDO: installs in under 7 minutes |
-| Logistics | Lead pool, spot quotes, RFPs, TMS order and margin history | Max Trans | Not started |
+| Logistics | Prospect pool with lead scoring, spot quotes with no opportunity behind them, RFPs with bid deadlines, TMS order and margin history | Max Trans | Built by harvest from `archive/max-trans`. Not yet installed in an org |
 | Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc | Not started |
 | Commercial Services | Building-centric selling, lease triggers, Closed Won to Work Order in FSL | ExServ | Not started |
 | Fuel Distribution | Customer tanks running low, scheduled and missed deliveries, supply deals | Walthall Oil discovery | Ready. Designed from scratch, no source org |
@@ -18,7 +18,8 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | Demo | As built | Restorable |
 |---|---|---|
 | Camosy | Captured (configuration and data) | Yes: `bash archive/camosy/restorable/restore.sh <org>` |
-| Max Trans, Honc, ExServ, Anchor | Not yet captured | No |
+| Max Trans | Captured (configuration, data, reference screenshots) | Yes: `bash archive/max-trans/restorable/restore.sh <org>`. Restored into `test-sdo` and `build-sdo` |
+| Honc, ExServ, Anchor | Not yet captured | No |
 
 ## Prospect demos
 
