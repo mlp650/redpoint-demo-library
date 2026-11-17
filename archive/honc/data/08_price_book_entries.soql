@@ -1,0 +1,1 @@
+SELECT Id, Pricebook2Id, Pricebook2.Name, Product2Id, Product2.ProductCode, UnitPrice, IsActive, UseStandardPrice, Parse_Match_Key__c FROM PricebookEntry WHERE Product2.ProductCode LIKE 'HONC-%'

@@ -1,0 +1,1 @@
+SELECT Id, Name, ProductCode, Family, Description, IsActive, QuantityUnitOfMeasure, CreatedDate, FIELDS(CUSTOM) FROM Product2 WHERE ProductCode LIKE 'HONC-%' LIMIT 200

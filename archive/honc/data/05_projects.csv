@@ -1,0 +1,11 @@
+Id,Name,RecordType.DeveloperName,Owner.Name,CreatedDate,Project_Name__c,Address__c,Status__c,Completion_Date__c,Project_Type__c,Source__c,Start_Date__c,Bid_Date__c,Project_Value__c,Longitude__Latitude__s,Longitude__Longitude__s,Longitude__c,External_ID_Number__c,Latitude__Latitude__s,Latitude__Longitude__s,Latitude__c,Account__c
+a2sHo000006m0nxIAA,Palmer Lift Add & Piling Repl,Honc_Project,Marc Parsons,2026-07-07T19:44:31.000+0000,,,Design,,,,,,24500,,,,,,,,001Ho00001eSXRIIA4
+a2sHo000006m0nyIAA,Whitmore Dock & Lift,Honc_Project,Marc Parsons,2026-07-07T19:45:38.000+0000,,,On Hold,,,,,,76000,,,,,,,,001Ho00001eSXRNIA4
+a2sHo000006m0niIAA,Hargrove Showcase Build,Honc_Project,Marc Parsons,2026-07-07T19:41:59.000+0000,,,Project Underway,2026-08-28,,,2026-04-27,,238000,,,,,,,,001Ho00001eSXREIA4
+a2sHo000006m0nYIAQ,Franklin Dock & Lift Build,Honc_Project,Marc Parsons,2026-07-07T19:40:30.000+0000,,,Completed,2026-03-27,,,2026-02-09,,112000,,,,,,,,001Ho00001eSXRCIA4
+a2sHo000006m0nnIAA,Sutter Dock & 16k Lift,Honc_Project,Marc Parsons,2026-07-07T19:42:51.000+0000,,,Project Underway,2026-08-07,,,2026-06-22,,94000,,,,,,,,001Ho00001eSXRHIA4
+a2sHo000006m0o2IAA,Okafor Dock Cross-Sell,Honc_Project,Marc Parsons,2026-07-07T19:44:58.000+0000,,,Planning,,,,,,85500,,,,,,,,001Ho00001eSXRSIA4
+a2sHo000006m0nsIAA,Trammell 400 sq ft Dock,Honc_Project,Marc Parsons,2026-07-07T19:44:06.000+0000,,,Design,,,,,,52000,,,,,,,,001Ho00001eSXRWIA4
+a2sHo000006m0ndIAA,Marino Dual Lift Dock,Honc_Project,Marc Parsons,2026-07-07T19:41:18.000+0000,,,Completed,2026-04-03,,,2026-01-19,,146000,,,,,,,,001Ho00001eSXRDIA4
+a2sHo000006m0neIAA,Reyes Dock & Canopy,Honc_Project,Marc Parsons,2026-07-07T19:43:27.000+0000,,,Project Underway,2026-07-31,,,2026-06-29,,71500,,,,,,,,001Ho00001eSXRMIA4
+a2sHo000006m0nfIAA,Bennet Dock & 10k Lift,Honc_Project,Marc Parsons,2026-07-07T19:43:46.000+0000,,,Planning,,,,,,68000,,,,,,,,001Ho00001eSXRRIA4

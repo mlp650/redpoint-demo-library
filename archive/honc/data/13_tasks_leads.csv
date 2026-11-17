@@ -1,0 +1,2 @@
+Id,Subject,Status,Priority,ActivityDate,TaskSubtype,Type,WhatId,What.Name,WhoId,Who.Name,Description,Owner.Name,CreatedDate,CompletedDateTime,Access_Type__c,Approx_Sq_Ft__c,Bottom_Condition__c,Dock_Dimensions__c,Lift_Capacity_Needed__c,Notes_for_Estimating__c,Power_Location_Electrical_Notes__c,Water_Depth_ft__c
+00THo00004oP5x1MAC,Check In @ Judy Caldwell,Completed,Normal,,Task,Call,,,00QHo000012kRIYMA2,Judy Caldwell,,Marc Parsons,2026-07-08T18:09:13.000+0000,2026-07-08T18:11:12.000+0000,Barge Only,,,32 x 40,10k lb,,,4.5

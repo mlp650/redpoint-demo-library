@@ -1,0 +1,1 @@
+SELECT Id, FirstName, LastName, Title, Email, Phone, AccountId, Account.Name, RecordType.DeveloperName, Owner.Name, CreatedDate FROM Contact WHERE AccountId IN (SELECT Id FROM Account WHERE RecordType.DeveloperName = 'Honc_Account')

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Honc_Demo_Account_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Estimated_Annual_Revenue__c</fields>
+    <fields>Last_Load_Date__c</fields>
+    <fields>Phone</fields>
+    <label>Honc Demo Account Compact</label>
+</CompactLayout>

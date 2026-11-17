@@ -1,0 +1,1 @@
+SELECT Id, Name, RecordType.DeveloperName, Type, Phone, BillingStreet, BillingCity, BillingState, BillingPostalCode, BillingCountry, BillingLatitude, BillingLongitude, ParentId, Owner.Name, Description, CreatedDate, FIELDS(CUSTOM) FROM Account WHERE RecordType.DeveloperName = 'Honc_Account' LIMIT 200

@@ -1,0 +1,1 @@
+SELECT Id, Name, CreatedDate, FIELDS(CUSTOM) FROM maps__Waypoint__c WHERE CreatedDate >= 2026-07-01T00:00:00Z AND CreatedDate < 2026-09-30T00:00:00Z LIMIT 200

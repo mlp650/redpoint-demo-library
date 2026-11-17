@@ -1,0 +1,1 @@
+SELECT Id, Name, RecordType.DeveloperName, AccountId, Account.Name, StageName, Amount, CloseDate, Probability, Type, LeadSource, NextStep, Description, Pricebook2Id, Owner.Name, CreatedDate, FIELDS(CUSTOM) FROM Opportunity WHERE RecordType.DeveloperName IN ('Honc_Opportunity','Honc_Service_Check_In') LIMIT 200

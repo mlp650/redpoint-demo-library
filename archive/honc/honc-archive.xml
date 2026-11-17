@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Honc archive: what Honc built or changed in demo-org, as built. From the demo-org inventory of Nov 17, 2026
+     (components made or edited Jul 7 - Aug 12, 2026). Shared pieces Honc changed but did not create are marked;
+     the Admin profile is retrieved only for its layout assignments and record type visibility and is trimmed
+     before commit. Project__c belongs to the April construction model; Honc added a record type, layout and path. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Sales_Honc</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Sales_UtilityBar</members>
+        <members>Honc_Opportunties_and_Projects</members>
+        <members>Project_Record_Page</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Project__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Activity.Access_Type__c</members>
+        <members>Activity.Approx_Sq_Ft__c</members>
+        <members>Activity.Bottom_Condition__c</members>
+        <members>Activity.Dock_Dimensions__c</members>
+        <members>Activity.Lift_Capacity_Needed__c</members>
+        <members>Activity.Notes_for_Estimating__c</members>
+        <members>Activity.Power_Location_Electrical_Notes__c</members>
+        <members>Activity.Water_Depth_ft__c</members>
+        <members>Contact.Preferred_Contact_Channel__c</members>
+        <members>Contact.Preferred__c</members>
+        <members>Contact.Seasonal_Resident__c</members>
+        <members>Opportunity.Access_Type__c</members>
+        <members>Opportunity.Approx_Sq_Ft__c</members>
+        <members>Opportunity.Bottom_Condition__c</members>
+        <members>Opportunity.BuilderTrend_Job__c</members>
+        <members>Opportunity.Buiness_Line__c</members>
+        <members>Opportunity.Days_Since_Proposal_Sent__c</members>
+        <members>Opportunity.Dock_Dimensions__c</members>
+        <members>Opportunity.Handoff_Sent_Date__c</members>
+        <members>Opportunity.Handoff_Status__c</members>
+        <members>Opportunity.Lift_Capacity_Required__c</members>
+        <members>Opportunity.Notes_for_Estimating__c</members>
+        <members>Opportunity.Power_Location_Electrical_Notes__c</members>
+        <members>Opportunity.Project_Status__c</members>
+        <members>Opportunity.Proposal_Sent_Date__c</members>
+        <members>Opportunity.Water_Depth_ft__c</members>
+        <members>PricebookEntry.Parse_Match_Key__c</members>
+        <members>Quote.Estimate_Date__c</members>
+        <members>Quote.Estimate_Version__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Account.Honc_Account</members>
+        <members>Contact.Honc_Contact</members>
+        <members>Lead.Honc_Lead</members>
+        <members>Opportunity.Honc_Opportunity</members>
+        <members>Opportunity.Honc_Service_Check_In</members>
+        <members>Project__c.Honc_Project</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>Opportunity.Honc Demo</members>
+        <members>Lead.Sales Lead</members>
+        <name>BusinessProcess</name>
+    </types>
+    <types>
+        <members>Account.Honc_Demo_Account_Compact</members>
+        <members>Contact.Honc_Contact_Compact</members>
+        <members>Lead.Honc_Demo_Compact</members>
+        <members>Quote.Honc_Demo</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>Account-Honc Account</members>
+        <members>Contact-Honc Contact</members>
+        <members>Lead-Honc Lead</members>
+        <members>Opportunity-Honc Layout</members>
+        <members>Project__c-Honc Project Layout</members>
+        <members>PricebookEntry-Price Book Entry</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Honc_Demo</members>
+        <members>Honc_Project</members>
+        <name>PathAssistant</name>
+    </types>
+    <types>
+        <members>Task.SDO_MAPS_SF_Maps_Checkout_Example</members>
+        <name>FieldSet</name>
+    </types>
+    <types>
+        <members>Opportunity.estimator_templateId_xch272ywadfm4</members>
+        <name>QuickAction</name>
+    </types>
+    <types>
+        <members>unfiled$public/Active_Build_I0h</members>
+        <members>unfiled$public/Open_Pipeline_by_Stage_fFf</members>
+        <members>unfiled$public/Quotes_From_Over_60_Days_Ago_GCj</members>
+        <members>unfiled$public/Quotes_Out_Aging_ZfE</members>
+        <members>unfiled$public/Quotes_Untouched_30_Days_fDe</members>
+        <members>unfiled$public/Sales_Year_to_Date_hJz</members>
+        <members>unfiled$public/Service_Pipeline_Rs3</members>
+        <members>unfiled$public/WinLoss_This_Year_MM6</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>HoncDashboards</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
+        <members>OpportunityStage</members>
+        <members>LeadSource</members>
+        <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Admin</members>
+        <name>Profile</name>
+    </types>
+    <version>62.0</version>
+</Package>

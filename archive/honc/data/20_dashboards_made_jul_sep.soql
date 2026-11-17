@@ -1,0 +1,1 @@
+SELECT Id, Title, DeveloperName, FolderName, CreatedDate, LastModifiedDate FROM Dashboard WHERE CreatedDate >= 2026-07-01T00:00:00Z AND CreatedDate < 2026-09-30T00:00:00Z

@@ -1,0 +1,1 @@
+SELECT Id, Name, OpportunityId, Opportunity.Name, AccountId, ContactId, Status, ExpirationDate, Description, Pricebook2Id, Pricebook2.Name, Subtotal, TotalPrice, GrandTotal, Owner.Name, CreatedDate, FIELDS(CUSTOM) FROM Quote WHERE OpportunityId IN (SELECT Id FROM Opportunity WHERE RecordType.DeveloperName IN ('Honc_Opportunity','Honc_Service_Check_In')) LIMIT 200

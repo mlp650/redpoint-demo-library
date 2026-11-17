@@ -1,0 +1,1 @@
+SELECT Id, QuoteId, Quote.Name, Product2Id, Product2.ProductCode, Product2.Name, PricebookEntryId, Quantity, UnitPrice, Discount, Description, SortOrder, ServiceDate, CreatedDate, FIELDS(CUSTOM) FROM QuoteLineItem WHERE Quote.Opportunity.RecordType.DeveloperName IN ('Honc_Opportunity','Honc_Service_Check_In') LIMIT 200

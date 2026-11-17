@@ -1,0 +1,1 @@
+SELECT Id, OpportunityId, Opportunity.Name, ContactId, Contact.Name, Role, IsPrimary FROM OpportunityContactRole WHERE OpportunityId IN (SELECT Id FROM Opportunity WHERE RecordType.DeveloperName IN ('Honc_Opportunity','Honc_Service_Check_In'))

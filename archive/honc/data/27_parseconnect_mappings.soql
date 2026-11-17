@@ -1,0 +1,1 @@
+SELECT Id, Name, CreatedDate, FIELDS(CUSTOM) FROM parseconnect__Entity_Mapping__c LIMIT 200

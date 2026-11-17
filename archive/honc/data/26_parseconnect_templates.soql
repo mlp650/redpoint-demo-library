@@ -1,0 +1,1 @@
+SELECT Id, Name, CreatedDate, FIELDS(CUSTOM) FROM parseconnect__Parse_Template__c LIMIT 200

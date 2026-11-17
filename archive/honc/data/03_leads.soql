@@ -1,0 +1,1 @@
+SELECT Id, FirstName, LastName, Company, Title, Email, Phone, MobilePhone, Street, City, State, PostalCode, Country, Latitude, Longitude, Status, LeadSource, Rating, RecordType.DeveloperName, Owner.Name, IsConverted, ConvertedAccountId, ConvertedOpportunityId, Description, CreatedDate, FIELDS(CUSTOM) FROM Lead WHERE RecordType.DeveloperName = 'Honc_Lead' LIMIT 200
