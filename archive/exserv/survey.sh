@@ -15,7 +15,8 @@ SRC="${1:-}"; ENCLAVE="${2:--}"; shift $(( $# > 2 ? 2 : $# )); TARGETS=("$@")
 [[ -n "$SRC" ]] || { echo "Usage: bash archive/exserv/survey.sh <exserv-org> [demo-org|-] [target-org ...]"; exit 2; }
 OUT=.tmp/exserv-survey; rm -rf "$OUT"; mkdir -p "$OUT"
 
-connected() { sf org display --target-org "$1" --json > "$OUT/$1.display.json" 2>&1 && grep -q '"username"' "$OUT/$1.display.json"; }
+# Judged by the output, not the exit code (sf on Windows can return non-zero after a good answer).
+connected() { mkdir -p "$OUT/$1"; sf org display --target-org "$1" --json > "$OUT/$1.display.json" 2>&1; grep -q '"connectedStatus": *"Connected"' "$OUT/$1.display.json"; }
 q() { # q <org> <name> <soql>   query through a file (Windows mangles queries typed on the command line)
   local F="$OUT/$1/$2"; mkdir -p "$OUT/$1"; printf '%s\n' "$3" > "$F.soql"
   sf data query --target-org "$1" --file "$F.soql" --result-format csv > "$F.csv" 2> "$F.log"
@@ -44,13 +45,20 @@ q "$SRC" notification_types "SELECT DeveloperName, MasterLabel, CreatedDate FROM
 for O in Account Contact Lead Opportunity OpportunityLineItem Quote QuoteLineItem Product2 Asset AccountContactRelation \
          WorkOrder WorkOrderLineItem ServiceAppointment AssignedResource ServiceResource ServiceTerritory \
          ServiceTerritoryMember OperatingHours WorkType WorkPlan WorkStep WorkPlanTemplate WorkStepTemplate \
-         WorkPlanTemplateEntry WorkPlanSelectionRule ServiceReport Location Task Event ContentDocumentLink; do
+         WorkPlanTemplateEntry WorkPlanSelectionRule ServiceReport Location Task Event ContentDocument Job_Item__c; do
   q "$SRC" "months_$O" "$(byMonth "$O")"
 done
 q "$SRC" acr_roles    "SELECT Roles, COUNT(Id) n FROM AccountContactRelation WHERE IsDirect = false GROUP BY Roles"
 q "$SRC" opp_stages   "SELECT RecordType.DeveloperName rt, StageName, COUNT(Id) n FROM Opportunity GROUP BY RecordType.DeveloperName, StageName"
 q "$SRC" maps_folders "SELECT Id, Name, CreatedDate FROM maps__Folder__c ORDER BY CreatedDate"
 q "$SRC" maps_layers  "SELECT Id, Name, maps__Folder__r.Name, CreatedDate, LastModifiedDate FROM maps__MarkerLayer__c ORDER BY CreatedDate"
+# Reports and dashboards made since June, wherever they are saved (private folders do not show in the inventory).
+q "$SRC" reports_since_june    "SELECT Name, DeveloperName, FolderName, Owner.Name, CreatedDate, LastModifiedDate, LastRunDate FROM Report WHERE CreatedDate >= 2026-06-01T00:00:00Z ORDER BY CreatedDate"
+q "$SRC" dashboards_since_june "SELECT Title, DeveloperName, FolderName, CreatedDate, LastModifiedDate, LastViewedDate FROM Dashboard WHERE CreatedDate >= 2026-06-01T00:00:00Z ORDER BY CreatedDate"
+q "$SRC" files_since_june      "SELECT Id, Title, FileExtension, ContentSize, CreatedDate FROM ContentDocument WHERE CreatedDate >= 2026-06-01T00:00:00Z ORDER BY CreatedDate"
+q "$SRC" work_types            "SELECT Name, EstimatedDuration, DurationType, CreatedDate FROM WorkType ORDER BY CreatedDate"
+q "$SRC" work_plan_templates   "SELECT Name, Description, IsActive, CreatedDate FROM WorkPlanTemplate ORDER BY CreatedDate"
+q "$SRC" service_appointments  "SELECT AppointmentNumber, Status, SchedStartTime, SchedEndTime, ParentRecordId, Street, City, CreatedDate FROM ServiceAppointment ORDER BY CreatedDate"
 q "$SRC" flows        "SELECT ApiName, Label, ProcessType, TriggerType, IsActive, LastModifiedDate FROM FlowDefinitionView WHERE IsTemplate = false AND NamespacePrefix = null ORDER BY LastModifiedDate"
 
 # Standard picklists the demo relabeled or trimmed (Work Step "Needs Escalation", stages, completion outcome).
