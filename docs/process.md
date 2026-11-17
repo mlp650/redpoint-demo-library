@@ -194,3 +194,17 @@ archive is in Metadata API layout, so the script splits each object file into on
 list view; nothing in it has the RPDemo ending yet, so every name is mapped explicitly; and the data is a slice of
 the archive's export, re-keyed, with dates relative to demo day. The script stops and says what it expected when
 the archive no longer matches a rule, so a change to the archive cannot slip through silently.
+
+## Logistics first install (Nov 17)
+
+Installed into build-sdo, an SDO already holding Construction, Fuel and Manufacturing. The dry run passed first time
+and every record loaded. Three things the first look found, all fixed in the scripts:
+
+| What happened | Cause | Fix |
+|---|---|---|
+| Logistics accounts opened on the SDO's generic page, laid out straight from the page layout (no sections, duplicate and territory cards) | The harvest kept only the app-default page assignment and dropped the record-type one | Every demo type now assigns its pages both ways in its app: as the app default, and to its own record types for System Administrator (`profileActionOverrides`). Check this on any new demo type before the first install |
+| The load ended "MISMATCH" with every record loaded | Customers and their locations load in two steps, both counted against all 24 accounts | `scripts/load.js` checks steps that count the same records together |
+| A Fuel account opened in the Logistics app showed the Logistics page | The app default applies to every record opened in that app, whatever demo it belongs to | Not changed. Open a demo's records from its own app and its own list views |
+| `git pull` stopped with "MERGING" and the install never ran | Two sessions wrote the same script the same night, one committed only on Marc's PC | Combined into one. Push what is committed on the PC before starting work in another session |
+
+Still to do: the acceptance test in a fresh SDO.
