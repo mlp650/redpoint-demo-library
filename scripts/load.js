@@ -358,10 +358,18 @@ if (unresolved) console.log(`   note: ${unresolved} lookups could not be resolve
 
 console.log('\nVerification (records in the org for this demo):');
 let mismatch = 0;
+// Two files can load the same object (customers, then their locations under them). The org count covers both, so
+// steps that count the same records are checked together against their combined rows.
+const checks = [];
 for (const s of steps) {
+  const key = s.mode === 'notes' ? null : `${s.object}|${where(s)}`;
+  const same = key && checks.find(c => c.key === key);
+  if (same) same.want += s.rows.length; else checks.push({ key, s, want: s.rows.length });
+}
+for (const { s, want } of checks) {
   const n = s.mode === 'notes' ? linkedNoteIds(s.noteLinks || []).length : count(s.object, where(s));
-  if (n !== s.rows.length) mismatch++;
-  console.log(`   ${s.object.padEnd(26)} ${String(n).padStart(5)} of ${s.rows.length}${n === s.rows.length ? '' : '   <-- MISMATCH'}`);
+  if (n !== want) mismatch++;
+  console.log(`   ${s.object.padEnd(26)} ${String(n).padStart(5)} of ${want}${n === want ? '' : '   <-- MISMATCH'}`);
 }
 console.log(mismatch ? '\nDone, with mismatches. Scroll up for the errors.' : '\nDone. Everything loaded.');
 process.exit(mismatch ? 1 : 0);
