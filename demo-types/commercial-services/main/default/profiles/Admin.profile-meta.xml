@@ -58,9 +58,4 @@
         <recordType>Lead.Commercial_Lead_RPDemo</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>
-    <recordTypeVisibilities>
-        <default>false</default>
-        <recordType>WorkOrder.Commercial_Work_Order_RPDemo</recordType>
-        <visible>true</visible>
-    </recordTypeVisibilities>
 </Profile>

@@ -267,8 +267,14 @@ for rt, cl in COMPACT_OF.items():
 # Layouts
 for old, new in LAYOUTS.items():
     x = strip_foreign(rename(src('layouts/%s.layout-meta.xml' % old)))
-    x = drop_blocks(x, 'relatedLists', lambda b: re.search(r'<relatedList>(?:[A-Za-z0-9_]+\.)?[A-Za-z0-9_]+__c</relatedList>', b)
-                    and not any(k in b for k in KEPT_NEW))
+    # Related lists on objects or lookups the demo doesn't ship (ExServ's Job Items).
+    def foreign_list(b):
+        m = re.search(r'<relatedList>([^<]*)</relatedList>', b)
+        if not m: return False
+        parts = m.group(1).split('.')
+        if len(parts) == 2 and parts[0].endswith('__c') and '__' not in parts[0][:-3]: return True   # a custom object we cut
+        return parts[-1].endswith('__c') and parts[-1] not in KEPT_NEW and '__' not in parts[-1][:-3]
+    x = drop_blocks(x, 'relatedLists', foreign_list)
     x = drop_actions(x)
     out('layouts/%s.layout-meta.xml' % new, x)
 x = rd(os.path.join(DMAIN, 'layouts', LAYOUTS['Account-Customer Layout'] + '.layout-meta.xml'))
@@ -547,7 +553,10 @@ la = [('Account-Commercial Building (RPDemo)', 'Account.' + RT_BUILDING), ('Acco
 out('profiles/Admin.profile-meta.xml', xml(
     ''.join('    <layoutAssignments>\n        <layout>%s</layout>\n        <recordType>%s</recordType>\n    </layoutAssignments>\n' % p for p in la)
     + ''.join('    <recordTypeVisibilities>\n        <default>false</default>\n        <recordType>%s</recordType>\n'
-              '        <visible>true</visible>\n    </recordTypeVisibilities>\n' % r for _, r in la), 'Profile'))
+              '        <visible>true</visible>\n    </recordTypeVisibilities>\n' % r for _, r in la
+              # An org with no Work Order record types keeps master as the default; Salesforce then refuses a visible,
+              # non-default one in the profile. The permission set grants it, and the flow sets it on create.
+              if not r.startswith('WorkOrder.')), 'Profile'))
 fields = set()
 for root, _, files in os.walk(os.path.join(DMAIN, 'objects')):
     for f in files:

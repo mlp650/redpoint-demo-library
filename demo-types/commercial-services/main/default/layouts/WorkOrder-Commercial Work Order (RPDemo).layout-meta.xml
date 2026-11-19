@@ -343,11 +343,6 @@
         <relatedList>RelatedNoteList</relatedList>
     </relatedLists>
     <relatedLists>
-        <fields>NAME</fields>
-        <fields>Quantity_RPDemo__c</fields>
-        <relatedList>Job_Item__c.Work_Order__c</relatedList>
-    </relatedLists>
-    <relatedLists>
         <fields>Name</fields>
         <fields>CreatedBy</fields>
         <fields>CreatedDate</fields>
