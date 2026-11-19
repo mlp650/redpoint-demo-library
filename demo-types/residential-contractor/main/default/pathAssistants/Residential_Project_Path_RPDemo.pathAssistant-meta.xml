@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Residential_Project_RPDemo__c</entityName>
+    <fieldName>Status_RPDemo__c</fieldName>
+    <masterLabel>Residential Project</masterLabel>
+    <recordTypeName>Residential_Project_RPDemo</recordTypeName>
+</PathAssistant>

@@ -1,0 +1,6 @@
+"RPDemo_Key__c","Name","OpportunityId@Opportunity","Pricebook2Id@Pricebook2","Status","ExpirationDate","Description","Estimate_Version_RPDemo__c","Estimate_Date_RPDemo__c"
+"res-quote-0001","Estimate B","res-opp-0107","STANDARD","Draft","D+37","Estimate for the kitchen and pantry scope.","",""
+"res-quote-0002","Johnson Residence - Estimate C","res-opp-0001","res-pb-0001","Draft","","","B",""
+"res-quote-0003","Master Pricing Tool","res-opp-0048","","Draft","","","",""
+"res-quote-0004","Johnson Residence - Estimate A","res-opp-0001","res-pb-0001","Draft","","","A",""
+"res-quote-0005","Bennett Kitchen Quote","res-opp-0005","STANDARD","Draft","D+54","","",""

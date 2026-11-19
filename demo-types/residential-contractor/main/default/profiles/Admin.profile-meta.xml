@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>Account-Residential Customer (RPDemo)</layout>
+        <recordType>Account.Residential_Customer_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Contact-Residential Contact (RPDemo)</layout>
+        <recordType>Contact.Residential_Contact_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Lead-Residential Lead (RPDemo)</layout>
+        <recordType>Lead.Residential_Lead_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Opportunity-Residential Job (RPDemo)</layout>
+        <recordType>Opportunity.Residential_Job_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Opportunity-Residential Job (RPDemo)</layout>
+        <recordType>Opportunity.Residential_Service_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Residential_Project_RPDemo__c-Project Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Residential_Project_RPDemo__c-Project Layout</layout>
+        <recordType>Residential_Project_RPDemo__c.Residential_Project_RPDemo</recordType>
+    </layoutAssignments>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.Residential_Customer_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Contact.Residential_Contact_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Lead.Residential_Lead_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.Residential_Job_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.Residential_Service_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>true</default>
+        <recordType>Residential_Project_RPDemo__c.Residential_Project_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</Profile>

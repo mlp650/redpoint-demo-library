@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Handoff_Status_RPDemo__c</fullName>
+    <label>Handoff Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Ready</fullName>
+                <default>false</default>
+                <label>Not Ready</label>
+            </value>
+            <value>
+                <fullName>Ready for Estimating</fullName>
+                <default>false</default>
+                <label>Ready for Estimating</label>
+            </value>
+            <value>
+                <fullName>Sent to Production</fullName>
+                <default>false</default>
+                <label>Sent to Production</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,86 @@
+{
+  "keyPrefix": "res-",
+  "steps": [
+    {
+      "file": "01_Account.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Residential_Customer_RPDemo"
+    },
+    {
+      "file": "02_Contact.csv",
+      "object": "Contact",
+      "mode": "upsert",
+      "recordType": "Residential_Contact_RPDemo"
+    },
+    {
+      "file": "03_Lead.csv",
+      "object": "Lead",
+      "mode": "upsert",
+      "recordType": "Residential_Lead_RPDemo"
+    },
+    {
+      "file": "04_Project.csv",
+      "object": "Residential_Project_RPDemo__c",
+      "mode": "upsert",
+      "recordType": "Residential_Project_RPDemo"
+    },
+    {
+      "file": "05_Pricebook2.csv",
+      "object": "Pricebook2",
+      "mode": "upsert"
+    },
+    {
+      "file": "06_Product2.csv",
+      "object": "Product2",
+      "mode": "upsert"
+    },
+    {
+      "file": "07_PricebookEntry_Standard.csv",
+      "object": "PricebookEntry",
+      "mode": "upsert",
+      "replaceWhere": "RPDemo_Key__c LIKE 'res-pbestd-%'"
+    },
+    {
+      "file": "08_PricebookEntry.csv",
+      "object": "PricebookEntry",
+      "mode": "upsert",
+      "replaceWhere": "RPDemo_Key__c LIKE 'res-pbe-%'"
+    },
+    {
+      "file": "09_Opportunity.csv",
+      "object": "Opportunity",
+      "mode": "upsert"
+    },
+    {
+      "file": "10_Quote.csv",
+      "object": "Quote",
+      "mode": "upsert"
+    },
+    {
+      "file": "11_QuoteLineItem.csv",
+      "object": "QuoteLineItem",
+      "mode": "upsert"
+    },
+    {
+      "file": "12_Task.csv",
+      "object": "Task",
+      "mode": "replace"
+    }
+  ],
+  "check": [
+    {
+      "label": "Bennett (the hero job)",
+      "file": "09_Opportunity.csv",
+      "match": {
+        "Name": "Bennett — Kitchen Remodel + Pantry"
+      },
+      "fields": [
+        "StageName",
+        "Line_of_Work_RPDemo__c",
+        "Site_Access_RPDemo__c",
+        "Handoff_Status_RPDemo__c"
+      ]
+    }
+  ]
+}
