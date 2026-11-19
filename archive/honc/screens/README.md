@@ -25,7 +25,7 @@ These frames come from **Honc Demo Reel.mp4**, the 2:37 highlight reel cut on Au
   - Active Build: table with Opportunity Name, Account Name, Amount, Close Date, Project Status.
   - Quotes From Over 60 Days Ago: funnel, Sum of Days Since Proposal Sent by Opportunity Name.
   - Win/Loss This Year and Service Pipeline sit in the lower row (contents not shown in the reel).
-  - The dashboard no longer exists in demo-org: the HoncDashboards folder is empty.
+  - The dashboard is in the archive at `force-app/dashboards/HoncAsShown/`. It was saved in the SDO's "*Knowledge Dashboards" folder (edited Jul 9), not in HoncDashboards, which is empty.
 
 ## Not in the reel
 

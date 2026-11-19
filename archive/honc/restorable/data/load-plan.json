@@ -1,0 +1,86 @@
+{
+  "keyPrefix": "honc-",
+  "steps": [
+    {
+      "file": "01_Account.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Honc_Account"
+    },
+    {
+      "file": "02_Contact.csv",
+      "object": "Contact",
+      "mode": "upsert",
+      "recordType": "Honc_Contact"
+    },
+    {
+      "file": "03_Lead.csv",
+      "object": "Lead",
+      "mode": "upsert",
+      "recordType": "Honc_Lead"
+    },
+    {
+      "file": "04_Project.csv",
+      "object": "Project__c",
+      "mode": "upsert",
+      "recordType": "Honc_Project"
+    },
+    {
+      "file": "05_Pricebook2.csv",
+      "object": "Pricebook2",
+      "mode": "upsert"
+    },
+    {
+      "file": "06_Product2.csv",
+      "object": "Product2",
+      "mode": "upsert"
+    },
+    {
+      "file": "07_PricebookEntry_Standard.csv",
+      "object": "PricebookEntry",
+      "mode": "upsert",
+      "replaceWhere": "RPDemo_Key__c LIKE 'honc-pbestd-%'"
+    },
+    {
+      "file": "08_PricebookEntry.csv",
+      "object": "PricebookEntry",
+      "mode": "upsert",
+      "replaceWhere": "RPDemo_Key__c LIKE 'honc-pbe-%'"
+    },
+    {
+      "file": "09_Opportunity.csv",
+      "object": "Opportunity",
+      "mode": "upsert"
+    },
+    {
+      "file": "10_Quote.csv",
+      "object": "Quote",
+      "mode": "upsert"
+    },
+    {
+      "file": "11_QuoteLineItem.csv",
+      "object": "QuoteLineItem",
+      "mode": "upsert"
+    },
+    {
+      "file": "12_Task.csv",
+      "object": "Task",
+      "mode": "replace"
+    }
+  ],
+  "check": [
+    {
+      "label": "Bennet (the opportunity in the reel)",
+      "file": "09_Opportunity.csv",
+      "match": {
+        "Name": "Bennet — Dock + 10k Lift"
+      },
+      "fields": [
+        "StageName",
+        "Access_Type__c",
+        "Handoff_Status__c",
+        "Water_Depth_ft__c"
+      ]
+    }
+  ]
+}

@@ -208,3 +208,20 @@ and every record loaded. Three things the first look found, all fixed in the scr
 | `git pull` stopped with "MERGING" and the install never ran | Two sessions wrote the same script the same night, one committed only on Marc's PC | Combined into one. Push what is committed on the PC before starting work in another session |
 
 Still to do: the acceptance test in a fresh SDO.
+
+
+## List views for every object a demo loads (Nov 18)
+
+Every demo type, prospect demo and archive restorable ships at least one list view per object it loads, filtered to
+that demo's records: by record type, or `RPDemo_Key__c` starts with the demo's key prefix where the object has no
+demo record type (quotes, products). It is how a demo's records are found and opened without going through the
+org's pages or wading through other demos' records. A demo's own `RPDemo__c` objects can use a plain "All" view.
+
+- Label them `<Demo> – <what>` (for example `Honc – Quoted (Proposal Sent)`), API name `<Demo>_<What>`, 40
+  characters at most.
+- `node scripts/check-list-views.js <demo-folder>` checks it against `data/load-plan.json`. Build scripts run it and
+  fail without them; `install.sh` prints the result as a warning. Tasks, events, contact roles, price book entries
+  and quote lines are exempt (no list view of their own).
+- Gaps on Nov 18: Manufacturing and MFG Chemical (Purchase History), the MFG Maps kit (Account, Lead, Opportunity),
+  Camosy's restorable (Account; it has no load plan, so checked by hand).
+

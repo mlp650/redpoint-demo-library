@@ -1,0 +1,11 @@
+{
+  "name": "Honc archive (as shown Jul 9, 2026)",
+  "buildOrg": "demo-org",
+  "permissionSets": [
+    "Honc_Archive_Access"
+  ],
+  "postInstall": [
+    "App Launcher > Honc Sales. Home shows the Honc Opportunties and Projects dashboard; click Refresh on it once.",
+    "Maps layers: build the three layers in archive/honc/restorable/README.md (Projects Underway, Opportunities - Working, Opportunities - Quoted)."
+  ]
+}

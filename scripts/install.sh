@@ -47,6 +47,8 @@ STAGE="$REPO_ROOT/.tmp/stage/$(basename "$DEMO")"
 mkdir -p "$LOGS"
 [[ -f "$MANIFEST" ]] || fail "no manifest at $MANIFEST."
 [[ -d "$DEMO/main" ]] || fail "no main folder in $DEMO."
+# Every object the demo loads needs a list view scoped to the demo's records. Warn here; builds fail on it.
+"$NODE" "$REPO_ROOT/scripts/check-list-views.js" "$DEMO" | sed 's/^/     /' || true
 
 START=$SECONDS
 

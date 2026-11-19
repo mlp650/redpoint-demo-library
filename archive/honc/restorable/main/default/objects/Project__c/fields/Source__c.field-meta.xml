@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source__c</fullName>
+    <label>Source</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Manual Entry</fullName>
+                <default>false</default>
+                <label>Manual Entry</label>
+            </value>
+            <value>
+                <fullName>GC Invitation</fullName>
+                <default>false</default>
+                <label>GC Invitation</label>
+            </value>
+            <value>
+                <fullName>Dodge</fullName>
+                <default>false</default>
+                <label>Dodge</label>
+            </value>
+            <value>
+                <fullName>ConstructConnect</fullName>
+                <default>false</default>
+                <label>ConstructConnect</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
