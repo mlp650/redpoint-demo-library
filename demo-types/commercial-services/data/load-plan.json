@@ -35,7 +35,8 @@
       "file": "04_Account_Building_Tenant.csv",
       "object": "Account",
       "mode": "upsert",
-      "recordType": "Commercial_Building_RPDemo"
+      "recordType": "Commercial_Building_RPDemo",
+      "replaceWhere": "RPDemo_Key__c LIKE '{prefix}bldg-%' AND Current_Tenant_RPDemo__c != null"
     },
     {
       "file": "05_Contact.csv",
@@ -163,12 +164,18 @@
       "mode": "upsert"
     },
     {
-      "file": "25_Task.csv",
+      "file": "25_ServiceAppointment_Schedule.csv",
+      "object": "ServiceAppointment",
+      "mode": "upsert",
+      "replaceWhere": "RPDemo_Key__c LIKE '{prefix}sa-%' AND Status = 'Scheduled'"
+    },
+    {
+      "file": "26_Task.csv",
       "object": "Task",
       "mode": "replace"
     },
     {
-      "file": "26_Event.csv",
+      "file": "27_Event.csv",
       "object": "Event",
       "mode": "replace"
     }

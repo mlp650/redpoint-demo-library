@@ -39,7 +39,7 @@ territory). Maps is optional: see `maps-setup.md`.
 | Relationships | Tenant, Property Manager and Building Owner contacts on each building (account-contact relationships), with Relationship Status, Start and End |
 | Projects (Opportunity) | Commercial Project record type, Commercial Services sales process and Path with guidance (Requirements Gathering, Site Visit, Quote, Proposal, Submitted, Closed Won/Lost); Building lookup; estimating fields (Crew Size, Estimated Days, Trucks Required, On-Site Dimensions, Site Visit Notes); general line items (Labor, Delivery, Receiving, Storage, Disposal, Punch) |
 | Closed Won to Field Service | Flow: a Commercial Project moving to Closed Won creates the work order (Commercial Move work type) with its line items. Flow: a new work order linked to a project takes the building's address, floors, elevator, dock and security details. Work order record page with the work plan, and a Complete Job action (status + Completion Outcome) |
-| Crew checklist | Commercial Move Work Plan: Take Furniture Images (photo capture flow), Confirm Site Access, Verify Job Items and Quantities, Record Existing Damage, Install According to Floor Plan, Take Completion Photos, Obtain Customer Sign-Off. **Needs Escalation** added as a Work Step status: setting it emails the user who set it (stand-in for the office); Completed – With Issues on a work order does the same |
+| Crew checklist | Commercial Move Work Plan: Take Furniture Images, Confirm Site Access, Verify Job Items and Quantities, Record Existing Damage, Install According to Floor Plan, Take Completion Photos, Obtain Customer Sign-Off. **Needs Escalation** added as a Work Step status: setting it emails the user who set it (stand-in for the office); Completed – With Issues on a work order does the same |
 | Field Service setup (records) | Dallas–Fort Worth territory, DFW Crew Hours, Commercial Move work type with the work plan selection rule |
 | Home and reporting | Commercial Services Home with the Commercial Project & Pipeline Hub dashboard (open pipeline, upcoming lease expirations, pipeline by stage, lease expirations by grade, projects in progress, opportunities by building, CoStar leads), 6 reports, list views that all start with "Commercial –" |
 | Access | Commercial Services Access permission set (app, fields, record types) |
@@ -57,6 +57,11 @@ Path, close it Won, and the work order appears with the building's details.
 - Work orders, appointments and line items have no record type of their own (the Closed Won flow creates them);
   the list views and reports pick them out by their `cs-` keys. The work order record page is assigned in the
   app only.
+- The Take Furniture Images step loads as a plain step. Linking it to the photo-capture flow (Commercial: Take
+  Pictures, which ships with the demo) is a click in Setup: Work Step Templates > Take Furniture Images > Edit >
+  Action Type: Flow, Action Definition: Commercial: Take Pictures. A data load can't set that field.
+- Scheduled appointments are created unscheduled and then scheduled in a second pass: SDOs block creating an
+  appointment as Scheduled or Dispatched.
 - The escalation emails go to the person who triggers them. In a real build they go to the office or the PM.
 - Not included: Maps layers (manual, `maps-setup.md`), the Field Service mobile app's page templates (they change
   the mobile app for every demo in the org), the branded proposal PDF (`archive/exserv/files`), the logo.

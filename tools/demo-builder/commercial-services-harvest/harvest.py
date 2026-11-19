@@ -663,10 +663,9 @@ rows = []
 for l in load('06_opportunity_line_items'):
     if l['OpportunityId'] not in okey or l['Product2Id'] not in pbe_key: continue
     rows.append({'OpportunityId@Opportunity': okey[l['OpportunityId']], 'PricebookEntryId@PricebookEntry': pbe_key[l['Product2Id']],
-                 'Quantity': l['Quantity'], 'UnitPrice': l['UnitPrice'], 'Description': clean(l['Description']),
-                 'Product_Name_RPDemo__c': l['Product_Name__c']})
-write('11_OpportunityLineItem.csv', ['OpportunityId@Opportunity', 'PricebookEntryId@PricebookEntry', 'Quantity', 'UnitPrice', 'Description',
-                                     'Product_Name_RPDemo__c'], rows)
+                 'Quantity': l['Quantity'], 'UnitPrice': l['UnitPrice'], 'Description': clean(l['Description'])})
+# Product Name is a formula (the price book entry's product), so it is never loaded.
+write('11_OpportunityLineItem.csv', ['OpportunityId@Opportunity', 'PricebookEntryId@PricebookEntry', 'Quantity', 'UnitPrice', 'Description'], rows)
 quotes = [q for q in load('11_quotes') if q['OpportunityId'] in okey]
 qkey = {q['Id']: mk('quote') for q in quotes}
 write('12_Quote.csv', ['RPDemo_Key__c', 'Name', 'OpportunityId@Opportunity', 'Status', 'ExpirationDate', 'Description', 'Pricebook2Id@Pricebook2'],
@@ -700,9 +699,9 @@ STEPS = [('Take Furniture Images', 'Photograph the furniture and the space befor
          ('Install According to Floor Plan', 'Place and install per the approved floor plan.', False),
          ('Take Completion Photos', 'Photograph the finished space.', False),
          ('Obtain Customer Sign-Off', 'Walk the space with the customer and capture the sign-off.', False)]
-write('18_WorkStepTemplate.csv', ['RPDemo_Key__c', 'Name', 'Description', 'IsActive', 'ActionType', 'ActionDefinition'],
-      [{'RPDemo_Key__c': 'cs-wst-%04d' % (i + 1), 'Name': n, 'Description': d, 'IsActive': 'true',
-        'ActionType': 'Flow' if flow_step else '', 'ActionDefinition': FLOWS['Data_Capture_I_Take_Picture'][0] if flow_step else ''}
+# The photo-capture flow can't be attached by a data load (ActionType is not writable); see the README.
+write('18_WorkStepTemplate.csv', ['RPDemo_Key__c', 'Name', 'Description', 'IsActive'],
+      [{'RPDemo_Key__c': 'cs-wst-%04d' % (i + 1), 'Name': n, 'Description': d, 'IsActive': 'true'}
        for i, (n, d, flow_step) in enumerate(STEPS)])
 write('19_WorkPlanTemplate.csv', ['RPDemo_Key__c', 'Name', 'Description', 'IsActive', 'RelativeExecutionOrder'],
       [{'RPDemo_Key__c': 'cs-wpt-0001', 'Name': 'Commercial Move Work Plan', 'Description': 'The crew checklist for every commercial move.',
@@ -731,7 +730,7 @@ STAGE = [  # (work order status, completion outcome, appointment status, start d
 ]
 NOTES = {'Completed – With Issues': 'Two workstations arrived with damaged returns; customer signed off on the rest. Replacement parts ordered.',
          'Completed – No Issues': 'Installed per floor plan. Customer walked the space and signed off.'}
-wo_rows, woli_rows, sa_rows = [], [], []
+wo_rows, woli_rows, sa_rows, sa_status = [], [], [], []
 for i, o in enumerate(won):
     st = STAGE[i % len(STAGE)]
     wk = 'cs-wo-%04d' % (i + 1)
@@ -751,10 +750,13 @@ for i, o in enumerate(won):
     for item, qty, desc in (('Labor', crew * days, 'Crew hours on site'), ('Delivery', 1, 'Truck and delivery'),
                             ('Receiving', 1, 'Receive and stage furniture at the dock'), ('Disposal', 1, 'Haul away packaging and old furniture')):
         woli_rows.append({'WorkOrderId@WorkOrder': wk, 'Subject': item, 'Description': desc, 'Status': 'Completed' if st[0] == 'Completed' else 'New',
-                          'Product_Name_RPDemo__c': item, 'Quantity_RPDemo__c': str(qty)})
+                          'Quantity_RPDemo__c': str(qty)})
     start = 'D%+dT%02d:00:00Z' % (st[3], st[4])
     end = 'D%+dT%02d:00:00Z' % (st[3], st[4] + st[5])
-    sa_rows.append({'RPDemo_Key__c': 'cs-sa-%04d' % (i + 1), 'ParentRecordId@': 'WorkOrder:' + wk, 'Status': st[2],
+    if st[2] in ('Scheduled', 'Dispatched'):
+        sa_status.append({'RPDemo_Key__c': 'cs-sa-%04d' % (i + 1), 'Status': 'Scheduled'})
+    sa_rows.append({'RPDemo_Key__c': 'cs-sa-%04d' % (i + 1), 'ParentRecordId@': 'WorkOrder:' + wk,
+                    'Status': 'None' if st[2] in ('Scheduled', 'Dispatched') else st[2],
                     'Subject': clean(o['Name'])[:255], 'EarliestStartTime': 'D%+dT12:00:00Z' % (st[3] - 2),
                     'DueDate': 'D%+dT23:00:00Z' % (st[3] + 5), 'SchedStartTime': start if st[2] != 'None' else '',
                     'SchedEndTime': end if st[2] != 'None' else '', 'ActualStartTime': start if st[6] else '',
@@ -766,11 +768,12 @@ WO_COLS = ['RPDemo_Key__c', 'AccountId@Account', 'Opportunity_RPDemo__c@Opportun
            'Status', 'Priority', 'Subject', 'Description', 'StartDate', 'EndDate', 'Completion_Outcome_RPDemo__c', 'Technician_Notes_RPDemo__c',
            'Street', 'City', 'State', 'PostalCode', 'Country']
 write('22_WorkOrder.csv', WO_COLS, wo_rows)
-write('23_WorkOrderLineItem.csv', ['WorkOrderId@WorkOrder', 'Subject', 'Description', 'Status', 'Product_Name_RPDemo__c', 'Quantity_RPDemo__c'], woli_rows)
+write('23_WorkOrderLineItem.csv', ['WorkOrderId@WorkOrder', 'Subject', 'Description', 'Status', 'Quantity_RPDemo__c'], woli_rows)
 write('24_ServiceAppointment.csv', ['RPDemo_Key__c', 'ParentRecordId@', 'Status', 'Subject', 'EarliestStartTime', 'DueDate', 'SchedStartTime',
                                     'SchedEndTime', 'ActualStartTime', 'ActualEndTime', 'Duration', 'DurationType',
                                     'ServiceTerritoryId@ServiceTerritory', 'WorkTypeId@WorkType', 'Street', 'City', 'State', 'PostalCode', 'Country'],
       sa_rows)
+write('25_ServiceAppointment_Schedule.csv', ['RPDemo_Key__c', 'Status'], sa_status)
 
 # Activities on the demo's accounts, opportunities, contacts and leads
 def what(w_id, w_type):
@@ -790,7 +793,7 @@ for t in load('30_tasks'):
     rows.append({'RPDemo_Key__c': mk('task'), 'Subject': clean(t['Subject']), 'Status': t['Status'], 'Priority': t['Priority'],
                  'ActivityDate': rel_date(t['ActivityDate']), 'TaskSubtype': t['TaskSubtype'], 'WhatId@': wt, 'WhoId@': wh,
                  'Description': clean(t['Description'])})
-write('25_Task.csv', ['RPDemo_Key__c', 'Subject', 'Status', 'Priority', 'ActivityDate', 'TaskSubtype', 'WhatId@', 'WhoId@', 'Description'], rows)
+write('26_Task.csv', ['RPDemo_Key__c', 'Subject', 'Status', 'Priority', 'ActivityDate', 'TaskSubtype', 'WhatId@', 'WhoId@', 'Description'], rows)
 rows = []
 for e in load('31_events'):
     if e['CreatedDate'] < RECENT: continue
@@ -800,13 +803,14 @@ for e in load('31_events'):
     rows.append({'RPDemo_Key__c': mk('event'), 'Subject': clean(e['Subject']), 'StartDateTime': rel_dt(e['StartDateTime']),
                  'EndDateTime': rel_dt(e['EndDateTime']), 'Location': clean(e['Location']), 'WhatId@': wt, 'WhoId@': wh,
                  'Description': clean(e['Description'])})
-write('26_Event.csv', ['RPDemo_Key__c', 'Subject', 'StartDateTime', 'EndDateTime', 'Location', 'WhatId@', 'WhoId@', 'Description'], rows)
+write('27_Event.csv', ['RPDemo_Key__c', 'Subject', 'StartDateTime', 'EndDateTime', 'Location', 'WhatId@', 'WhoId@', 'Description'], rows)
 
 plan = {'keyPrefix': PREFIX, 'steps': [
     {'file': '01_Account_Company.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': RT_COMPANY, 'blankUnknownPicklists': ['Type', 'Industry']},
     {'file': '02_Account_Building.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': RT_BUILDING, 'blankUnknownPicklists': ['Type', 'Industry']},
     {'file': '03_Account_Tenant.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': RT_TENANT, 'blankUnknownPicklists': ['Type', 'Industry']},
-    {'file': '04_Account_Building_Tenant.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': RT_BUILDING},
+    {'file': '04_Account_Building_Tenant.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': RT_BUILDING,
+     'replaceWhere': "RPDemo_Key__c LIKE '{prefix}bldg-%' AND Current_Tenant_RPDemo__c != null"},
     {'file': '05_Contact.csv', 'object': 'Contact', 'mode': 'upsert'},
     {'file': '06_AccountContactRelation.csv', 'object': 'AccountContactRelation', 'mode': 'replace',
      'replaceWhere': "IsDirect = false AND Account.RPDemo_Key__c LIKE '{prefix}%'", 'blankUnknownPicklists': ['Roles']},
@@ -831,8 +835,11 @@ plan = {'keyPrefix': PREFIX, 'steps': [
     {'file': '22_WorkOrder.csv', 'object': 'WorkOrder', 'mode': 'upsert'},
     {'file': '23_WorkOrderLineItem.csv', 'object': 'WorkOrderLineItem', 'mode': 'replace', 'replaceWhere': "WorkOrder.RPDemo_Key__c LIKE '{prefix}%'"},
     {'file': '24_ServiceAppointment.csv', 'object': 'ServiceAppointment', 'mode': 'upsert'},
-    {'file': '25_Task.csv', 'object': 'Task', 'mode': 'replace'},
-    {'file': '26_Event.csv', 'object': 'Event', 'mode': 'replace'},
+    # Second pass: the appointments that are scheduled (created unscheduled above). Counted on their own.
+    {'file': '25_ServiceAppointment_Schedule.csv', 'object': 'ServiceAppointment', 'mode': 'upsert',
+     'replaceWhere': "RPDemo_Key__c LIKE '{prefix}sa-%' AND Status = 'Scheduled'"},
+    {'file': '26_Task.csv', 'object': 'Task', 'mode': 'replace'},
+    {'file': '27_Event.csv', 'object': 'Event', 'mode': 'replace'},
 ], 'check': [{'label': 'BluePeak (the hero project)', 'file': '10_Opportunity.csv', 'match': {'Name': HERO_NAME},
               'fields': ['StageName', 'Building_RPDemo__c@Account', 'Crew_Size_RPDemo__c', 'Trucks_Required_RPDemo__c']}]}
 wr(os.path.join(DEST, 'data', 'load-plan.json'), json.dumps(plan, indent=2, ensure_ascii=False) + '\n')
