@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ExServ_Building</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>ExServ_Building_Compact</compactLayoutAssignment>
+    <description>A commercial building: the anchor every tenant, manager and owner ties to.</description>
+    <label>ExServ Building</label>
+    <picklistValues>
+        <picklist>Account_Grade_ExServ__c</picklist>
+        <values>
+            <fullName>A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>D</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Account_Tier_ExServ__c</picklist>
+        <values>
+            <fullName>Key Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard Account</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

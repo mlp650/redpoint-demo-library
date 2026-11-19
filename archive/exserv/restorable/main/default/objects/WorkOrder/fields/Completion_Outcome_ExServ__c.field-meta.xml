@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completion_Outcome_ExServ__c</fullName>
+    <label>Completion Outcome</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Completed – No Issues</fullName>
+                <default>false</default>
+                <label>Completed – No Issues</label>
+            </value>
+            <value>
+                <fullName>Completed – With Issues</fullName>
+                <default>false</default>
+                <label>Completed – With Issues</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

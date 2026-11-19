@@ -30,7 +30,7 @@ from datetime import date, datetime
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 SRC = os.path.join(ROOT, 'archive', 'exserv')
 SMAIN = os.path.join(SRC, 'force-app')
-DEST = os.path.join(ROOT, 'demo-types', 'commercial-services')
+DEST = os.environ.get('HARVEST_DEST') or os.path.join(ROOT, 'demo-types', 'commercial-services')   # exserv-restorable builds into a temp folder
 DMAIN = os.path.join(DEST, 'main', 'default')
 HAND_WRITTEN = {'README.md', 'demo.json', 'maps-setup.md', 'demo-script.md'}
 NS = 'http://soap.sforce.com/2006/04/metadata'

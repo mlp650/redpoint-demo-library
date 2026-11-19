@@ -1,0 +1,6 @@
+"RPDemo_Key__c","QuoteId@Quote","PricebookEntryId@PricebookEntry","Product2Id@Product2","Quantity","UnitPrice","Description"
+"exs-ql-0001","exs-quote-0001","exs-pbe-0006","exs-prod-0001","16","500",""
+"exs-ql-0002","exs-quote-0001","exs-pbe-0005","exs-prod-0002","1","750",""
+"exs-ql-0003","exs-quote-0001","exs-pbe-0004","exs-prod-0003","1","400",""
+"exs-ql-0004","exs-quote-0001","exs-pbe-0003","exs-prod-0004","1","600",""
+"exs-ql-0005","exs-quote-0001","exs-pbe-0001","exs-prod-0005","1","450",""

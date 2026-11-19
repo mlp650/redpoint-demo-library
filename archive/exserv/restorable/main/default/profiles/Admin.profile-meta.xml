@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>Account-ExServ Building</layout>
+        <recordType>Account.ExServ_Building</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Account-ExServ Customer</layout>
+        <recordType>Account.ExServ_Tenant</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Account-ExServ Property Company</layout>
+        <recordType>Account.ExServ_Company</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Opportunity-ExServ Project</layout>
+        <recordType>Opportunity.ExServ_Project</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Contact-ExServ Contact</layout>
+        <recordType>Contact.ExServ_Contact</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Lead-ExServ Lead</layout>
+        <recordType>Lead.ExServ_Lead</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>WorkOrder-ExServ Work Order</layout>
+        <recordType>WorkOrder.ExServ_Work_Order</recordType>
+    </layoutAssignments>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.ExServ_Building</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.ExServ_Tenant</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.ExServ_Company</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.ExServ_Project</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Contact.ExServ_Contact</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Lead.ExServ_Lead</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</Profile>

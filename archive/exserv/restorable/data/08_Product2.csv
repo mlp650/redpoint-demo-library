@@ -1,0 +1,7 @@
+"RPDemo_Key__c","Name","ProductCode","Family","Description","IsActive","QuantityUnitOfMeasure"
+"exs-prod-0001","Labor","CS-LABOR","Services","","true",""
+"exs-prod-0002","Delivery","CS-DELIVE","Services","","true",""
+"exs-prod-0003","Receiving","CS-RECEIV","Services","","true",""
+"exs-prod-0004","Storage","CS-STORAG","Services","","true",""
+"exs-prod-0005","Disposal","CS-DISPOS","Services","","true",""
+"exs-prod-0006","Punch","CS-PUNCH","Services","","true",""

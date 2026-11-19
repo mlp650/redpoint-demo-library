@@ -1,0 +1,8 @@
+"WorkPlanId@WorkPlan","Name","ExecutionOrder","Status","Description"
+"exs-wp-0001","Take Furniture Images","1","Completed","Photograph the furniture and the space before work starts."
+"exs-wp-0001","Confirm Site Access","2","Completed","Loading dock, freight elevator and security sign-in confirmed with the building."
+"exs-wp-0001","Verify Job Items and Quantities","3","Completed","Count every item against the work order line items. Escalate if anything is missing."
+"exs-wp-0001","Record Existing Damage or Exceptions","4","Completed","Note and photograph anything damaged before the move."
+"exs-wp-0001","Install According to Floor Plan","5","Completed","Place and install per the approved floor plan."
+"exs-wp-0001","Take Completion Photos","6","Completed","Photograph the finished space."
+"exs-wp-0001","Obtain Customer Sign-Off","7","Completed","Walk the space with the customer and capture the sign-off."

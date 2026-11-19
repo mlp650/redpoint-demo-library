@@ -1,0 +1,10 @@
+{
+  "name": "ExServ archive (as shown Jul 21, 2026)",
+  "buildOrg": "build-sdo",
+  "permissionSets": ["ExServ_Archive_Access"],
+  "postInstall": [
+    "App Launcher > ExServ. Home shows the ExServ Project & Pipeline Hub dashboard; click Refresh on it once.",
+    "Crew for the dispatcher console: App Launcher > Service Territories > ExServ Dallas–Fort Worth > Related > Service Territory Members > New. Pick any technician the SDO has, Territory Type Primary, Start Date today.",
+    "Maps layers (optional): demo-types/commercial-services/maps-setup.md, with the ExServ record types."
+  ]
+}

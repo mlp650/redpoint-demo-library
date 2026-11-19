@@ -1,0 +1,6 @@
+"OpportunityId@Opportunity","PricebookEntryId@PricebookEntry","Quantity","UnitPrice","Description"
+"exs-opp-0001","exs-pbe-0006","16","500",""
+"exs-opp-0001","exs-pbe-0005","1","750",""
+"exs-opp-0001","exs-pbe-0004","1","400",""
+"exs-opp-0001","exs-pbe-0003","1","600",""
+"exs-opp-0001","exs-pbe-0001","1","450",""

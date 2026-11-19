@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ExServ_Appointments</fullName>
+    <columns>Name</columns>
+    <columns>Subject</columns>
+    <columns>Status</columns>
+    <columns>SchedStartTime</columns>
+    <columns>SchedEndTime</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RPDemo_Key__c</field>
+        <operation>startsWith</operation>
+        <value>exs-</value>
+    </filters>
+    <label>ExServ – Service Appointments</label>
+</ListView>
