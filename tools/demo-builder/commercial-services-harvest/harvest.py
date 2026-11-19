@@ -310,45 +310,25 @@ EMAILS = {'Escalation_Selected': ('Escalation: a field crew needs help',
                                         'all issues are resolved.')}
 for old, (subject, body) in EMAILS.items():
     new, x = flow(old)
-    # The email action takes a collection of addresses: the flow adds the current user's email to one, then sends.
-    action = re.search(r'<actionCalls>\s*<name>([^<]*)</name>', x).group(1)
-    x = x.replace('<name>recipientAddresses</name>\n            <value/>',
-                  '<name>recipientAddresses</name>\n            <value>\n                <elementReference>Recipients</elementReference>\n            </value>')
-    x = x.replace('<connector>\n            <targetReference>%s</targetReference>\n        </connector>\n        <doesRequireRecordChangedToMeetCriteria>' % action,
-                  '<connector>\n            <targetReference>Add_Recipient</targetReference>\n        </connector>\n        <doesRequireRecordChangedToMeetCriteria>')
-    assign = '''    <assignments>
-        <name>Add_Recipient</name>
-        <label>Add Recipient</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>Recipients</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>$User.Email</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>%s</targetReference>
-        </connector>
-    </assignments>
-''' % action
-    m = re.search(r'^    <(constants|decisions|description|environments|formulas|interviewLabel|label)>', x, re.M)
-    x = x[:m.start()] + assign + x[m.start():]
-    x = x.replace('</Flow>', '''    <variables>
-        <name>Recipients</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-</Flow>''')
-    if 'Add_Recipient</targetReference>' not in x: problems.append('%s: start does not lead to the recipient step' % new)
-    x = re.sub(r'(<name>emailSubject</name>\s*<value>\s*<stringValue>)[^<]*', lambda m: m.group(1) + esc(subject), x)
-    x = re.sub(r'(<name>emailBody</name>\s*<value>\s*<stringValue>)[^<]*', lambda m: m.group(1) + esc(body), x)
+    # Send Email with its plain address field (emailAddresses), pointed at the user who triggered the flow. The newer
+    # form (composeEmailContent / recipientAddresses) wants a collection, and the save-time check needs a recipient.
+    action = re.search(r'<actionCalls>.*?</actionCalls>', x, re.S).group(0)
+    name = re.search(r'<name>([^<]*)</name>', action).group(1)
+    label = re.search(r'<label>([^<]*)</label>', action).group(1)
+    nxt = re.search(r'</inputParameters>\s*(<nameSegment>.*)?</actionCalls>', action, re.S)
+    def param(n, inner): return ('        <inputParameters>\n            <name>%s</name>\n            <value>\n                %s\n'
+                                 '            </value>\n        </inputParameters>\n' % (n, inner))
+    rebuilt = ('<actionCalls>\n        <name>%s</name>\n        <label>%s</label>\n        <locationX>0</locationX>\n'
+               '        <locationY>0</locationY>\n        <actionName>emailSimple</actionName>\n        <actionType>emailSimple</actionType>\n'
+               '        <flowTransactionModel>CurrentTransaction</flowTransactionModel>\n' % (name, label)
+               + param('emailAddresses', '<elementReference>$User.Email</elementReference>')
+               + param('emailSubject', '<stringValue>%s</stringValue>' % esc(subject))
+               + param('emailBody', '<stringValue>%s</stringValue>' % esc(body))
+               + '        <nameSegment>emailSimple</nameSegment>\n    </actionCalls>')
+    x = x.replace(action, rebuilt)
     if old == 'Job_Completed_With_Issues':
         x = x.replace('<recordTriggerType>CreateAndUpdate</recordTriggerType>', '<recordTriggerType>Update</recordTriggerType>')
-    if '<elementReference>Recipients</elementReference>' not in x: problems.append('%s: recipient not set' % new)
+    if '<name>emailAddresses</name>' not in x: problems.append('%s: recipient not set' % new)
     out('flows/%s.flow-meta.xml' % new, x)
 
 # Pages

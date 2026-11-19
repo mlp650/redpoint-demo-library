@@ -9,15 +9,9 @@
         <actionType>emailSimple</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>recipientAddresses</name>
+            <name>emailAddresses</name>
             <value>
-                <elementReference>Recipients</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>composeEmailContent</name>
-            <value>
-                <stringValue>True</stringValue>
+                <elementReference>$User.Email</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -33,26 +27,8 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <offset>0</offset>
-        <versionString>3.0.1</versionString>
     </actionCalls>
     <apiVersion>67.0</apiVersion>
-    <assignments>
-        <name>Add_Recipient</name>
-        <label>Add Recipient</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>Recipients</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>$User.Email</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Escalation_Needed</targetReference>
-        </connector>
-    </assignments>
     <environments>Default</environments>
     <interviewLabel>Commercial: Escalation Email {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Commercial: Escalation Email</label>
@@ -79,7 +55,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Add_Recipient</targetReference>
+            <targetReference>Escalation_Needed</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
@@ -95,11 +71,4 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
-    <variables>
-        <name>Recipients</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
 </Flow>
