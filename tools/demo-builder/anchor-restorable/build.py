@@ -7,7 +7,8 @@
 Reads archive/anchor (captured Nov 19, 2026) and the August work orders in archive/exserv/data (Anchor's dashboard
 records, created in the shared org). README.md and demo.json in the restorable folder are written by hand.
 The Work Orders report and the Work Order Status dashboard come along once their custom report type
-(archive/anchor/force-app/reportTypes/Work_Orders__c) is in the repo.
+(archive/anchor/force-app/reportTypes/Work_Orders.reportType-meta.xml) is in the repo. Reports name it
+Work_Orders__c, but the ReportType itself is retrieved as ReportType:Work_Orders.
 """
 import csv, io, json, os, re, shutil, subprocess, sys, glob
 from datetime import date, datetime
@@ -84,7 +85,7 @@ for obj in ('WorkOrder', 'Asset'):
 
 PAGES = {'Account_Record_Page5': ('Anchor_Account', 'Anchor Account'), 'Opportunity_Record_Page1': ('Anchor_Opportunity', 'Anchor Opportunity'),
          'Work_Order_Status_At_a_Glance': ('Anchor_Home', 'Anchor Home'), 'Anchor_Medical_UtilityBar': ('Anchor_Medical_UtilityBar', 'Anchor Medical Utility Bar')}
-report_type = os.path.join(SRC, 'reportTypes', 'Work_Orders__c.reportType-meta.xml')
+report_type = os.path.join(SRC, 'reportTypes', 'Work_Orders.reportType-meta.xml')
 have_report = os.path.exists(report_type)
 for old, (new, label) in PAGES.items():
     x = strip(rename(src('flexipages/%s.flexipage-meta.xml' % old)))
@@ -96,7 +97,13 @@ for old, (new, label) in PAGES.items():
     out('flexipages/%s.flexipage-meta.xml' % new, x)
 
 if have_report:
-    out('reportTypes/Work_Orders__c.reportType-meta.xml', rename(rd(report_type)))
+    rt = rename(rd(report_type))
+    # The report filters on RPDemo_Key__c, so the report type has to offer it
+    if 'RPDemo_Key__c' not in rt:
+        col = ('        <columns>\n            <checkedByDefault>false</checkedByDefault>\n            <field>RPDemo_Key__c</field>\n'
+               '            <table>WorkOrder</table>\n        </columns>\n')
+        rt = re.sub(r'(<sections>\s*\n)', lambda m: m.group(1) + col, rt, count=1)
+    out('reportTypes/Work_Orders.reportType-meta.xml', rt)
     x = rename(src('reports/unfiled$public/Work_Orders_Report_Vnm.report-meta.xml'))
     # Only Anchor's work orders
     item = ('        <criteriaItems>\n            <column>WorkOrder$RPDemo_Key__c</column>\n            <columnToColumn>false</columnToColumn>\n'
@@ -110,7 +117,7 @@ if have_report:
         out(folder, xml('    <folderShares>\n        <accessLevel>View</accessLevel>\n        <sharedTo>AllInternalUsers</sharedTo>\n'
                         '        <sharedToType>Organization</sharedToType>\n    </folderShares>\n    <name>%s</name>\n' % label, kind))
 else:
-    problems.append('NOTE: report type Work_Orders__c not in the repo yet; report, dashboard and Home page left out')
+    problems.append('NOTE: report type Work_Orders not in the repo yet; report, dashboard and Home page left out')
 
 # App
 x = src('applications/Anchor_Medical.app-meta.xml')
