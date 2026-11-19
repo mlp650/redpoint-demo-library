@@ -131,6 +131,12 @@ REPORT_FOLDER, DASH_FOLDER, DASH = 'Commercial_Reports_RPDemo', 'Commercial_Dash
 PATH = 'Commercial_Project_Path_RPDemo'
 PERMSET = 'Commercial_Access_RPDemo'
 WORK_TYPE = 'Commercial Move'
+ORG_ONLY_ACTIONS = ['Account.Create_a_Case', 'WorkOrder.Change_Status', 'WorkOrder.Needs_Escalation', 'WorkOrder.Test_Status',
+                    'Case.CreateWorkOrdersfromCaseFlow', 'Quote.SendEmail']   # quick actions the ExServ org made; not shipped
+def drop_actions(x):
+    for tag in ('platformActionListItems', 'quickActionListItems', 'valueListItems'):
+        x = drop_blocks(x, tag, lambda b: any(a in b for a in ORG_ONLY_ACTIONS))
+    return x
 KEYED = ['WorkOrder', 'ServiceAppointment', 'WorkType', 'OperatingHours', 'ServiceTerritory', 'WorkPlanTemplate',
          'WorkStepTemplate']          # Field Service objects that get the RPDemo key in this folder
 
@@ -240,7 +246,7 @@ for old, new in LAYOUTS.items():
     x = strip_foreign(rename(src('layouts/%s.layout-meta.xml' % old)))
     x = drop_blocks(x, 'relatedLists', lambda b: re.search(r'<relatedList>(?:[A-Za-z0-9_]+\.)?[A-Za-z0-9_]+__c</relatedList>', b)
                     and not any(k in b for k in KEPT_NEW))
-    x = drop_blocks(x, 'platformActionListItems', lambda b: 'Needs_Escalation' in b or 'Test_Status' in b)
+    x = drop_actions(x)
     out('layouts/%s.layout-meta.xml' % new, x)
 x = rd(os.path.join(DMAIN, 'layouts', LAYOUTS['Account-Customer Layout'] + '.layout-meta.xml'))
 x = drop_blocks(x, 'layoutItems', lambda b: any(f in b for f in ('Current_Building_RPDemo__c', 'Current_Suite_RPDemo__c',
@@ -304,20 +310,52 @@ EMAILS = {'Escalation_Selected': ('Escalation: a field crew needs help',
                                         'all issues are resolved.')}
 for old, (subject, body) in EMAILS.items():
     new, x = flow(old)
+    # The email action takes a collection of addresses: the flow adds the current user's email to one, then sends.
+    action = re.search(r'<actionCalls>\s*<name>([^<]*)</name>', x).group(1)
     x = x.replace('<name>recipientAddresses</name>\n            <value/>',
-                  '<name>recipientAddresses</name>\n            <value>\n                <elementReference>$User.Email</elementReference>\n            </value>')
+                  '<name>recipientAddresses</name>\n            <value>\n                <elementReference>Recipients</elementReference>\n            </value>')
+    x = x.replace('<connector>\n            <targetReference>%s</targetReference>\n        </connector>\n        <doesRequireRecordChangedToMeetCriteria>' % action,
+                  '<connector>\n            <targetReference>Add_Recipient</targetReference>\n        </connector>\n        <doesRequireRecordChangedToMeetCriteria>')
+    assign = '''    <assignments>
+        <name>Add_Recipient</name>
+        <label>Add Recipient</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Recipients</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$User.Email</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>%s</targetReference>
+        </connector>
+    </assignments>
+''' % action
+    m = re.search(r'^    <(constants|decisions|description|environments|formulas|interviewLabel|label)>', x, re.M)
+    x = x[:m.start()] + assign + x[m.start():]
+    x = x.replace('</Flow>', '''    <variables>
+        <name>Recipients</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>''')
+    if 'Add_Recipient</targetReference>' not in x: problems.append('%s: start does not lead to the recipient step' % new)
     x = re.sub(r'(<name>emailSubject</name>\s*<value>\s*<stringValue>)[^<]*', lambda m: m.group(1) + esc(subject), x)
     x = re.sub(r'(<name>emailBody</name>\s*<value>\s*<stringValue>)[^<]*', lambda m: m.group(1) + esc(body), x)
     if old == 'Job_Completed_With_Issues':
         x = x.replace('<recordTriggerType>CreateAndUpdate</recordTriggerType>', '<recordTriggerType>Update</recordTriggerType>')
-    if '$User.Email' not in x: problems.append('%s: recipient not set' % new)
+    if '<elementReference>Recipients</elementReference>' not in x: problems.append('%s: recipient not set' % new)
     out('flows/%s.flow-meta.xml' % new, x)
 
 # Pages
 for old, (new, label) in PAGES.items():
     x = strip_foreign(rename(src('flexipages/%s.flexipage-meta.xml' % old)))
     x = re.sub(r'<masterLabel>[^<]*', '<masterLabel>' + label, x)
-    x = drop_blocks(x, 'valueListItems', lambda b: 'Needs_Escalation' in b or 'Test_Status' in b)
+    x = drop_actions(x)
     out('flexipages/%s.flexipage-meta.xml' % new, x)
 x = src('flexipages/Sales_Home_Page.flexipage-meta.xml').replace('jJdItccVbQopsRQxBJcTflvIGUktZV', DASH)
 x = re.sub(r'<masterLabel>[^<]*', '<masterLabel>Commercial Services Home', x)
