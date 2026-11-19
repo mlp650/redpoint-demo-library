@@ -451,11 +451,12 @@ listview('Quote', 'Commercial_Quotes_RPDemo', 'Commercial – Quotes',
          ['QUOTE.NAME', 'QUOTE.QUOTENUMBER', 'QUOTE.STATUS', 'QUOTE.SUBTOTAL', 'QUOTE.EXPIRATIONDATE'], [KEYF()])
 listview('Product2', 'Commercial_Services_Price_List_RPDemo', 'Commercial – Price List',
          ['PRODUCT2.NAME', 'PRODUCT2.CUSTOMER_PRODUCT_ID', 'PRODUCT2.FAMILY', 'PRODUCT2.ACTIVE'], [KEYF()])
-# Field Service objects name list view columns by API name (ExServ's own Work Plan Template view does the same).
+# Field Service objects name list view columns by API name, and the record's number/name column is "Name"
+# (an SDO's own Field Service Mobile appointment view, Nov 19).
 listview('WorkOrder', 'Commercial_Work_Orders_RPDemo', 'Commercial – Work Orders',
-         ['WorkOrderNumber', 'Subject', 'Status', 'Completion_Outcome_RPDemo__c', 'StartDate', 'City'], [KEYF()])
+         ['Name', 'Subject', 'Status', 'Completion_Outcome_RPDemo__c', 'StartDate'], [KEYF()])
 listview('ServiceAppointment', 'Commercial_Appointments_RPDemo', 'Commercial – Service Appointments',
-         ['AppointmentNumber', 'Subject', 'Status', 'SchedStartTime', 'SchedEndTime', 'City'], [KEYF()])
+         ['Name', 'Subject', 'Status', 'SchedStartTime', 'SchedEndTime'], [KEYF()])
 for obj, label in (('WorkType', 'Work Types'), ('OperatingHours', 'Operating Hours'), ('ServiceTerritory', 'Territories'),
                    ('WorkPlanTemplate', 'Work Plan Templates'), ('WorkStepTemplate', 'Work Step Templates')):
     listview(obj, 'Commercial_%s_RPDemo' % obj, 'Commercial – ' + label, ['Name'], [KEYF()])
