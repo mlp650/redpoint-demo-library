@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Commercial_Work_Orders_RPDemo</fullName>
-    <columns>WORKORDER.WORK_ORDER_NUMBER</columns>
-    <columns>ACCOUNT.NAME</columns>
-    <columns>WORKORDER.SUBJECT</columns>
-    <columns>WORKORDER.STATUS</columns>
+    <columns>WorkOrderNumber</columns>
+    <columns>Subject</columns>
+    <columns>Status</columns>
     <columns>Completion_Outcome_RPDemo__c</columns>
-    <columns>WORKORDER.START_DATE</columns>
+    <columns>StartDate</columns>
+    <columns>City</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>RPDemo_Key__c</field>

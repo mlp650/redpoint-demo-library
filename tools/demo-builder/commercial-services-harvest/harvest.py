@@ -433,15 +433,14 @@ listview('Quote', 'Commercial_Quotes_RPDemo', 'Commercial – Quotes',
          ['QUOTE.NAME', 'QUOTE.QUOTENUMBER', 'QUOTE.STATUS', 'QUOTE.SUBTOTAL', 'QUOTE.EXPIRATIONDATE'], [KEYF()])
 listview('Product2', 'Commercial_Services_Price_List_RPDemo', 'Commercial – Price List',
          ['PRODUCT2.NAME', 'PRODUCT2.CUSTOMER_PRODUCT_ID', 'PRODUCT2.FAMILY', 'PRODUCT2.ACTIVE'], [KEYF()])
+# Field Service objects name list view columns by API name (ExServ's own Work Plan Template view does the same).
 listview('WorkOrder', 'Commercial_Work_Orders_RPDemo', 'Commercial – Work Orders',
-         ['WORKORDER.WORK_ORDER_NUMBER', 'ACCOUNT.NAME', 'WORKORDER.SUBJECT', 'WORKORDER.STATUS', 'Completion_Outcome_RPDemo__c',
-          'WORKORDER.START_DATE'], [KEYF()])
+         ['WorkOrderNumber', 'Subject', 'Status', 'Completion_Outcome_RPDemo__c', 'StartDate', 'City'], [KEYF()])
 listview('ServiceAppointment', 'Commercial_Appointments_RPDemo', 'Commercial – Service Appointments',
-         ['SERVICEAPPOINTMENT.APPOINTMENT_NUMBER', 'SERVICEAPPOINTMENT.STATUS', 'SERVICEAPPOINTMENT.SCHED_START_TIME',
-          'SERVICEAPPOINTMENT.SCHED_END_TIME', 'SERVICEAPPOINTMENT.CITY'], [KEYF()])
+         ['AppointmentNumber', 'Subject', 'Status', 'SchedStartTime', 'SchedEndTime', 'City'], [KEYF()])
 for obj, label in (('WorkType', 'Work Types'), ('OperatingHours', 'Operating Hours'), ('ServiceTerritory', 'Territories'),
                    ('WorkPlanTemplate', 'Work Plan Templates'), ('WorkStepTemplate', 'Work Step Templates')):
-    listview(obj, 'Commercial_%s_RPDemo' % obj, 'Commercial – ' + label, ['NAME'], [KEYF()])
+    listview(obj, 'Commercial_%s_RPDemo' % obj, 'Commercial – ' + label, ['Name'], [KEYF()])
 
 # Admin profile and permission set
 la = [('Account-Commercial Building (RPDemo)', 'Account.' + RT_BUILDING), ('Account-Commercial Tenant (RPDemo)', 'Account.' + RT_TENANT),
