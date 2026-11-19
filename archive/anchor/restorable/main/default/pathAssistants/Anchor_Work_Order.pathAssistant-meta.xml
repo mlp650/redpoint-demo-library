@@ -3,6 +3,6 @@
     <active>true</active>
     <entityName>WorkOrder</entityName>
     <fieldName>Status</fieldName>
-    <masterLabel>Anchor Demo</masterLabel>
-    <recordTypeName>__MASTER__</recordTypeName>
+    <masterLabel>Anchor Work Order</masterLabel>
+    <recordTypeName>Anchor_Work_Order</recordTypeName>
 </PathAssistant>

@@ -40,14 +40,15 @@ SHIPPED = set(FIELDS.values()) | {'RPDemo_Key__c', 'Anchor_Work_Orders__c'}
 def rename(t):
     for a, b in FIELDS.items(): t = re.sub(r'(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])' % a, b, t)
     return t
+ORG_ONLY_ACTIONS = ['Create_a_Case', 'Change_Status', 'Needs_Escalation', 'Test_Status']   # quick actions the ExServ org made
 def strip(t):
     """Drop anything naming a custom field Anchor doesn't ship, and components a fresh SDO may not have."""
     bad = lambda b: any(f not in SHIPPED and '__' not in f[:-3] for f in re.findall(r'([A-Za-z0-9_]+__c)(?![A-Za-z0-9_])', b))
     t = drop_blocks(t, 'layoutItems', lambda b: '<field>' in b and bad(b))
     t = drop_blocks(t, 'itemInstances', lambda b: ('<fieldItem>' in b and bad(b)) or 'cooper:' in b or 'runtime_sales_merge:' in b)
     t = drop_blocks(t, 'relatedLists', lambda b: bool(re.search(r'<relatedList>[A-Za-z0-9_]+__c\.', b)) or bad(b))
-    t = drop_blocks(t, 'platformActionListItems', lambda b: 'Create_a_Case' in b or 'Change_Status' in b or 'Needs_Escalation' in b)
-    t = drop_blocks(t, 'quickActionListItems', lambda b: 'Create_a_Case' in b or 'Change_Status' in b)
+    for tag in ('platformActionListItems', 'quickActionListItems'):
+        t = drop_blocks(t, tag, lambda b: any(a in b for a in ORG_ONLY_ACTIONS))
     return t
 
 if os.path.isdir(DEST):
@@ -63,7 +64,10 @@ for rel in ('objects/Account/recordTypes/Anchor_Demo.recordType-meta.xml', 'obje
     out(rel, x)
 out('objects/Opportunity/businessProcesses/Anchor Demo.businessProcess-meta.xml', src('objects/Opportunity/businessProcesses/Anchor Demo.businessProcess-meta.xml'))
 out('objects/Account/compactLayouts/Anchor_Demo.compactLayout-meta.xml', strip(src('objects/Account/compactLayouts/Anchor_Demo.compactLayout-meta.xml')))
-out('pathAssistants/Anchor_Demo.pathAssistant-meta.xml', src('pathAssistants/Anchor_Demo.pathAssistant-meta.xml'))
+# The org's Work Order Status path sat on the master record type, where an SDO already has one; put it on Anchor's
+x = src('pathAssistants/Anchor_Demo.pathAssistant-meta.xml')
+x = x.replace('<recordTypeName>__MASTER__<', '<recordTypeName>Anchor_Work_Order<').replace('<masterLabel>Anchor Demo<', '<masterLabel>Anchor Work Order<')
+out('pathAssistants/Anchor_Work_Order.pathAssistant-meta.xml', x)
 for name in ('Account-Anchor Demo Layout', 'Opportunity-Anchor Demo Layout'):
     out('layouts/%s.layout-meta.xml' % name, strip(rename(src('layouts/%s.layout-meta.xml' % name))))
 # Work orders get Anchor's own record type and layout (the archive's layout is the org-wide System Administrator one).
@@ -119,6 +123,12 @@ if have_report:
     x = src('dashboards/FSL_Dashboards/BrqvtgImKPnESpDDcPaAwVjOMiDXZe.dashboard-meta.xml').replace('unfiled$public/Work_Orders_Report_Vnm', 'Anchor_Reports/Anchor_Work_Orders')
     # The org's dashboard runs as a user from that org; run as whoever views it instead
     x = re.sub(r'<dashboardType>[^<]*</dashboardType>', '<dashboardType>LoggedInUser</dashboardType>', x)
+    # A flex table must list its columns: the report's own
+    rcols = re.findall(r'<field>(WorkOrder\$[^<]*)</field>', rd(os.path.join(DMAIN, 'reports', 'Anchor_Reports', 'Anchor_Work_Orders.report-meta.xml')).split('<groupingsDown>')[0])
+    ftc = ''.join('                    <flexTableColumn>\n                        <reportColumn>%s</reportColumn>\n'
+                  '                        <showSubTotal>false</showSubTotal>\n                        <showTotal>false</showTotal>\n'
+                  '                        <type>detail</type>\n                    </flexTableColumn>\n' % c for c in rcols)
+    x = x.replace('<flexComponentProperties>\n', '<flexComponentProperties>\n' + ftc, 1) if '<flexTableColumn>' not in x else x
     x = re.sub(r'[ \t]*<(owner|runningUser)>[^<]*</\1>\n', '', x)
     out('dashboards/Anchor_Dashboards/Anchor_Work_Order_Status.dashboard-meta.xml', x)
     for kind, folder, label in (('ReportFolder', 'reports/Anchor_Reports.reportFolder-meta.xml', 'Anchor Medical'),
@@ -161,7 +171,7 @@ def lv(obj, name, label, cols, flt):
 lv('Account', 'Anchor_Accounts', 'Anchor – Accounts', ['ACCOUNT.NAME', 'ACCOUNT.PHONE1', 'ACCOUNT.ADDRESS1_CITY'], [('ACCOUNT.RECORDTYPE', 'equals', 'Account.Anchor_Demo')])
 lv('Opportunity', 'Anchor_Opportunities', 'Anchor – Opportunities', ['OPPORTUNITY.NAME', 'ACCOUNT.NAME', 'OPPORTUNITY.STAGE_NAME', 'OPPORTUNITY.AMOUNT', 'OPPORTUNITY.CLOSE_DATE'],
    [('OPPORTUNITY.RECORDTYPE', 'equals', 'Opportunity.Anchor_Demo')])
-lv('Asset', 'Anchor_Assets', 'Anchor – Assets', ['Name', 'SerialNumber', 'Status'], [('RPDemo_Key__c', 'startsWith', PREFIX)])
+lv('Asset', 'Anchor_Assets', 'Anchor – Assets', ['ASSET.NAME', 'ASSET.SERIAL_NUMBER', 'ASSET.STATUS'], [('RPDemo_Key__c', 'startsWith', PREFIX)])
 lv('WorkOrder', 'Anchor_Work_Orders', 'Anchor – Work Orders', ['Name', 'Subject', 'Status', 'Priority', 'StartDate'], [('RPDemo_Key__c', 'startsWith', PREFIX)])
 
 # Profile and permission set

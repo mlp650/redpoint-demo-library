@@ -31,3 +31,5 @@ works (the work order), two records on one account, tied to one serialized asset
 | Report and dashboard in unfiled / FSL Dashboards | Anchor Medical folders, report limited to Anchor's records | Shared folders named after the demo |
 | Custom report type Work Orders, with ~140 fields including that org's own Account fields | Anchor Work Orders report type with standard Work Order fields and Anchor's fields | The org's fields don't exist in a fresh SDO |
 | Dashboard runs as the ExServ org's Maps user | Runs as the person viewing it | That user doesn't exist in another org |
+| Work Order Status path on the master record type | On the Anchor Work Order record type | An SDO already has a Work Order path on master, and only one is allowed |
+| Work order quick actions the ExServ org made (Test Status, Change Status, Needs Escalation) | Removed from the layout | They aren't part of Anchor |
