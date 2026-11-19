@@ -137,7 +137,7 @@ def drop_actions(x):
     for tag in ('platformActionListItems', 'quickActionListItems', 'valueListItems'):
         x = drop_blocks(x, tag, lambda b: any(a in b for a in ORG_ONLY_ACTIONS))
     return x
-KEYED = ['WorkOrder', 'ServiceAppointment', 'WorkType', 'OperatingHours', 'ServiceTerritory', 'WorkPlanTemplate',
+KEYED = ['WorkOrder', 'ServiceAppointment', 'WorkPlan', 'WorkType', 'OperatingHours', 'ServiceTerritory', 'WorkPlanTemplate',
          'WorkStepTemplate']          # Field Service objects that get the RPDemo key in this folder
 
 
@@ -538,6 +538,9 @@ con_ids = {c['Id'] for c in contacts}
 con_acct = {c['Id']: c['AccountId'] for c in contacts}
 company_ids = {con_acct[r['ContactId']] for r in acr_all
                if r['IsDirect'] == 'false' and r['Roles'] in ('Property Manager', 'Building Owner') and r['ContactId'] in con_acct}
+for a in accounts:     # and every account a building names as its manager or owner (Lonestar was swapped in live)
+    if a['RecordType.DeveloperName'] == 'Building':
+        company_ids |= {a['Property_Manager__c'], a['Building_Owner__c']} - {''}
 kind = {}
 for a in accounts:
     kind[a['Id']] = 'building' if a['RecordType.DeveloperName'] == 'Building' else ('company' if a['Id'] in company_ids else 'tenant')
@@ -714,7 +717,11 @@ write('21_WorkPlanSelectionRule.csv', ['WorkPlanTemplateId@WorkPlanTemplate', 'W
 
 # Work orders: one for each of the ten most recent Closed Won deals, staged around load day.
 opp_by_key = {okey[o['Id']]: o for o in opps}
-won = sorted((o for o in opps if o['StageName'] == 'Closed Won' and o['Name'] != HERO_NAME), key=lambda o: o['CloseDate'], reverse=True)[:10]
+won, seen = [], set()
+for o in sorted((o for o in opps if o['StageName'] == 'Closed Won' and o['Name'] != HERO_NAME), key=lambda o: o['CloseDate'], reverse=True):
+    if o['Name'] in seen: continue          # ExServ had pairs of deals with the same name: one work order per project
+    seen.add(o['Name']); won.append(o)
+won = won[:10]
 bld_by_key = {r['RPDemo_Key__c']: r for r in buildings}
 STAGE = [  # (work order status, completion outcome, appointment status, start day, start hour, hours, actual?)
     ('Completed', 'Completed – No Issues', 'Completed', -9, 13, 8, True),
@@ -764,6 +771,39 @@ for i, o in enumerate(won):
                     'ServiceTerritoryId@ServiceTerritory': 'cs-terr-0001', 'WorkTypeId@WorkType': 'cs-wt-0001',
                     'Street': b.get('BillingStreet', ''), 'City': b.get('BillingCity', ''), 'State': b.get('BillingState', ''),
                     'PostalCode': b.get('BillingPostalCode', ''), 'Country': b.get('BillingCountry', '')})
+# The hero work order as it was in the demo (ExServ WO 00000032): BluePeak's move, Completed - With Issues, three
+# appointments on demo day, the 7-step work plan done. No work type, so the org does not generate a second plan for it.
+arch_wo = next(w for w in load('13_work_orders') if w['WorkOrderNumber'] == '00000032')
+hero_key = okey[hero['Id']]
+rb = next(r for r in buildings if r['Name'] == 'Riverfront Exchange Tower')
+HW = 'cs-wo-%04d' % (len(wo_rows) + 1)
+wo_rows.append({'RPDemo_Key__c': HW, 'AccountId@Account': key[hero['AccountId']], 'Opportunity_RPDemo__c@Opportunity': hero_key,
+                'WorkTypeId@WorkType': '', 'ServiceTerritoryId@ServiceTerritory': 'cs-terr-0001', 'Status': 'Completed', 'Priority': 'High',
+                'Subject': 'BluePeak Move & Installation – Riverfront Exchange Tower', 'Description': clean(arch_wo['Description']),
+                'StartDate': 'D+0T15:00:00Z', 'EndDate': 'D+0T22:00:00Z', 'Completion_Outcome_RPDemo__c': 'Completed – With Issues',
+                'Technician_Notes_RPDemo__c': clean(arch_wo['Technician_Notes__c']), 'Street': rb['BillingStreet'], 'City': rb['BillingCity'],
+                'State': rb['BillingState'], 'PostalCode': rb['BillingPostalCode'], 'Country': rb['BillingCountry']})
+for l in load('14_work_order_line_items'):
+    if l['WorkOrderId'] == arch_wo['Id']:
+        woli_rows.append({'WorkOrderId@WorkOrder': HW, 'Subject': l['Product_Name__c'], 'Description': clean(l['Description']),
+                          'Status': 'Completed', 'Quantity_RPDemo__c': l['Quantity']})
+for n, (a, b) in enumerate((('15', '17'), ('18', '20'), ('20', '22'))):
+    k = 'cs-sa-%04d' % (len(sa_rows) + 1)
+    sa_rows.append({'RPDemo_Key__c': k, 'ParentRecordId@': 'WorkOrder:' + HW, 'Status': 'None',
+                    'Subject': 'BluePeak move – visit %d of 3' % (n + 1), 'EarliestStartTime': 'D-2T12:00:00Z', 'DueDate': 'D+3T23:00:00Z',
+                    'SchedStartTime': 'D+0T%s:00:00Z' % a, 'SchedEndTime': 'D+0T%s:00:00Z' % b, 'ActualStartTime': '', 'ActualEndTime': '',
+                    'Duration': '2', 'DurationType': 'Hours', 'ServiceTerritoryId@ServiceTerritory': 'cs-terr-0001', 'WorkTypeId@WorkType': '',
+                    'Street': rb['BillingStreet'], 'City': rb['BillingCity'], 'State': rb['BillingState'], 'PostalCode': rb['BillingPostalCode'],
+                    'Country': rb['BillingCountry']})
+    sa_status.append({'RPDemo_Key__c': k, 'Status': 'Scheduled'})
+arch_plan = next(p for p in load('28_work_plans') if p['ParentRecordId'] == arch_wo['Id'])
+write('28_WorkPlan.csv', ['RPDemo_Key__c', 'Name', 'ParentRecordId@', 'ExecutionOrder', 'Description'],
+      [{'RPDemo_Key__c': 'cs-wp-0001', 'Name': 'Commercial Move Work Plan', 'ParentRecordId@': 'WorkOrder:' + HW, 'ExecutionOrder': '1',
+        'Description': 'The crew checklist for the BluePeak move.'}])
+write('29_WorkStep.csv', ['WorkPlanId@WorkPlan', 'Name', 'ExecutionOrder', 'Status', 'Description'],
+      [{'WorkPlanId@WorkPlan': 'cs-wp-0001', 'Name': STEPS[int(st['ExecutionOrder']) - 1][0], 'ExecutionOrder': st['ExecutionOrder'],
+        'Status': st['Status'], 'Description': STEPS[int(st['ExecutionOrder']) - 1][1]}
+       for st in sorted((x for x in load('29_work_steps') if x['WorkPlanId'] == arch_plan['Id']), key=lambda x: int(x['ExecutionOrder']))])
 WO_COLS = ['RPDemo_Key__c', 'AccountId@Account', 'Opportunity_RPDemo__c@Opportunity', 'WorkTypeId@WorkType', 'ServiceTerritoryId@ServiceTerritory',
            'Status', 'Priority', 'Subject', 'Description', 'StartDate', 'EndDate', 'Completion_Outcome_RPDemo__c', 'Technician_Notes_RPDemo__c',
            'Street', 'City', 'State', 'PostalCode', 'Country']
@@ -838,6 +878,8 @@ plan = {'keyPrefix': PREFIX, 'steps': [
     # Second pass: the appointments that are scheduled (created unscheduled above). Counted on their own.
     {'file': '25_ServiceAppointment_Schedule.csv', 'object': 'ServiceAppointment', 'mode': 'upsert',
      'replaceWhere': "RPDemo_Key__c LIKE '{prefix}sa-%' AND Status = 'Scheduled'"},
+    {'file': '28_WorkPlan.csv', 'object': 'WorkPlan', 'mode': 'upsert'},
+    {'file': '29_WorkStep.csv', 'object': 'WorkStep', 'mode': 'replace', 'replaceWhere': "WorkPlan.RPDemo_Key__c LIKE '{prefix}%'"},
     {'file': '26_Task.csv', 'object': 'Task', 'mode': 'replace'},
     {'file': '27_Event.csv', 'object': 'Event', 'mode': 'replace'},
 ], 'check': [{'label': 'BluePeak (the hero project)', 'file': '10_Opportunity.csv', 'match': {'Name': HERO_NAME},

@@ -53,6 +53,7 @@
         <members>WorkOrder.Technician_Notes_RPDemo__c</members>
         <members>WorkOrderLineItem.Product_Name_RPDemo__c</members>
         <members>WorkOrderLineItem.Quantity_RPDemo__c</members>
+        <members>WorkPlan.RPDemo_Key__c</members>
         <members>WorkPlanTemplate.RPDemo_Key__c</members>
         <members>WorkStepTemplate.RPDemo_Key__c</members>
         <members>WorkType.RPDemo_Key__c</members>

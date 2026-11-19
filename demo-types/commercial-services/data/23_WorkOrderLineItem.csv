@@ -39,3 +39,8 @@
 "cs-wo-0010","Delivery","Truck and delivery","New","1"
 "cs-wo-0010","Receiving","Receive and stage furniture at the dock","New","1"
 "cs-wo-0010","Disposal","Haul away packaging and old furniture","New","1"
+"cs-wo-0011","Labor","","Completed","16"
+"cs-wo-0011","Delivery","","Completed","1"
+"cs-wo-0011","Receiving","","Completed","1"
+"cs-wo-0011","Storage","","Completed","1"
+"cs-wo-0011","Disposal","","Completed","1"

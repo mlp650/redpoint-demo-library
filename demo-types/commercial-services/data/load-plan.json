@@ -170,6 +170,17 @@
       "replaceWhere": "RPDemo_Key__c LIKE '{prefix}sa-%' AND Status = 'Scheduled'"
     },
     {
+      "file": "28_WorkPlan.csv",
+      "object": "WorkPlan",
+      "mode": "upsert"
+    },
+    {
+      "file": "29_WorkStep.csv",
+      "object": "WorkStep",
+      "mode": "replace",
+      "replaceWhere": "WorkPlan.RPDemo_Key__c LIKE '{prefix}%'"
+    },
+    {
       "file": "26_Task.csv",
       "object": "Task",
       "mode": "replace"

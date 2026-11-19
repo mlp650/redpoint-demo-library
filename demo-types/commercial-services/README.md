@@ -46,8 +46,11 @@ territory). Maps is optional: see `maps-setup.md`.
 | Demo data | 45 buildings, 40 tenants, 18 property companies, 59 contacts, 124 building relationships, 50 leads, 113 projects, 6 services with prices, the hero quote, 10 work orders with 40 line items and 10 appointments (completed, in progress, today, tomorrow, one late), 238 tasks, 27 events. Dates are relative to load day |
 
 **Hero:** BluePeak Advisors moving from Suite 1840 to 2320 at **Riverfront Exchange Tower** (Maya Benton at BluePeak,
-Elena Cruz the property manager, Grant Ellison the owner). The project sits at Requirements Gathering: walk the
-Path, close it Won, and the work order appears with the building's details.
+Elena Cruz and Lonestar Property Group managing, Grant Ellison and Riverstone Office Holdings owning). The project sits
+at Requirements Gathering: walk the Path, close it Won, and a new work order appears with the building's details.
+The move's own work order is there too, as it was shown: **BluePeak Move & Installation – Riverfront Exchange
+Tower**, Completed – With Issues, with the technician notes, five line items, three appointments today and the
+seven-step work plan done.
 
 ## Known limits
 

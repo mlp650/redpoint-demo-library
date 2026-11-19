@@ -16,7 +16,7 @@ const path = require('path');
 const EXEMPT = new Set(['Task', 'Event', 'OpportunityContactRole', 'PricebookEntry', 'QuoteLineItem',
   'OpportunityLineItem', 'Pricebook2', 'ContentVersion', 'ContentDocumentLink', 'AccountContactRelation',
   // Field Service records reached only through their parent (operating hours, work plan template, work order).
-  'TimeSlot', 'WorkPlanTemplateEntry', 'WorkPlanSelectionRule', 'WorkOrderLineItem']);
+  'TimeSlot', 'WorkPlanTemplateEntry', 'WorkPlanSelectionRule', 'WorkOrderLineItem', 'WorkPlan', 'WorkStep']);
 
 const demo = process.argv[2];
 if (!demo) { console.error('Usage: node scripts/check-list-views.js <demo-folder>'); process.exit(2); }
