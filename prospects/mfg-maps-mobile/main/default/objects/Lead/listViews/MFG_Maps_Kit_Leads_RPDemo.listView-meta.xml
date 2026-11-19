@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFG_Maps_Kit_Leads_RPDemo</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.CITY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>MFG_Product_Interest_RPDemo__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RPDemo_Key__c</field>
+        <operation>startsWith</operation>
+        <value>mfg-</value>
+    </filters>
+    <label>MFG Maps Kit – Leads</label>
+</ListView>

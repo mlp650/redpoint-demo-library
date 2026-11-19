@@ -116,7 +116,7 @@
         <label>Awarded Bidder</label>
         <referenceTo>Account</referenceTo>
         <relationshipLabel>Projects (Awarded Bidder)</relationshipLabel>
-        <relationshipName>Projects</relationshipName>
+        <relationshipName>Awarded_Projects</relationshipName>
         <required>false</required>
         <trackFeedHistory>false</trackFeedHistory>
         <trackHistory>false</trackHistory>

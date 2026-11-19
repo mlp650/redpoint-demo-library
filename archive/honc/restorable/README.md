@@ -40,6 +40,7 @@ Then: App Launcher > **Honc Sales**.
 | Fields from earlier demos on the layouts (Bid Due Date, Loss Reason, Bid/No Bid, Pursuit Lead Source, External ID, Notes, Equipment Types, Territory) and Max Trans's Lane Compatibility on leads | Removed | Not part of Honc; a fresh SDO doesn't have them |
 | Project Roles, territory and Swarm related lists | Removed | Same |
 | Gender, pronoun, marital status and buyer attribute values on the contact and lead record types | Left to the org | Those picklists depend on org features; a SDO without them rejects the record type |
+| No tab for Project | A Project tab (App Launcher > Projects), not on the app's bar | So Honc – All Projects can be opened; the bar stays as shown |
 | Opportunity.Project__c lookup | Added | Made before Honc, so not captured; 10 Honc opportunities use it |
 | Honc Opportunity record type assigned to another layout | Honc Layout | The reel shows the Honc layout on Bennet |
 | SheetRocks "estimator" action and the Create Quote / Create Quote from File buttons on the opportunity layout, Quote header with Account for Quote, Price Book Entry layout | Left out | Added after the demo (Aug), and need packages or org settings |

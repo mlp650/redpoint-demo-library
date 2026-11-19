@@ -222,6 +222,14 @@ org's pages or wading through other demos' records. A demo's own `RPDemo__c` obj
 - `node scripts/check-list-views.js <demo-folder>` checks it against `data/load-plan.json`. Build scripts run it and
   fail without them; `install.sh` prints the result as a warning. Tasks, events, contact roles, price book entries
   and quote lines are exempt (no list view of their own).
-- Gaps on Nov 18: Manufacturing and MFG Chemical (Purchase History), the MFG Maps kit (Account, Lead, Opportunity),
-  Camosy's restorable (Account; it has no load plan, so checked by hand).
+- A custom object also needs a tab, or its list views can't be opened; the check fails without one. The tab can stay
+  off the app's navigation bar (App Launcher finds it).
+- Nov 19: every demo passes. Gaps closed: Manufacturing and MFG Chemical (Purchase History view and tab), the MFG Maps
+  kit (Account, Lead, Opportunity, filtered on the `mfg-` keys), Camosy's restorable (Camosy Accounts; it has no load
+  plan, so it is checked by hand), and a Project tab for the Honc restorable.
+
+**Lookup relationship names must be specific to the demo (Nov 19).** Two demos in one org can't both name a child
+relationship "Projects" on Account: Camosy's Awarded Bidder lookup and the Honc Project's Account lookup did, and
+Camosy's dry run failed in an org that already held Honc. Camosy's is now `Awarded_Projects`; the Residential demo
+type uses `Residential_Projects` and `Residential_Jobs`. Name new ones after the demo.
 

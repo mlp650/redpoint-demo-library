@@ -66,6 +66,10 @@
         <name>CustomObject</name>
     </types>
     <types>
+        <members>Project__c</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
         <members>HoncDashboards</members>
         <members>HoncDashboards/Honc_Opportunties_and_Projects</members>
         <name>Dashboard</name>

@@ -20,6 +20,12 @@
         <name>CustomField</name>
     </types>
     <types>
+        <members>Account.MFG_Maps_Kit_Accounts_RPDemo</members>
+        <members>Lead.MFG_Maps_Kit_Leads_RPDemo</members>
+        <members>Opportunity.MFG_Maps_Kit_Opportunities_RPDemo</members>
+        <name>ListView</name>
+    </types>
+    <types>
         <members>MFG_Maps_Kit_Access_RPDemo</members>
         <name>PermissionSet</name>
     </types>

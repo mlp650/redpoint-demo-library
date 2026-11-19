@@ -6,7 +6,8 @@
 //
 // Reads <demo>/data/load-plan.json for the objects loaded, then looks for list views in
 // <demo>/main/default/objects/<Object>/listViews/. A list view counts only if it has a filter (an unfiltered
-// "All" view shows every demo's records), except on the demo's own RPDemo__c objects. Exits 1 and names the gaps if any object has none.
+// "All" view shows every demo's records), except on the demo's own RPDemo__c objects. A custom object also needs a
+// tab, or its list views can't be opened. Exits 1 and names the gaps if any object has none.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -33,7 +34,10 @@ for (const obj of objects) {
   // A demo's own custom object (API name ending RPDemo__c) holds only that demo's records, so "All" is enough there.
   const own = /RPDemo__c$/.test(obj);
   const scoped = views.filter(f => own || /<filters>/.test(fs.readFileSync(path.join(dir, f), 'utf8')));
-  if (scoped.length) found.push(`${obj} (${scoped.length})`); else gaps.push(obj);
+  // A custom object's list views can only be opened from a tab.
+  const tab = !obj.endsWith('__c') || fs.existsSync(path.join(demo, 'main', 'default', 'tabs', `${obj}.tab-meta.xml`));
+  if (!tab) gaps.push(`${obj} (no tab)`);
+  else if (scoped.length) found.push(`${obj} (${scoped.length})`); else gaps.push(obj);
 }
 if (gaps.length) {
   console.log(`LIST VIEWS  ${demo}: MISSING for ${gaps.join(', ')}`);

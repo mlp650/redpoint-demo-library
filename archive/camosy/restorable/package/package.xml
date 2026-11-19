@@ -82,8 +82,9 @@
         <name>Layout</name>
     </types>
     <types>
-        <members>Opportunity.IET_Systems_Projects</members>
+        <members>Account.Camosy_Accounts</members>
         <members>Opportunity.Camosy_Opportunities</members>
+        <members>Opportunity.IET_Systems_Projects</members>
         <name>ListView</name>
     </types>
     <types>

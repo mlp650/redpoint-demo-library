@@ -796,6 +796,10 @@
         <visible>true</visible>
     </recordTypeVisibilities>
     <tabSettings>
+        <tab>Purchase_History_RPDemo__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
         <tab>Customer_Product_RPDemo__c</tab>
         <visibility>Visible</visibility>
     </tabSettings>

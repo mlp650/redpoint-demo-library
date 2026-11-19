@@ -130,6 +130,10 @@ for sub in ('fields', 'recordTypes', 'compactLayouts', 'listViews'):
     for f in sorted(os.listdir(os.path.join(SRC, 'objects', 'Project__c', sub))):
         if f.startswith('External_ID_Number__c'): continue
         copy('objects/Project__c/%s/%s' % (sub, f))
+# A tab for Project, so "Honc – All Projects" can be reached (App Launcher > Projects). Not added to the app's
+# navigation bar, which stays as it was shown.
+out('tabs/Project__c.tab-meta.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<CustomTab xmlns="%s">\n'
+    '    <customObject>true</customObject>\n    <motif>Custom24: Building</motif>\n</CustomTab>\n' % NS)
 out('objects/Project__c/fields/RPDemo_Key__c.field-meta.xml',
     rd(os.path.join(ROOT, 'foundation', 'main', 'default', 'objects', 'Account', 'fields', 'RPDemo_Key__c.field-meta.xml')))
 
@@ -254,7 +258,11 @@ ps = '''<?xml version="1.0" encoding="UTF-8"?>
         <object>Project__c</object>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
-%s</PermissionSet>
+%s    <tabSettings>
+        <tab>Project__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>
 ''' % (fp, ''.join('    <recordTypeVisibilities>\n        <recordType>%s</recordType>\n        <visible>true</visible>\n'
                    '    </recordTypeVisibilities>\n' % r for r in rts))
 out('permissionsets/Honc_Archive_Access.permissionset-meta.xml', ps)
@@ -267,6 +275,7 @@ for root, _, files in os.walk(MAIN):
     for f in files:
         if rel == 'applications': add('CustomApplication', f.split('.')[0])
         elif rel == 'flexipages': add('FlexiPage', f.split('.')[0])
+        elif rel == 'tabs': add('CustomTab', f.split('.')[0])
         elif rel == 'dashboards': add('Dashboard', f.split('.')[0])
         elif rel.startswith('dashboards/'): add('Dashboard', rel.split('/', 1)[1] + '/' + f.split('.')[0])
         elif rel.startswith('reports/'): add('Report', rel.split('/', 1)[1] + '/' + f.split('.')[0])

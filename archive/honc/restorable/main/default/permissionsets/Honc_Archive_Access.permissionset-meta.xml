@@ -305,4 +305,8 @@
         <recordType>Project__c.Honc_Project</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>
+    <tabSettings>
+        <tab>Project__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
 </PermissionSet>

@@ -28,3 +28,8 @@ deploys cleanly into a fresh SDO. Restored and verified in a fresh SDO on Oct 29
 ## Not included
 
 The full data set, the Camosy Pipeline Review dashboard, Easy Gantt, Maps layers.
+
+**Nov 19:** the Awarded Bidder lookup's relationship name changed from "Projects" to "Awarded_Projects", so it can
+share an org with the Honc archive (whose Project object also names its Account relationship "Projects"). Added the
+Camosy Accounts list view.
+

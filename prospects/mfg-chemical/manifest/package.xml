@@ -171,6 +171,7 @@
     </types>
     <types>
         <members>Customer_Product_RPDemo__c</members>
+        <members>Purchase_History_RPDemo__c</members>
         <name>CustomTab</name>
     </types>
     <types>
@@ -248,6 +249,7 @@
         <members>Product2.MFG_NetSuite_Products_RPDemo</members>
         <members>Product2.MFG_Price_List_RPDemo</members>
         <members>Product2.MFG_Quote_Only_RPDemo</members>
+        <members>Purchase_History_RPDemo__c.MFG_Purchase_History_RPDemo</members>
         <members>Quote.MFG_Accepted_Quotes_RPDemo</members>
         <members>Quote.MFG_All_Quotes_RPDemo</members>
         <members>Quote.MFG_Denied_Quotes_RPDemo</members>

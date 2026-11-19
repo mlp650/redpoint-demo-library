@@ -44,6 +44,21 @@
             </valueSetDefinition>
         </valueSet>
     </fields>
+    <listViews>
+        <fullName>Camosy_Accounts</fullName>
+        <columns>ACCOUNT.NAME</columns>
+        <columns>Organization_Type__c</columns>
+        <columns>ACCOUNT.ADDRESS1_CITY</columns>
+        <columns>ACCOUNT.ADDRESS1_STATE</columns>
+        <columns>ACCOUNT.PHONE1</columns>
+        <filterScope>Everything</filterScope>
+        <filters>
+            <field>ACCOUNT.RECORDTYPE</field>
+            <operation>equals</operation>
+            <value>Account.Camosey_Account_Record</value>
+        </filters>
+        <label>Camosy Accounts</label>
+    </listViews>
     <recordTypes>
         <fullName>Camosey_Account_Record</fullName>
         <active>true</active>

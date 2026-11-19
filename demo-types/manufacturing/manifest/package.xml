@@ -171,6 +171,7 @@
     </types>
     <types>
         <members>Customer_Product_RPDemo__c</members>
+        <members>Purchase_History_RPDemo__c</members>
         <name>CustomTab</name>
     </types>
     <types>
@@ -221,17 +222,17 @@
         <members>Account.Manufacturing_Grade_A_and_B_RPDemo</members>
         <members>Account.Manufacturing_My_Customers_RPDemo</members>
         <members>Account.Manufacturing_Needs_Attention_RPDemo</members>
-        <members>Account.Manufacturing_Specialty_Only_RPDemo</members>
         <members>Account.Manufacturing_No_Orders_6_Months_RPDemo</members>
+        <members>Account.Manufacturing_Specialty_Only_RPDemo</members>
         <members>Contact.Manufacturing_All_Contacts_RPDemo</members>
         <members>Contact.Manufacturing_Purchasing_Contacts_RPDemo</members>
         <members>Contact.Manufacturing_Quality_Contacts_RPDemo</members>
         <members>Customer_Product_RPDemo__c.Manufacturing_All_Cust_Products_RPDemo</members>
         <members>Customer_Product_RPDemo__c.Manufacturing_Below_Target_Margin_RPDemo</members>
-        <members>Customer_Product_RPDemo__c.Manufacturing_ERP1_RPDemo</members>
         <members>Customer_Product_RPDemo__c.Manufacturing_Declining_Volume_RPDemo</members>
-        <members>Customer_Product_RPDemo__c.Manufacturing_ERP3_RPDemo</members>
+        <members>Customer_Product_RPDemo__c.Manufacturing_ERP1_RPDemo</members>
         <members>Customer_Product_RPDemo__c.Manufacturing_ERP2_RPDemo</members>
+        <members>Customer_Product_RPDemo__c.Manufacturing_ERP3_RPDemo</members>
         <members>Lead.Manufacturing_All_Leads_RPDemo</members>
         <members>Lead.Manufacturing_My_Open_Leads_RPDemo</members>
         <members>Lead.Manufacturing_Not_Yet_Contacted_RPDemo</members>
@@ -243,11 +244,12 @@
         <members>Opportunity.Manufacturing_In_Feasibility_RPDemo</members>
         <members>Opportunity.Manufacturing_New_Product_RPDemo</members>
         <members>Product2.Manufacturing_All_Products_RPDemo</members>
-        <members>Product2.Manufacturing_Perf_Products_RPDemo</members>
         <members>Product2.Manufacturing_Industrial_Division_RPDemo</members>
-        <members>Product2.Manufacturing_Specialty_Division_RPDemo</members>
+        <members>Product2.Manufacturing_Perf_Products_RPDemo</members>
         <members>Product2.Manufacturing_Price_List_RPDemo</members>
         <members>Product2.Manufacturing_Quote_Only_RPDemo</members>
+        <members>Product2.Manufacturing_Specialty_Division_RPDemo</members>
+        <members>Purchase_History_RPDemo__c.Manufacturing_Purchase_History_RPDemo</members>
         <members>Quote.Manufacturing_Accepted_Quotes_RPDemo</members>
         <members>Quote.Manufacturing_All_Quotes_RPDemo</members>
         <members>Quote.Manufacturing_Denied_Quotes_RPDemo</members>
