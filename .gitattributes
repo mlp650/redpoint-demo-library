@@ -1,0 +1,9 @@
+# Files Git must never treat as text (no line-ending changes on Windows).
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.mp4  binary
+*.zip  binary
+*.tgz  binary
