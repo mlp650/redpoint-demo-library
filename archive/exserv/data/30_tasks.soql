@@ -1,1 +1,1 @@
-SELECT Id, Subject, Status, Priority, ActivityDate, TaskSubtype, Type, WhatId, What.Name, What.Type, WhoId, Who.Name, Who.Type, Description, Owner.Name, CreatedDate, CompletedDateTime FROM Task
+SELECT Id, Subject, Status, Priority, ActivityDate, TaskSubtype, WhatId, What.Name, What.Type, WhoId, Who.Name, Who.Type, Description, Owner.Name, CreatedDate, CompletedDateTime FROM Task
