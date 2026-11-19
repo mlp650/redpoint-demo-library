@@ -1,0 +1,8 @@
+{
+  "name": "Anchor Medical archive (as shown Aug 2026)",
+  "buildOrg": "build-sdo",
+  "permissionSets": ["Anchor_Archive_Access"],
+  "postInstall": [
+    "App Launcher > Anchor Medical. Open Bayfront Regional Medical Center: the sale (opportunity) and the service work (work order, tied to the serialized ultrasound asset) on one account."
+  ]
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Opportunity.Anchor Demo</members>
+        <name>BusinessProcess</name>
+    </types>
+    <types>
+        <members>Account.Anchor_Demo</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>Anchor_Medical</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Asset.RPDemo_Key__c</members>
+        <members>WorkOrder.Completion_Outcome_Anchor__c</members>
+        <members>WorkOrder.Opportunity_Anchor__c</members>
+        <members>WorkOrder.RPDemo_Key__c</members>
+        <members>WorkOrder.Technician_Notes_Anchor__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Anchor_Account</members>
+        <members>Anchor_Medical_UtilityBar</members>
+        <members>Anchor_Opportunity</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Account-Anchor Demo Layout</members>
+        <members>Opportunity-Anchor Demo Layout</members>
+        <members>WorkOrder-Anchor Work Order</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Account.Anchor_Accounts</members>
+        <members>Asset.Anchor_Assets</members>
+        <members>Opportunity.Anchor_Opportunities</members>
+        <members>WorkOrder.Anchor_Work_Orders</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>Anchor_Demo</members>
+        <name>PathAssistant</name>
+    </types>
+    <types>
+        <members>Anchor_Archive_Access</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>Admin</members>
+        <name>Profile</name>
+    </types>
+    <types>
+        <members>Account.Anchor_Demo</members>
+        <members>Opportunity.Anchor_Demo</members>
+        <members>WorkOrder.Anchor_Work_Order</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>OpportunityStage</members>
+        <members>WorkOrderPriority</members>
+        <members>WorkOrderStatus</members>
+        <name>StandardValueSet</name>
+    </types>
+    <version>62.0</version>
+</Package>

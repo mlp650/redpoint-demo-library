@@ -1,0 +1,52 @@
+{
+  "keyPrefix": "anc-",
+  "steps": [
+    {
+      "file": "01_Account.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Anchor_Demo"
+    },
+    {
+      "file": "02_Asset.csv",
+      "object": "Asset",
+      "mode": "upsert",
+      "blankUnknownPicklists": [
+        "Status"
+      ]
+    },
+    {
+      "file": "03_Opportunity.csv",
+      "object": "Opportunity",
+      "mode": "upsert",
+      "recordType": "Anchor_Demo",
+      "blankUnknownPicklists": [
+        "Type",
+        "LeadSource"
+      ]
+    },
+    {
+      "file": "04_WorkOrder.csv",
+      "object": "WorkOrder",
+      "mode": "upsert",
+      "recordType": "Anchor_Work_Order",
+      "blankUnknownPicklists": [
+        "Status",
+        "Priority"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "label": "Bayfront Regional (the hero)",
+      "file": "03_Opportunity.csv",
+      "match": {
+        "Name": "Bayfront Regional - Ultrasound System Purchase"
+      },
+      "fields": [
+        "StageName",
+        "Amount"
+      ]
+    }
+  ]
+}
