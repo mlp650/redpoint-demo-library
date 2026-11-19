@@ -1,0 +1,1 @@
+SELECT Id, Name, RelatedRecordId, RelatedRecord.Name, ResourceType, IsActive, LocationId, CreatedDate, FIELDS(CUSTOM) FROM ServiceResource LIMIT 200

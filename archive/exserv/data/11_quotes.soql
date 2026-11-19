@@ -1,0 +1,1 @@
+SELECT Id, Name, QuoteNumber, OpportunityId, Opportunity.Name, AccountId, ContactId, Status, ExpirationDate, Description, Pricebook2Id, Subtotal, Discount, GrandTotal, Owner.Name, CreatedDate, FIELDS(CUSTOM) FROM Quote LIMIT 200

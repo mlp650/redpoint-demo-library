@@ -1,0 +1,1 @@
+SELECT Id, OpportunityId, Opportunity.Name, ContactId, Contact.Name, Role, IsPrimary FROM OpportunityContactRole

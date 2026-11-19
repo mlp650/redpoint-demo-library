@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ExServ Maps area in demo-org (built Jul 20, 2026 for the lease-expiration map and route): 6 buildings and 4 opportunities on their own record types. Opportunity-Exserv Layout was edited again Aug 12. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Account.CoStar_Property_ID__c</members>
+        <members>Account.Lease_Commencement__c</members>
+        <members>Account.Lease_Expiration__c</members>
+        <members>Opportunity.Crew_Size__c</members>
+        <members>Opportunity.Estimated_Days__c</members>
+        <members>Opportunity.On_Site_Dimensions__c</members>
+        <members>Opportunity.Site_Visit_Notes__c</members>
+        <members>Opportunity.Trucks_Required__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Account.Exserv_Account</members>
+        <members>Opportunity.Exserv_Opportunity</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>Account-Exserv Layout</members>
+        <members>Opportunity-Exserv Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Admin</members>
+        <name>Profile</name>
+    </types>
+    <version>62.0</version>
+</Package>

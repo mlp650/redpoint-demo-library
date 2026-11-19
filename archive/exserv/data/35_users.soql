@@ -1,0 +1,1 @@
+SELECT Id, Name, Username, Profile.Name, UserRole.Name, IsActive, CreatedDate FROM User WHERE UserType = 'Standard'

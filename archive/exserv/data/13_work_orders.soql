@@ -1,0 +1,1 @@
+SELECT Id, WorkOrderNumber, AccountId, Account.Name, ContactId, Contact.Name, AssetId, Asset.Name, WorkTypeId, WorkType.Name, Status, Priority, Subject, Description, StartDate, EndDate, Street, City, State, PostalCode, Country, Latitude, Longitude, ServiceTerritoryId, ParentWorkOrderId, Pricebook2Id, LocationId, Owner.Name, CreatedDate, FIELDS(CUSTOM) FROM WorkOrder LIMIT 200

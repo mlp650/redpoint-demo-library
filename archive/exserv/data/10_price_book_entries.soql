@@ -1,0 +1,1 @@
+SELECT Id, Pricebook2Id, Pricebook2.Name, Product2Id, Product2.Name, UnitPrice, IsActive, UseStandardPrice FROM PricebookEntry

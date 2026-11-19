@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ExServ archive: what ExServ built or changed in the ExServ Field Service org (Developer Edition, alias field-service-lightning-with-maps-demo), as built Jun 29 - Jul 24, 2026, from the Nov 17 inventory and Nov 19 survey. Shared pieces made at org setup in May but used by ExServ are included (Demo_*_ID__c keys, Data Quality fields, Technician Notes, the Field Service Console app, the Western Field Service theme). Three pieces were edited again for Anchor in Aug: WorkOrder-System Administrator Work Order Layout, Work_Order_Record_Page2 and Account.AllAccounts; what comes back is the Anchor-era version. Profiles are trimmed before commit. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Field_Service_Console</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>LEXTHEMINGWesternFieldSer</members>
+        <name>BrandingSet</name>
+    </types>
+    <types>
+        <members>WesternFieldService</members>
+        <name>LightningExperienceTheme</name>
+    </types>
+    <types>
+        <members>Account.Demo</members>
+        <members>Account.Demo2</members>
+        <members>WorkOrder.Field_Service_Layout</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>Job_Item__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Account.Account_Grade__c</members>
+        <members>Account.Account_Tier__c</members>
+        <members>Account.Building_Class__c</members>
+        <members>Account.Building_Owner__c</members>
+        <members>Account.CoStar_Property_Id__c</members>
+        <members>Account.Current_Building__c</members>
+        <members>Account.Current_Suite__c</members>
+        <members>Account.Current_Tenant__c</members>
+        <members>Account.Data_Quality_Description__c</members>
+        <members>Account.Data_Quality_Score__c</members>
+        <members>Account.Demo_Account_ID__c</members>
+        <members>Account.Elevator_Dimensions__c</members>
+        <members>Account.Lease_Commencement__c</members>
+        <members>Account.Lease_Expiration__c</members>
+        <members>Account.Loading_Dock_Access__c</members>
+        <members>Account.Property_Manager__c</members>
+        <members>Account.Security_Requirements__c</members>
+        <members>Account.Target_Move_Date__c</members>
+        <members>AccountContactRelation.End_Date__c</members>
+        <members>AccountContactRelation.Relationship_End_Date__c</members>
+        <members>AccountContactRelation.Relationship_Start_Date__c</members>
+        <members>AccountContactRelation.Relationship_Status__c</members>
+        <members>AccountContactRelation.Start_Date__c</members>
+        <members>Contact.Data_Quality_Description__c</members>
+        <members>Contact.Data_Quality_Score__c</members>
+        <members>Contact.Demo_Contact_ID__c</members>
+        <members>Lead.Building_CoStar_Property_Id__c</members>
+        <members>Lead.Data_Quality_Description__c</members>
+        <members>Lead.Data_Quality_Score__c</members>
+        <members>Opportunity.Building__c</members>
+        <members>Opportunity.Crew_Size__c</members>
+        <members>Opportunity.Data_Quality_Description__c</members>
+        <members>Opportunity.Data_Quality_Score__c</members>
+        <members>Opportunity.Demo_Opportunity_ID__c</members>
+        <members>Opportunity.Estimated_Days__c</members>
+        <members>Opportunity.On_Site_Dimensions__c</members>
+        <members>Opportunity.Site_Visit_Notes__c</members>
+        <members>Opportunity.Trucks_Required__c</members>
+        <members>OpportunityLineItem.Product_Name__c</members>
+        <members>WorkOrder.Completion_Outcome__c</members>
+        <members>WorkOrder.Elevator_Dimensions__c</members>
+        <members>WorkOrder.Loading_Dock_Access__c</members>
+        <members>WorkOrder.Number_of_Floors__c</members>
+        <members>WorkOrder.Opportunity__c</members>
+        <members>WorkOrder.Security_Requirements__c</members>
+        <members>WorkOrder.Technician_Notes__c</members>
+        <members>WorkOrderLineItem.Product_Name__c</members>
+        <members>WorkOrderLineItem.Quantity__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Account.Building</members>
+        <members>Account.Customer</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>Account.AllAccounts</members>
+        <members>Opportunity.AllOpportunities</members>
+        <members>WorkPlanTemplate.All_Work_Plan_Template</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>Exserv_Demo</members>
+        <name>PathAssistant</name>
+    </types>
+    <types>
+        <members>Sales_Home_Page</members>
+        <members>Account_Record_Page</members>
+        <members>Account_Record_Page1</members>
+        <members>Account_Record_Page2</members>
+        <members>Account_Record_Page3</members>
+        <members>Account_Record_Page4</members>
+        <members>Contact_Record_Page</members>
+        <members>Lead_Record_Page</members>
+        <members>Opportunity_Record_Page</members>
+        <members>Service_Appointment_Side_Panel</members>
+        <members>Service_Appointment_Template</members>
+        <members>Work_Order_Line_Items_Template</members>
+        <members>Work_Order_Record_Page</members>
+        <members>Work_Order_Record_Page1</members>
+        <members>Work_Order_Record_Page2</members>
+        <members>Work_Order_Template</members>
+        <members>Field_Service_Console_UtilityBar1</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Opp_I_Create_WOLI_on_Won</members>
+        <members>Building_Address_to_Work_Order</members>
+        <members>Escalation_Selected</members>
+        <members>Job_Completed_With_Issues</members>
+        <members>Data_Capture_I_Take_Picture</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>ServiceAppointment.Take_Pictures</members>
+        <members>WorkOrderLineItem.Complete</members>
+        <members>WorkOrder.Complete_Job</members>
+        <members>WorkOrder.Needs_Escalation</members>
+        <members>WorkOrder.Test_Status</members>
+        <name>QuickAction</name>
+    </types>
+    <types>
+        <members>Account-Building Layout</members>
+        <members>Account-Customer Layout</members>
+        <members>Account-Account Layout</members>
+        <members>Account-Account %28Sales%29 Layout</members>
+        <members>Account-Account %28Marketing%29 Layout</members>
+        <members>Account-Account %28Support%29 Layout</members>
+        <members>Account-System Administrator Account Layout</members>
+        <members>Account-Field Service Technician Account Layout</members>
+        <members>Account-Field Service Dispatcher Account Layout</members>
+        <members>AccountContactRelation-Account Contact Relationship Layout</members>
+        <members>Contact-Contact Layout</members>
+        <members>Contact-System Administrator Contact Layout</members>
+        <members>Lead-Lead Layout</members>
+        <members>Lead-Lead %28Sales%29 Layout</members>
+        <members>Lead-Lead %28Marketing%29 Layout</members>
+        <members>Lead-Lead %28Support%29 Layout</members>
+        <members>Opportunity-Opportunity Layout</members>
+        <members>Opportunity-Opportunity %28Sales%29 Layout</members>
+        <members>Opportunity-Opportunity %28Marketing%29 Layout</members>
+        <members>Opportunity-Opportunity %28Support%29 Layout</members>
+        <members>Quote-Quote Layout</members>
+        <members>QuoteLineItem-Quote Line Item Layout</members>
+        <members>WorkOrder-System Administrator Work Order Demo Layout</members>
+        <members>WorkOrder-System Administrator Work Order Layout</members>
+        <members>WorkOrder-Field Service Technician Work Order Layout</members>
+        <members>WorkOrder-Field Service Dispatcher Work Order Layout</members>
+        <members>WorkOrderLineItem-System Administrator Work Order Line Item Layout</members>
+        <members>WorkOrderLineItem-Field Service Technician Work Order Line Item Layout</members>
+        <members>WorkOrderLineItem-Field Service Dispatcher Work Order Line Item Layout</members>
+        <members>ServiceAppointment-System Administrator Service Appointment Layout</members>
+        <members>ServiceAppointment-Field Service Technician Service Appointment Layout</members>
+        <members>ServiceAppointment-Field Service Dispatcher Service Appointment Layout</members>
+        <members>ServiceResource-System Administrator Service Resource Layout</members>
+        <members>WorkType-System Administrator Work Type Layout</members>
+        <members>WorkType-Field Service Technician Work Type Layout</members>
+        <members>WorkType-Field Service Dispatcher Work Type Layout</members>
+        <members>Location-Layout de Local</members>
+        <members>Job_Item__c-Job Item Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>FSL_Resource_License</members>
+        <members>FSL_Dispatcher_Permissions</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>unfiled$public/Open_Pipeline_by_Stage_TgZ</members>
+        <members>unfiled$public/Upcoming_Lease_Expirations_by_Grade_wKQ</members>
+        <members>unfiled$public/Opportunities_by_Building_V5m</members>
+        <members>unfiled$public/Projects_In_Progress_akO</members>
+        <members>unfiled$public/CoStar_Leads_By_Status_EIM</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>x1AdoptionDashboards</members>
+        <name>DashboardFolder</name>
+    </types>
+    <types>
+        <members>x1AdoptionDashboards/jJdItccVbQopsRQxBJcTflvIGUktZV</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
+        <members>OpportunityStage</members>
+        <members>LeadSource</members>
+        <members>AccountContactMultiRoles</members>
+        <members>WorkOrderStatus</members>
+        <members>WorkOrderPriority</members>
+        <members>WorkOrderLineItemStatus</members>
+        <members>ServiceAppointmentStatus</members>
+        <members>WorkStepStatus</members>
+        <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Admin</members>
+        <members>Demo Profile</members>
+        <name>Profile</name>
+    </types>
+    <version>62.0</version>
+</Package>

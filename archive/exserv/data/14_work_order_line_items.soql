@@ -1,0 +1,1 @@
+SELECT Id, LineItemNumber, WorkOrderId, WorkOrder.WorkOrderNumber, PricebookEntryId, Product2Id, Product2.Name, Quantity, UnitPrice, Status, Subject, Description, Product_Name__c, Quantity__c, CreatedDate FROM WorkOrderLineItem

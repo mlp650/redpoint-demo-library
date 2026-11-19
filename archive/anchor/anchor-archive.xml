@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Anchor Medical archive: what the Anchor demo built or changed in the ExServ org, Aug 18 - Sep 3, 2026. Archive only, no demo type. Shares the org with ExServ. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Anchor_Medical</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Anchor_Medical_UtilityBar</members>
+        <members>Account_Record_Page5</members>
+        <members>Opportunity_Record_Page1</members>
+        <members>Opportunity_Record_Page2</members>
+        <members>Work_Order_Status_At_a_Glance</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Account.Anchor_Demo</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>Account.Anchor_Demo</members>
+        <members>Opportunity.Anchor_Demo</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>Opportunity.Anchor Demo</members>
+        <name>BusinessProcess</name>
+    </types>
+    <types>
+        <members>Account-Anchor Demo Layout</members>
+        <members>Opportunity-Anchor Demo Layout</members>
+        <members>WorkOrder-System Administrator Work Order Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Account.AllAccounts</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>Anchor_Demo</members>
+        <name>PathAssistant</name>
+    </types>
+    <types>
+        <members>unfiled$public/Work_Orders_Report_Vnm</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>FSL_Dashboards</members>
+        <name>DashboardFolder</name>
+    </types>
+    <types>
+        <members>FSL_Dashboards/BrqvtgImKPnESpDDcPaAwVjOMiDXZe</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
+        <members>OpportunityStage</members>
+        <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Admin</members>
+        <name>Profile</name>
+    </types>
+    <version>62.0</version>
+</Package>

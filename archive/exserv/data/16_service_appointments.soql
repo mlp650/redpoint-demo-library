@@ -1,0 +1,1 @@
+SELECT Id, AppointmentNumber, ParentRecordId, Status, Subject, Description, EarliestStartTime, DueDate, SchedStartTime, SchedEndTime, ActualStartTime, ActualEndTime, Duration, DurationType, Street, City, State, PostalCode, Latitude, Longitude, ServiceTerritoryId, WorkTypeId, ContactId, AccountId, CreatedDate, FIELDS(CUSTOM) FROM ServiceAppointment LIMIT 200

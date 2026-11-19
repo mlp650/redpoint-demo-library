@@ -1,0 +1,1 @@
+SELECT Id, ServiceTerritoryId, ServiceTerritory.Name, ServiceResourceId, ServiceResource.Name, TerritoryType, EffectiveStartDate, EffectiveEndDate, OperatingHoursId FROM ServiceTerritoryMember

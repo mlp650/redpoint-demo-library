@@ -1,0 +1,1 @@
+SELECT Id, Subject, StartDateTime, EndDateTime, ActivityDate, IsAllDayEvent, Location, Type, EventSubtype, WhatId, What.Name, What.Type, WhoId, Who.Name, Who.Type, Description, Owner.Name, CreatedDate FROM Event

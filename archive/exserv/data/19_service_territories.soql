@@ -1,0 +1,1 @@
+SELECT Id, Name, ParentTerritoryId, OperatingHoursId, OperatingHours.Name, IsActive, Street, City, State, PostalCode, Country, Latitude, Longitude, CreatedDate, FIELDS(CUSTOM) FROM ServiceTerritory LIMIT 200

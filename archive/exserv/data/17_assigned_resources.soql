@@ -1,0 +1,1 @@
+SELECT Id, ServiceAppointmentId, ServiceAppointment.AppointmentNumber, ServiceResourceId, ServiceResource.Name, IsRequiredResource, CreatedDate FROM AssignedResource

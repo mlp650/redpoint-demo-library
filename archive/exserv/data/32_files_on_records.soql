@@ -1,0 +1,1 @@
+SELECT ContentDocumentId, ContentDocument.Title, ContentDocument.FileExtension, ContentDocument.ContentSize, LinkedEntityId, LinkedEntity.Name, LinkedEntity.Type FROM ContentDocumentLink WHERE ContentDocumentId IN (SELECT Id FROM ContentDocument WHERE CreatedDate >= 2026-06-01T00:00:00Z AND CreatedDate < 2026-08-01T00:00:00Z)

@@ -1,0 +1,1 @@
+SELECT Id, Name, RecordType.DeveloperName, AccountId, Account.Name, StageName, Amount, CloseDate, Probability, Type, LeadSource, NextStep, Description, Pricebook2Id, IsClosed, IsWon, Owner.Name, CreatedDate, FIELDS(CUSTOM) FROM Opportunity WHERE RecordType.DeveloperName = 'Exserv_Opportunity' LIMIT 200

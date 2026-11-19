@@ -1,0 +1,1 @@
+SELECT Id, AccountId, Account.Name, ContactId, Contact.Name, Roles, IsDirect, IsActive, StartDate, EndDate, Relationship_Status__c, Start_Date__c, End_Date__c, Relationship_Start_Date__c, Relationship_End_Date__c, CreatedDate FROM AccountContactRelation

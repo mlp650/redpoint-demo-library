@@ -1,0 +1,1 @@
+SELECT Id, Name, CreatedDate, LastModifiedDate, FIELDS(CUSTOM) FROM maps__MarkerLayer__c WHERE CreatedDate >= 2026-07-19T00:00:00Z AND CreatedDate < 2026-07-23T00:00:00Z LIMIT 200

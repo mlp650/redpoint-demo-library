@@ -1,0 +1,1 @@
+SELECT Id, Name, Work_Order__c, Work_Order__r.WorkOrderNumber, Quantity__c, CreatedDate FROM Job_Item__c
