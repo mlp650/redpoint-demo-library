@@ -9,9 +9,9 @@
     <columns>CoStar_Property_Id_RPDemo__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
-        <field>RPDemo_Key__c</field>
-        <operation>startsWith</operation>
-        <value>cs-</value>
+        <field>LEAD.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Lead.Commercial_Lead_RPDemo</value>
     </filters>
     <label>Commercial – Leads</label>
 </ListView>

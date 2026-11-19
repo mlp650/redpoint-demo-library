@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Contact_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Commercial_Contact_Compact_RPDemo</compactLayoutAssignment>
+    <description>A tenant, property manager or building owner contact.</description>
+    <label>Commercial Contact</label>
+</RecordType>

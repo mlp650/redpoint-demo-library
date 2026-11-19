@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Work_Order_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Commercial_Work_Order_Compact_RPDemo</compactLayoutAssignment>
+    <description>A commercial move or installation job, created from a Closed Won project.</description>
+    <label>Commercial Work Order</label>
+</RecordType>

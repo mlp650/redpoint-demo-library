@@ -41,7 +41,8 @@
     {
       "file": "05_Contact.csv",
       "object": "Contact",
-      "mode": "upsert"
+      "mode": "upsert",
+      "recordType": "Commercial_Contact_RPDemo"
     },
     {
       "file": "06_AccountContactRelation.csv",
@@ -56,6 +57,7 @@
       "file": "07_Lead.csv",
       "object": "Lead",
       "mode": "upsert",
+      "recordType": "Commercial_Lead_RPDemo",
       "blankUnknownPicklists": [
         "LeadSource",
         "Status",
@@ -150,7 +152,8 @@
     {
       "file": "22_WorkOrder.csv",
       "object": "WorkOrder",
-      "mode": "upsert"
+      "mode": "upsert",
+      "recordType": "Commercial_Work_Order_RPDemo"
     },
     {
       "file": "23_WorkOrderLineItem.csv",

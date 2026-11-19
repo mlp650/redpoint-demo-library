@@ -35,7 +35,7 @@ territory). Maps is optional: see `maps-setup.md`.
 
 | Area | Components |
 |---|---|
-| Buildings and tenants (Account) | Building, Tenant and Property Company record types, layouts, record pages and headers. Building: CoStar Property Id, Number of Floors, Elevator Dimensions, Loading Dock Access, Security Requirements, Current Tenant, Property Manager, Building Owner. Tenant: Current Building, Current Suite, Lease Commencement, Lease Expiration, Account Grade, Account Tier, Target Move Date |
+| Buildings and tenants (Account) | Building, Tenant and Property Company record types (plus Commercial Contact and Commercial Lead), layouts, record pages and headers. Building: CoStar Property Id, Number of Floors, Elevator Dimensions, Loading Dock Access, Security Requirements, Current Tenant, Property Manager, Building Owner. Tenant: Current Building, Current Suite, Lease Commencement, Lease Expiration, Account Grade, Account Tier, Target Move Date |
 | Relationships | Tenant, Property Manager and Building Owner contacts on each building (account-contact relationships), with Relationship Status, Start and End |
 | Projects (Opportunity) | Commercial Project record type, Commercial Services sales process and Path with guidance (Requirements Gathering, Site Visit, Quote, Proposal, Submitted, Closed Won/Lost); Building lookup; estimating fields (Crew Size, Estimated Days, Trucks Required, On-Site Dimensions, Site Visit Notes); general line items (Labor, Delivery, Receiving, Storage, Disposal, Punch) |
 | Closed Won to Field Service | Flow: a Commercial Project moving to Closed Won creates the work order (Commercial Move work type) with its line items. Flow: a new work order linked to a project takes the building's address, floors, elevator, dock and security details. Work order record page with the work plan, and a Complete Job action (status + Completion Outcome) |
@@ -57,14 +57,12 @@ seven-step work plan done.
 - Not yet installed in a fresh SDO.
 - Service resources (technicians) are not loaded: they need users with Field Service licenses, and every SDO
   already has some. One post-install step puts one on the demo's territory.
-- Work orders, appointments and line items have no record type of their own (the Closed Won flow creates them);
-  the list views and reports pick them out by their `cs-` keys. The work order record page is assigned in the
-  app only.
-- The Take Furniture Images step loads as a plain step. Linking it to the photo-capture flow (Commercial: Take
-  Pictures, which ships with the demo) is a click in Setup: Work Step Templates > Take Furniture Images > Edit >
-  Action Type: Flow, Action Definition: Commercial: Take Pictures. A data load can't set that field.
-- Scheduled appointments are created unscheduled and then scheduled in a second pass: SDOs block creating an
-  appointment as Scheduled or Dispatched.
+- Record types: Building, Tenant and Property Company on Account; Commercial Contact, Commercial Lead, Commercial
+  Project (Opportunity) and Commercial Work Order, each with its own layout, record page and header. The Closed Won
+  flow gives the work order it creates the Commercial Work Order record type. **Service appointments can't have record
+  types** (Salesforce has no record type field on that object), so their page is assigned in the app only and their
+  list view picks them out by their `cs-` keys. Work order line items, work plans and steps are reached through the
+  work order.
 - The escalation emails go to the person who triggers them. In a real build they go to the office or the PM.
 - Not included: Maps layers (manual, `maps-setup.md`), the Field Service mobile app's page templates (they change
   the mobile app for every demo in the org), the branded proposal PDF (`archive/exserv/files`), the logo.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Lead_RPDemo</fullName>
+    <active>true</active>
+    <businessProcess>Sales Lead</businessProcess>
+    <compactLayoutAssignment>Commercial_Lead_Compact_RPDemo</compactLayoutAssignment>
+    <description>A prospect tied to a building, often from CoStar.</description>
+    <label>Commercial Lead</label>
+</RecordType>

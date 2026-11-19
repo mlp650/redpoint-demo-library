@@ -288,4 +288,16 @@
         <recordType>Opportunity.Commercial_Project_RPDemo</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Contact.Commercial_Contact_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Lead.Commercial_Lead_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>WorkOrder.Commercial_Work_Order_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
 </PermissionSet>

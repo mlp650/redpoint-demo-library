@@ -49,6 +49,48 @@
         <pageOrSobjectType>WorkOrder</pageOrSobjectType>
         <type>Flexipage</type>
     </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Contact_RPDemo</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Contact_RPDemo</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Lead_RPDemo</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Lead_RPDemo</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Appointment_RPDemo</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ServiceAppointment</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Appointment_RPDemo</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ServiceAppointment</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
     <brand>
         <headerColor>#1F4E79</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
@@ -132,6 +174,60 @@
         <pageOrSobjectType>Opportunity</pageOrSobjectType>
         <profile>Admin</profile>
         <recordType>Opportunity.Commercial_Project_RPDemo</recordType>
+        <type>Flexipage</type>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Contact_RPDemo</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
+        <profile>Admin</profile>
+        <recordType>Contact.Commercial_Contact_RPDemo</recordType>
+        <type>Flexipage</type>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Contact_RPDemo</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
+        <profile>Admin</profile>
+        <recordType>Contact.Commercial_Contact_RPDemo</recordType>
+        <type>Flexipage</type>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Lead_RPDemo</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <profile>Admin</profile>
+        <recordType>Lead.Commercial_Lead_RPDemo</recordType>
+        <type>Flexipage</type>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Lead_RPDemo</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <profile>Admin</profile>
+        <recordType>Lead.Commercial_Lead_RPDemo</recordType>
+        <type>Flexipage</type>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Work_Order_RPDemo</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>WorkOrder</pageOrSobjectType>
+        <profile>Admin</profile>
+        <recordType>WorkOrder.Commercial_Work_Order_RPDemo</recordType>
+        <type>Flexipage</type>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Work_Order_RPDemo</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>WorkOrder</pageOrSobjectType>
+        <profile>Admin</profile>
+        <recordType>WorkOrder.Commercial_Work_Order_RPDemo</recordType>
         <type>Flexipage</type>
     </profileActionOverrides>
     <setupExperience>all</setupExperience>

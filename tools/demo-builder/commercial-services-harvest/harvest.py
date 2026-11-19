@@ -101,15 +101,23 @@ RELATED_LISTS = {'Accounts__r': 'CS_Tenants__r', 'Accounts1__r': 'CS_Managed_Bui
                  'Opportunities__r': 'CS_Building_Opportunities__r', 'Work_Orders__r': 'CS_Work_Orders__r'}
 RT_BUILDING, RT_TENANT, RT_COMPANY = 'Commercial_Building_RPDemo', 'Commercial_Tenant_RPDemo', 'Commercial_Company_RPDemo'
 RT_OPP = 'Commercial_Project_RPDemo'
+RT_CONTACT, RT_LEAD, RT_WO = 'Commercial_Contact_RPDemo', 'Commercial_Lead_RPDemo', 'Commercial_Work_Order_RPDemo'
+# Service Appointment can't have record types (no RecordTypeId on the object): its page is assigned in the app only.
 PROCESS = 'Commercial Services RPDemo'
 APP, HOME, UTIL = 'Commercial_Services_RPDemo', 'Commercial_Home_RPDemo', 'Commercial_UtilityBar_RPDemo'
-PAGES = {'Account_Record_Page4': ('Commercial_Building_RPDemo', 'Commercial Building'),
+PAGES = {'Contact_Record_Page': ('Commercial_Contact_RPDemo', 'Commercial Contact'),
+         'Lead_Record_Page': ('Commercial_Lead_RPDemo', 'Commercial Lead'),
+         'Service_Appointment_Side_Panel': ('Commercial_Appointment_RPDemo', 'Commercial Service Appointment'),
+         'Account_Record_Page4': ('Commercial_Building_RPDemo', 'Commercial Building'),
          'Account_Record_Page3': ('Commercial_Tenant_RPDemo', 'Commercial Tenant'),
          'Opportunity_Record_Page': ('Commercial_Project_RPDemo', 'Commercial Project'),
          'Work_Order_Record_Page2': ('Commercial_Work_Order_RPDemo', 'Commercial Work Order')}
 LAYOUTS = {'Account-Building Layout': 'Account-Commercial Building (RPDemo)',
            'Account-Customer Layout': 'Account-Commercial Tenant (RPDemo)',
-           'Opportunity-Opportunity Layout': 'Opportunity-Commercial Project (RPDemo)'}
+           'Opportunity-Opportunity Layout': 'Opportunity-Commercial Project (RPDemo)',
+           'Contact-System Administrator Contact Layout': 'Contact-Commercial Contact (RPDemo)',
+           'Lead-Lead Layout': 'Lead-Commercial Lead (RPDemo)',
+           'WorkOrder-System Administrator Work Order Demo Layout': 'WorkOrder-Commercial Work Order (RPDemo)'}
 COMPANY_LAYOUT = 'Account-Property Company (RPDemo)'
 FLOWS = {'Opp_I_Create_WOLI_on_Won': ('Commercial_Won_to_Work_Order_RPDemo', 'Commercial: Closed Won to Work Order'),
          'Building_Address_to_Work_Order': ('Commercial_Building_Address_RPDemo', 'Commercial: Building Address to Work Order'),
@@ -215,6 +223,21 @@ out('objects/Opportunity/recordTypes/%s.recordType-meta.xml' % RT_OPP, xml(
     '    <fullName>%s</fullName>\n    <active>true</active>\n    <businessProcess>%s</businessProcess>\n'
     '    <description>A commercial move or installation project.</description>\n    <label>Commercial Project</label>\n'
     % (RT_OPP, PROCESS), 'RecordType'))
+for obj, rt, label, desc, extra in (
+        ('Contact', RT_CONTACT, 'Commercial Contact', 'A tenant, property manager or building owner contact.', ''),
+        ('Lead', RT_LEAD, 'Commercial Lead', 'A prospect tied to a building, often from CoStar.', '    <businessProcess>Sales Lead</businessProcess>\n'),
+        ('WorkOrder', RT_WO, 'Commercial Work Order', 'A commercial move or installation job, created from a Closed Won project.', '')):
+    out('objects/%s/recordTypes/%s.recordType-meta.xml' % (obj, rt), xml(
+        '    <fullName>%s</fullName>\n    <active>true</active>\n%s    <compactLayoutAssignment>Commercial_%s_Compact_RPDemo</compactLayoutAssignment>\n'
+        '    <description>%s</description>\n    <label>%s</label>\n' % (rt, extra, {'Contact': 'Contact', 'Lead': 'Lead', 'WorkOrder': 'Work_Order'}[obj], desc, label),
+        'RecordType'))
+def compact(obj, name, label, fields):
+    out('objects/%s/compactLayouts/%s.compactLayout-meta.xml' % (obj, name), xml(
+        '    <fullName>%s</fullName>\n%s    <label>%s</label>\n' % (name, ''.join('    <fields>%s</fields>\n' % f for f in fields), label), 'CompactLayout'))
+compact('Contact', 'Commercial_Contact_Compact_RPDemo', 'Commercial Contact', ['Name', 'AccountId', 'Title', 'Phone', 'Email'])
+compact('Lead', 'Commercial_Lead_Compact_RPDemo', 'Commercial Lead', ['Name', 'Company', 'Status', 'LeadSource', 'CoStar_Property_Id_RPDemo__c'])
+compact('WorkOrder', 'Commercial_Work_Order_Compact_RPDemo', 'Commercial Work Order',
+        ['WorkOrderNumber', 'Subject', 'Status', 'Completion_Outcome_RPDemo__c', 'StartDate'])
 out('objects/Opportunity/businessProcesses/%s.businessProcess-meta.xml' % PROCESS, xml(
     '    <fullName>%s</fullName>\n    <isActive>true</isActive>\n%s' % (PROCESS, ''.join(
         '    <values>\n        <fullName>%s</fullName>\n        <default>false</default>\n    </values>\n' % s for s in STAGES)),
@@ -298,6 +321,58 @@ DECISION = '''    <decisions>
 m = re.search(r'^    <(description|environments|formulas|interviewLabel|label|loops|processMetadataValues|processType|recordCreates|recordLookups)>', x, re.M)
 x = x[:m.start()] + DECISION + x[m.start():]
 if 'Is_Commercial_Project</targetReference>' not in x: problems.append('Closed Won flow: could not insert the record type check')
+# The work order it creates gets the demo's Work Order record type, looked up by name (no org Ids in files).
+x = x.replace('''            <connector>
+                <targetReference>Get_Work_Type</targetReference>
+            </connector>
+            <label>Commercial Project</label>''', '''            <connector>
+                <targetReference>Get_Work_Order_Record_Type</targetReference>
+            </connector>
+            <label>Commercial Project</label>''')
+LOOKUP = '''    <recordLookups>
+        <name>Get_Work_Order_Record_Type</name>
+        <label>Get Work Order Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Work_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>%s</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+''' % RT_WO
+i = x.index('    <recordLookups>')
+x = x[:i] + LOOKUP + x[i:]
+x = x.replace('''        <object>WorkOrder</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>''', '''        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Work_Order_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>WorkOrder</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>''')
+if 'Get_Work_Order_Record_Type.Id' not in x or 'Get_Work_Order_Record_Type</targetReference>' not in x:
+    problems.append('Closed Won flow: work order record type not wired')
 out('flows/%s.flow-meta.xml' % new, x)
 new, x = flow('Building_Address_to_Work_Order'); out('flows/%s.flow-meta.xml' % new, x)
 new, x = flow('Data_Capture_I_Take_Picture'); out('flows/%s.flow-meta.xml' % new, x)
@@ -354,9 +429,12 @@ def override(obj, page, rt=None):
               % (tag, page, ff, obj, pa, tag))
     return s
 ov = (override('Account', 'Commercial_Building_RPDemo') + override('Opportunity', 'Commercial_Project_RPDemo')
-      + override('WorkOrder', 'Commercial_Work_Order_RPDemo'))
+      + override('WorkOrder', 'Commercial_Work_Order_RPDemo') + override('Contact', 'Commercial_Contact_RPDemo')
+      + override('Lead', 'Commercial_Lead_RPDemo') + override('ServiceAppointment', 'Commercial_Appointment_RPDemo'))
 pov = (override('Account', 'Commercial_Building_RPDemo', RT_BUILDING) + override('Account', 'Commercial_Tenant_RPDemo', RT_TENANT)
-       + override('Account', 'Commercial_Tenant_RPDemo', RT_COMPANY) + override('Opportunity', 'Commercial_Project_RPDemo', RT_OPP))
+       + override('Account', 'Commercial_Tenant_RPDemo', RT_COMPANY) + override('Opportunity', 'Commercial_Project_RPDemo', RT_OPP)
+       + override('Contact', 'Commercial_Contact_RPDemo', RT_CONTACT) + override('Lead', 'Commercial_Lead_RPDemo', RT_LEAD)
+       + override('WorkOrder', 'Commercial_Work_Order_RPDemo', RT_WO))
 home = ('    <actionOverrides>\n        <actionName>Tab</actionName>\n        <content>%s</content>\n        <formFactor>Large</formFactor>\n'
         '        <pageOrSobjectType>standard-home</pageOrSobjectType>\n        <type>Flexipage</type>\n    </actionOverrides>\n' % HOME)
 tabs = ['standard-home', 'standard-Account', 'standard-Contact', 'standard-Lead', 'standard-Opportunity', 'standard-Quote',
@@ -438,9 +516,9 @@ listview('Account', 'Commercial_Leases_Ending_RPDemo', 'Commercial – Leases En
 listview('Account', 'Commercial_Property_Companies_RPDemo', 'Commercial – Property Companies',
          ['ACCOUNT.NAME', 'ACCOUNT.PHONE1', 'ACCOUNT.ADDRESS1_CITY'], [('ACCOUNT.RECORDTYPE', 'equals', 'Account.' + RT_COMPANY)])
 listview('Contact', 'Commercial_Contacts_RPDemo', 'Commercial – Contacts',
-         ['FULL_NAME', 'ACCOUNT.NAME', 'CONTACT.TITLE', 'CONTACT.PHONE1', 'CONTACT.EMAIL'], [KEYF()])
+         ['FULL_NAME', 'ACCOUNT.NAME', 'CONTACT.TITLE', 'CONTACT.PHONE1', 'CONTACT.EMAIL'], [('CONTACT.RECORDTYPE', 'equals', 'Contact.' + RT_CONTACT)])
 listview('Lead', 'Commercial_Leads_RPDemo', 'Commercial – Leads',
-         ['FULL_NAME', 'LEAD.COMPANY', 'LEAD.CITY', 'LEAD.STATUS', 'LEAD.LEAD_SOURCE', 'CoStar_Property_Id_RPDemo__c'], [KEYF()])
+         ['FULL_NAME', 'LEAD.COMPANY', 'LEAD.CITY', 'LEAD.STATUS', 'LEAD.LEAD_SOURCE', 'CoStar_Property_Id_RPDemo__c'], [('LEAD.RECORDTYPE', 'equals', 'Lead.' + RT_LEAD)])
 OPP_COLS = ['OPPORTUNITY.NAME', 'ACCOUNT.NAME', 'Building_RPDemo__c', 'OPPORTUNITY.STAGE_NAME', 'OPPORTUNITY.AMOUNT',
             'OPPORTUNITY.CLOSE_DATE', 'Crew_Size_RPDemo__c']
 listview('Opportunity', 'Commercial_Projects_RPDemo', 'Commercial – All Projects', OPP_COLS,
@@ -463,7 +541,9 @@ for obj, label in (('WorkType', 'Work Types'), ('OperatingHours', 'Operating Hou
 
 # Admin profile and permission set
 la = [('Account-Commercial Building (RPDemo)', 'Account.' + RT_BUILDING), ('Account-Commercial Tenant (RPDemo)', 'Account.' + RT_TENANT),
-      (COMPANY_LAYOUT, 'Account.' + RT_COMPANY), ('Opportunity-Commercial Project (RPDemo)', 'Opportunity.' + RT_OPP)]
+      (COMPANY_LAYOUT, 'Account.' + RT_COMPANY), ('Opportunity-Commercial Project (RPDemo)', 'Opportunity.' + RT_OPP),
+      ('Contact-Commercial Contact (RPDemo)', 'Contact.' + RT_CONTACT), ('Lead-Commercial Lead (RPDemo)', 'Lead.' + RT_LEAD),
+      ('WorkOrder-Commercial Work Order (RPDemo)', 'WorkOrder.' + RT_WO)]
 out('profiles/Admin.profile-meta.xml', xml(
     ''.join('    <layoutAssignments>\n        <layout>%s</layout>\n        <recordType>%s</recordType>\n    </layoutAssignments>\n' % p for p in la)
     + ''.join('    <recordTypeVisibilities>\n        <default>false</default>\n        <recordType>%s</recordType>\n'
@@ -851,10 +931,10 @@ plan = {'keyPrefix': PREFIX, 'steps': [
     {'file': '03_Account_Tenant.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': RT_TENANT, 'blankUnknownPicklists': ['Type', 'Industry']},
     {'file': '04_Account_Building_Tenant.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': RT_BUILDING,
      'replaceWhere': "RPDemo_Key__c LIKE '{prefix}bldg-%' AND Current_Tenant_RPDemo__c != null"},
-    {'file': '05_Contact.csv', 'object': 'Contact', 'mode': 'upsert'},
+    {'file': '05_Contact.csv', 'object': 'Contact', 'mode': 'upsert', 'recordType': RT_CONTACT},
     {'file': '06_AccountContactRelation.csv', 'object': 'AccountContactRelation', 'mode': 'replace',
      'replaceWhere': "IsDirect = false AND Account.RPDemo_Key__c LIKE '{prefix}%'", 'blankUnknownPicklists': ['Roles']},
-    {'file': '07_Lead.csv', 'object': 'Lead', 'mode': 'upsert', 'blankUnknownPicklists': ['LeadSource', 'Status', 'Rating']},
+    {'file': '07_Lead.csv', 'object': 'Lead', 'mode': 'upsert', 'recordType': RT_LEAD, 'blankUnknownPicklists': ['LeadSource', 'Status', 'Rating']},
     {'file': '08_Product2.csv', 'object': 'Product2', 'mode': 'upsert', 'blankUnknownPicklists': ['Family']},
     {'file': '09_PricebookEntry.csv', 'object': 'PricebookEntry', 'mode': 'upsert'},
     {'file': '10_Opportunity.csv', 'object': 'Opportunity', 'mode': 'upsert', 'recordType': RT_OPP, 'blankUnknownPicklists': ['Type', 'LeadSource']},
@@ -872,7 +952,7 @@ plan = {'keyPrefix': PREFIX, 'steps': [
      'replaceWhere': "WorkPlanTemplate.RPDemo_Key__c LIKE '{prefix}%'"},
     {'file': '21_WorkPlanSelectionRule.csv', 'object': 'WorkPlanSelectionRule', 'mode': 'replace',
      'replaceWhere': "WorkPlanTemplate.RPDemo_Key__c LIKE '{prefix}%'"},
-    {'file': '22_WorkOrder.csv', 'object': 'WorkOrder', 'mode': 'upsert'},
+    {'file': '22_WorkOrder.csv', 'object': 'WorkOrder', 'mode': 'upsert', 'recordType': RT_WO},
     {'file': '23_WorkOrderLineItem.csv', 'object': 'WorkOrderLineItem', 'mode': 'replace', 'replaceWhere': "WorkOrder.RPDemo_Key__c LIKE '{prefix}%'"},
     {'file': '24_ServiceAppointment.csv', 'object': 'ServiceAppointment', 'mode': 'upsert'},
     # Second pass: the appointments that are scheduled (created unscheduled above). Counted on their own.

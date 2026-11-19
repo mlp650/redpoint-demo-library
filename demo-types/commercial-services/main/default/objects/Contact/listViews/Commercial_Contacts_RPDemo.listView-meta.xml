@@ -8,9 +8,9 @@
     <columns>CONTACT.EMAIL</columns>
     <filterScope>Everything</filterScope>
     <filters>
-        <field>RPDemo_Key__c</field>
-        <operation>startsWith</operation>
-        <value>cs-</value>
+        <field>CONTACT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contact.Commercial_Contact_RPDemo</value>
     </filters>
     <label>Commercial – Contacts</label>
 </ListView>

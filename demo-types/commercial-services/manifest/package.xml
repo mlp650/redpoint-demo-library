@@ -7,6 +7,9 @@
     <types>
         <members>Account.Commercial_Building_Compact_RPDemo</members>
         <members>Account.Commercial_Tenant_Compact_RPDemo</members>
+        <members>Contact.Commercial_Contact_Compact_RPDemo</members>
+        <members>Lead.Commercial_Lead_Compact_RPDemo</members>
+        <members>WorkOrder.Commercial_Work_Order_Compact_RPDemo</members>
         <name>CompactLayout</name>
     </types>
     <types>
@@ -65,8 +68,11 @@
         <name>Dashboard</name>
     </types>
     <types>
+        <members>Commercial_Appointment_RPDemo</members>
         <members>Commercial_Building_RPDemo</members>
+        <members>Commercial_Contact_RPDemo</members>
         <members>Commercial_Home_RPDemo</members>
+        <members>Commercial_Lead_RPDemo</members>
         <members>Commercial_Project_RPDemo</members>
         <members>Commercial_Tenant_RPDemo</members>
         <members>Commercial_UtilityBar_RPDemo</members>
@@ -85,7 +91,10 @@
         <members>Account-Commercial Building (RPDemo)</members>
         <members>Account-Commercial Tenant (RPDemo)</members>
         <members>Account-Property Company (RPDemo)</members>
+        <members>Contact-Commercial Contact (RPDemo)</members>
+        <members>Lead-Commercial Lead (RPDemo)</members>
         <members>Opportunity-Commercial Project (RPDemo)</members>
+        <members>WorkOrder-Commercial Work Order (RPDemo)</members>
         <name>Layout</name>
     </types>
     <types>
@@ -130,7 +139,10 @@
         <members>Account.Commercial_Building_RPDemo</members>
         <members>Account.Commercial_Company_RPDemo</members>
         <members>Account.Commercial_Tenant_RPDemo</members>
+        <members>Contact.Commercial_Contact_RPDemo</members>
+        <members>Lead.Commercial_Lead_RPDemo</members>
         <members>Opportunity.Commercial_Project_RPDemo</members>
+        <members>WorkOrder.Commercial_Work_Order_RPDemo</members>
         <name>RecordType</name>
     </types>
     <types>
