@@ -1,0 +1,7 @@
+"OperatingHoursId@OperatingHours","DayOfWeek","StartTime","EndTime","Type"
+"cs-oh-0001","Monday","07:00:00.000Z","18:00:00.000Z","Normal"
+"cs-oh-0001","Tuesday","07:00:00.000Z","18:00:00.000Z","Normal"
+"cs-oh-0001","Wednesday","07:00:00.000Z","18:00:00.000Z","Normal"
+"cs-oh-0001","Thursday","07:00:00.000Z","18:00:00.000Z","Normal"
+"cs-oh-0001","Friday","07:00:00.000Z","18:00:00.000Z","Normal"
+"cs-oh-0001","Saturday","07:00:00.000Z","12:00:00.000Z","Normal"

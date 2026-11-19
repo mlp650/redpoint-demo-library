@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Building_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Commercial_Building_Compact_RPDemo</compactLayoutAssignment>
+    <description>A commercial building: the anchor every tenant, manager and owner ties to.</description>
+    <label>Building</label>
+    <picklistValues>
+        <picklist>Account_Grade_RPDemo__c</picklist>
+        <values>
+            <fullName>A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>D</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Account_Tier_RPDemo__c</picklist>
+        <values>
+            <fullName>Key Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard Account</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,6 @@
+"OpportunityId@Opportunity","PricebookEntryId@PricebookEntry","Quantity","UnitPrice","Description","Product_Name_RPDemo__c"
+"cs-opp-0001","cs-pbe-0006","16","500","","Labor"
+"cs-opp-0001","cs-pbe-0005","1","750","","Delivery"
+"cs-opp-0001","cs-pbe-0004","1","400","","Receiving"
+"cs-opp-0001","cs-pbe-0003","1","600","","Storage"
+"cs-opp-0001","cs-pbe-0001","1","450","","Disposal"

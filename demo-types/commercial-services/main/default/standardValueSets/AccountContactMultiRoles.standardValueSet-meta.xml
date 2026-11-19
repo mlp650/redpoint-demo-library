@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Tenant</fullName>
+        <default>false</default>
+        <label>Tenant</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Property Manager</fullName>
+        <default>false</default>
+        <label>Property Manager</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Building Owner</fullName>
+        <default>false</default>
+        <label>Building Owner</label>
+    </standardValue>
+</StandardValueSet>

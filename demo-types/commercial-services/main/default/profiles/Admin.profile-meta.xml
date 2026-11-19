@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>Account-Commercial Building (RPDemo)</layout>
+        <recordType>Account.Commercial_Building_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Account-Commercial Tenant (RPDemo)</layout>
+        <recordType>Account.Commercial_Tenant_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Account-Property Company (RPDemo)</layout>
+        <recordType>Account.Commercial_Company_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Opportunity-Commercial Project (RPDemo)</layout>
+        <recordType>Opportunity.Commercial_Project_RPDemo</recordType>
+    </layoutAssignments>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.Commercial_Building_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.Commercial_Tenant_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Account.Commercial_Company_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.Commercial_Project_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</Profile>

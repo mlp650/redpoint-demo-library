@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Quotes_RPDemo</fullName>
+    <columns>QUOTE.NAME</columns>
+    <columns>QUOTE.QUOTENUMBER</columns>
+    <columns>QUOTE.STATUS</columns>
+    <columns>QUOTE.SUBTOTAL</columns>
+    <columns>QUOTE.EXPIRATIONDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RPDemo_Key__c</field>
+        <operation>startsWith</operation>
+        <value>cs-</value>
+    </filters>
+    <label>Commercial – Quotes</label>
+</ListView>

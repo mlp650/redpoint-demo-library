@@ -1,0 +1,10 @@
+{
+  "name": "Commercial Services demo",
+  "buildOrg": "build-sdo",
+  "permissionSets": ["Commercial_Access_RPDemo"],
+  "postInstall": [
+    "Open the App Launcher, search \"RedPoint\", and open RedPoint Commercial Services. Click Refresh on the Home dashboard once.",
+    "Crew for the dispatcher console (2 minutes): App Launcher > Service Territories > Dallas–Fort Worth > Related > Service Territory Members > New. Service Resource: pick any technician the SDO already has. Territory Type: Primary. Start Date: today. Save. The work orders' appointments then show on that technician's row in Field Service.",
+    "Maps (optional): follow demo-types/commercial-services/maps-setup.md."
+  ]
+}

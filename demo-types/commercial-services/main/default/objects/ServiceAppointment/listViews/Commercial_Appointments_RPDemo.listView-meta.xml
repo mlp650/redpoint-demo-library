@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Appointments_RPDemo</fullName>
+    <columns>SERVICEAPPOINTMENT.APPOINTMENT_NUMBER</columns>
+    <columns>SERVICEAPPOINTMENT.STATUS</columns>
+    <columns>SERVICEAPPOINTMENT.SCHED_START_TIME</columns>
+    <columns>SERVICEAPPOINTMENT.SCHED_END_TIME</columns>
+    <columns>SERVICEAPPOINTMENT.CITY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RPDemo_Key__c</field>
+        <operation>startsWith</operation>
+        <value>cs-</value>
+    </filters>
+    <label>Commercial – Service Appointments</label>
+</ListView>

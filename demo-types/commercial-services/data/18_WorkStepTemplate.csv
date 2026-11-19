@@ -1,0 +1,8 @@
+"RPDemo_Key__c","Name","Description","IsActive","ActionType","ActionDefinition"
+"cs-wst-0001","Take Furniture Images","Photograph the furniture and the space before work starts.","true","Flow","Commercial_Take_Pictures_RPDemo"
+"cs-wst-0002","Confirm Site Access","Loading dock, freight elevator and security sign-in confirmed with the building.","true","",""
+"cs-wst-0003","Verify Job Items and Quantities","Count every item against the work order line items. Escalate if anything is missing.","true","",""
+"cs-wst-0004","Record Existing Damage or Exceptions","Note and photograph anything damaged before the move.","true","",""
+"cs-wst-0005","Install According to Floor Plan","Place and install per the approved floor plan.","true","",""
+"cs-wst-0006","Take Completion Photos","Photograph the finished space.","true","",""
+"cs-wst-0007","Obtain Customer Sign-Off","Walk the space with the customer and capture the sign-off.","true","",""

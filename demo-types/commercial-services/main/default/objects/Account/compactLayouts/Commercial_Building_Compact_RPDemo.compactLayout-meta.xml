@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Building_Compact_RPDemo</fullName>
+    <fields>Name</fields>
+    <fields>RecordTypeId</fields>
+    <fields>CoStar_Property_Id_RPDemo__c</fields>
+    <label>Commercial Building</label>
+</CompactLayout>

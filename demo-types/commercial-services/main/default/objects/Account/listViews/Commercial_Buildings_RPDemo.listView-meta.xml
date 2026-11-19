@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commercial_Buildings_RPDemo</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.ADDRESS1_STREET</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>Number_of_Floors_RPDemo__c</columns>
+    <columns>Current_Tenant_RPDemo__c</columns>
+    <columns>Property_Manager_RPDemo__c</columns>
+    <columns>Building_Owner_RPDemo__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Commercial_Building_RPDemo</value>
+    </filters>
+    <label>Commercial – Buildings</label>
+</ListView>

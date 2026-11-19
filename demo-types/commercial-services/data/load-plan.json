@@ -1,0 +1,191 @@
+{
+  "keyPrefix": "cs-",
+  "steps": [
+    {
+      "file": "01_Account_Company.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Commercial_Company_RPDemo",
+      "blankUnknownPicklists": [
+        "Type",
+        "Industry"
+      ]
+    },
+    {
+      "file": "02_Account_Building.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Commercial_Building_RPDemo",
+      "blankUnknownPicklists": [
+        "Type",
+        "Industry"
+      ]
+    },
+    {
+      "file": "03_Account_Tenant.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Commercial_Tenant_RPDemo",
+      "blankUnknownPicklists": [
+        "Type",
+        "Industry"
+      ]
+    },
+    {
+      "file": "04_Account_Building_Tenant.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Commercial_Building_RPDemo"
+    },
+    {
+      "file": "05_Contact.csv",
+      "object": "Contact",
+      "mode": "upsert"
+    },
+    {
+      "file": "06_AccountContactRelation.csv",
+      "object": "AccountContactRelation",
+      "mode": "replace",
+      "replaceWhere": "IsDirect = false AND Account.RPDemo_Key__c LIKE '{prefix}%'",
+      "blankUnknownPicklists": [
+        "Roles"
+      ]
+    },
+    {
+      "file": "07_Lead.csv",
+      "object": "Lead",
+      "mode": "upsert",
+      "blankUnknownPicklists": [
+        "LeadSource",
+        "Status",
+        "Rating"
+      ]
+    },
+    {
+      "file": "08_Product2.csv",
+      "object": "Product2",
+      "mode": "upsert",
+      "blankUnknownPicklists": [
+        "Family"
+      ]
+    },
+    {
+      "file": "09_PricebookEntry.csv",
+      "object": "PricebookEntry",
+      "mode": "upsert"
+    },
+    {
+      "file": "10_Opportunity.csv",
+      "object": "Opportunity",
+      "mode": "upsert",
+      "recordType": "Commercial_Project_RPDemo",
+      "blankUnknownPicklists": [
+        "Type",
+        "LeadSource"
+      ]
+    },
+    {
+      "file": "11_OpportunityLineItem.csv",
+      "object": "OpportunityLineItem",
+      "mode": "replace",
+      "replaceWhere": "Opportunity.RPDemo_Key__c LIKE '{prefix}%'"
+    },
+    {
+      "file": "12_Quote.csv",
+      "object": "Quote",
+      "mode": "upsert",
+      "blankUnknownPicklists": [
+        "Status"
+      ]
+    },
+    {
+      "file": "13_QuoteLineItem.csv",
+      "object": "QuoteLineItem",
+      "mode": "upsert"
+    },
+    {
+      "file": "14_OperatingHours.csv",
+      "object": "OperatingHours",
+      "mode": "upsert"
+    },
+    {
+      "file": "15_TimeSlot.csv",
+      "object": "TimeSlot",
+      "mode": "replace",
+      "replaceWhere": "OperatingHours.RPDemo_Key__c LIKE '{prefix}%'"
+    },
+    {
+      "file": "16_ServiceTerritory.csv",
+      "object": "ServiceTerritory",
+      "mode": "upsert"
+    },
+    {
+      "file": "17_WorkType.csv",
+      "object": "WorkType",
+      "mode": "upsert"
+    },
+    {
+      "file": "18_WorkStepTemplate.csv",
+      "object": "WorkStepTemplate",
+      "mode": "upsert"
+    },
+    {
+      "file": "19_WorkPlanTemplate.csv",
+      "object": "WorkPlanTemplate",
+      "mode": "upsert"
+    },
+    {
+      "file": "20_WorkPlanTemplateEntry.csv",
+      "object": "WorkPlanTemplateEntry",
+      "mode": "replace",
+      "replaceWhere": "WorkPlanTemplate.RPDemo_Key__c LIKE '{prefix}%'"
+    },
+    {
+      "file": "21_WorkPlanSelectionRule.csv",
+      "object": "WorkPlanSelectionRule",
+      "mode": "replace",
+      "replaceWhere": "WorkPlanTemplate.RPDemo_Key__c LIKE '{prefix}%'"
+    },
+    {
+      "file": "22_WorkOrder.csv",
+      "object": "WorkOrder",
+      "mode": "upsert"
+    },
+    {
+      "file": "23_WorkOrderLineItem.csv",
+      "object": "WorkOrderLineItem",
+      "mode": "replace",
+      "replaceWhere": "WorkOrder.RPDemo_Key__c LIKE '{prefix}%'"
+    },
+    {
+      "file": "24_ServiceAppointment.csv",
+      "object": "ServiceAppointment",
+      "mode": "upsert"
+    },
+    {
+      "file": "25_Task.csv",
+      "object": "Task",
+      "mode": "replace"
+    },
+    {
+      "file": "26_Event.csv",
+      "object": "Event",
+      "mode": "replace"
+    }
+  ],
+  "check": [
+    {
+      "label": "BluePeak (the hero project)",
+      "file": "10_Opportunity.csv",
+      "match": {
+        "Name": "BluePeak Advisors - Suite 1840 to 2320 Relocation"
+      },
+      "fields": [
+        "StageName",
+        "Building_RPDemo__c@Account",
+        "Crew_Size_RPDemo__c",
+        "Trucks_Required_RPDemo__c"
+      ]
+    }
+  ]
+}
