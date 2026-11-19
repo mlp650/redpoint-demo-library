@@ -1,0 +1,301 @@
+Id,Subject,Status,Priority,ActivityDate,TaskSubtype,WhatId,What.Name,What.Type,WhoId,Who.Name,Who.Type,Description,Owner.Name,CreatedDate,CompletedDateTime
+00Tg8000001JU7fEAG,Check In @ HTP Retail Station - La Crosse,Completed,Normal,,Task,001g800000E6hufAAB,HTP Retail Station - La Crosse,Account,,,,,RedPoint Admin,2026-05-04T20:16:49.000+0000,2026-05-04T22:01:40.000+0000
+00Tg8000001Je4PEAS,Check In @ HTP Retail Station - La Crosse,Completed,Normal,,Task,001g800000E6hufAAB,HTP Retail Station - La Crosse,Account,,,,,RedPoint Admin,2026-05-04T23:45:25.000+0000,2026-05-05T00:05:19.000+0000
+00Tg8000001Je61EAC,Call,Completed,Normal,2026-05-04,Call,001g800000E6hufAAB,HTP Retail Station - La Crosse,Account,,,,Test,RedPoint Admin,2026-05-04T23:46:20.000+0000,2026-05-04T23:46:20.000+0000
+00Tg8000001NzlOEAS,Send Quote,Not Started,Normal,2026-05-07,Task,,,,003g800000C5eqjAAB,Rose Gonzalez,Contact,,RedPoint Admin,2026-05-07T19:00:32.000+0000,
+00Tg8000001O0dVEAS,Email,Not Started,Normal,2026-05-07,Task,,,,003g800000C5er1AAB,Siddartha Nedaerk,Contact,,RedPoint Admin,2026-05-07T18:59:45.000+0000,
+00Tg8000001O1LmEAK,Call,Not Started,Normal,2026-05-07,Task,,,,003g800000C8gfuAAB,CONTACT TEST 2,Contact,,RedPoint Admin,2026-05-07T18:57:36.000+0000,
+00Tg8000001O1nBEAS,Send Quote,Not Started,Normal,2026-05-08,Task,,,,00Qg8000003VcTtEAK,Bertha Boxer,Lead,,RedPoint Admin,2026-05-07T19:01:43.000+0000,
+00Tg8000001O1onEAC,Send Quote,Not Started,Normal,2026-05-08,Task,,,,00Qg8000003VcTuEAK,Phyllis Cotton,Lead,,RedPoint Admin,2026-05-07T19:01:54.000+0000,
+00Tg8000001O1s1EAC,Send Quote,Not Started,Normal,2026-05-11,Task,,,,00Qg8000003VcTvEAK,Jeff Glimpse,Lead,,RedPoint Admin,2026-05-07T19:02:05.000+0000,
+00Tg8000001O1tdEAC,Send Quote,Not Started,Normal,2026-05-12,Task,,,,00Qg8000003VcTwEAK,Mike Braund,Lead,,RedPoint Admin,2026-05-07T19:02:19.000+0000,
+00Tg8000001O1wrEAC,Send Quote,Not Started,Normal,2026-05-13,Task,,,,00Qg8000003VcTzEAK,Violet Maccleod,Lead,,RedPoint Admin,2026-05-07T19:02:33.000+0000,
+00Tg8000001O1yTEAS,Send Quote,Not Started,Normal,2026-05-13,Task,,,,00Qg8000003VcU4EAK,Kristen Akin,Lead,,RedPoint Admin,2026-05-07T19:02:46.000+0000,
+00Tg8000001OHQXEA4,Call,Completed,Normal,2026-05-07,Call,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,Test,RedPoint Admin,2026-05-08T01:09:12.000+0000,2026-05-08T01:09:12.000+0000
+00Tg8000001OHS9EAO,Call,Completed,Normal,2026-05-07,Call,001g800000F67hkAAB,Demo Account 28 - Fort McCoy,Account,,,,tetst,RedPoint Admin,2026-05-08T01:09:43.000+0000,2026-05-08T01:09:43.000+0000
+00Tg8000001OHTlEAO,Call,Completed,Normal,2026-05-07,Call,001g800000F67hjAAB,Demo Account 27 - Fort McCoy,Account,,,,test,RedPoint Admin,2026-05-08T01:09:53.000+0000,2026-05-08T01:09:53.000+0000
+00Tg8000001OHVNEA4,Call,Completed,Normal,2026-05-07,Call,001g800000F67hYAAR,Demo Account 16 - West Salem,Account,,,,test,RedPoint Admin,2026-05-08T01:10:34.000+0000,2026-05-08T01:10:34.000+0000
+00Tg8000001OHWzEAO,Call,Completed,Normal,2026-05-07,Call,001g800000F67hTAAR,Demo Account 11 - Holmen,Account,,,,test,RedPoint Admin,2026-05-08T01:10:54.000+0000,2026-05-08T01:10:54.000+0000
+00Tg8000001OHYbEAO,Call,Completed,Normal,2026-05-07,Call,001g800000F67hUAAR,Demo Account 12 - Holmen,Account,,,,test,RedPoint Admin,2026-05-08T01:12:31.000+0000,2026-05-08T01:12:31.000+0000
+00Tg8000001OHaDEAW,Call,Completed,Normal,2026-05-07,Call,001g800000F67hSAAR,Demo Account 10 - New Amsterdam,Account,,,,tset,RedPoint Admin,2026-05-08T01:12:42.000+0000,2026-05-08T01:12:42.000+0000
+00Tg8000001OHbpEAG,Call,Completed,Normal,2026-05-07,Call,001g800000F67hVAAR,Demo Account 13 - Holmen,Account,,,,test,RedPoint Admin,2026-05-08T01:13:11.000+0000,2026-05-08T01:13:11.000+0000
+00Tg8000001OHdREAW,Call,Completed,Normal,2026-05-07,Call,001g800000F67hNAAR,Demo Account 05 - French Island,Account,,,,test,RedPoint Admin,2026-05-08T01:13:26.000+0000,2026-05-08T01:13:26.000+0000
+00Tg8000001OHf3EAG,Call,Completed,Normal,2026-05-07,Call,001g800000F67hOAAR,Demo Account 06 - French Island,Account,,,,tset,RedPoint Admin,2026-05-08T01:13:36.000+0000,2026-05-08T01:13:36.000+0000
+00Tg8000001OHiHEAW,Call,Completed,Normal,2026-05-07,Call,001g800000F67hQAAR,Demo Account 08 - Midway,Account,,,,test,RedPoint Admin,2026-05-08T01:14:08.000+0000,2026-05-08T01:14:08.000+0000
+00Tg8000001OHojEAG,Call,Completed,Normal,2026-05-07,Call,001g800000F67hgAAB,Demo Account 24 - Sparta,Account,,,,test,RedPoint Admin,2026-05-08T01:15:36.000+0000,2026-05-08T01:15:36.000+0000
+00Tg8000001OHqLEAW,Call,Completed,Normal,2026-05-07,Call,001g800000F67heAAB,Demo Account 22 - Sparta,Account,,,,test,RedPoint Admin,2026-05-08T01:15:45.000+0000,2026-05-08T01:15:45.000+0000
+00Tg8000001OHrxEAG,Call,Completed,Normal,2026-05-07,Call,001g800000F67hbAAB,Demo Account 19 - Bangor,Account,,,,teste,RedPoint Admin,2026-05-08T01:16:12.000+0000,2026-05-08T01:16:12.000+0000
+00Tg8000001POD3EAO,Check In @ Demo Account 10 - New Amsterdam - Retail Fuel Program,Completed,Normal,,Task,006g8000002TAnmAAG,Demo Account 10 - New Amsterdam - Retail Fuel Program,Opportunity,,,,,RedPoint Admin,2026-05-08T16:25:09.000+0000,2026-05-12T18:36:09.000+0000
+00Tg8000001POszEAG,Check In @ Demo Account 30 - Tomah,Completed,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,RedPoint Admin,2026-05-08T16:41:46.000+0000,2026-05-08T18:41:17.000+0000
+00Tg8000001POwDEAW,Check In @ Demo Account 28 - Fort McCoy,Completed,Normal,,Task,001g800000F67hkAAB,Demo Account 28 - Fort McCoy,Account,,,,,RedPoint Admin,2026-05-08T16:42:03.000+0000,2026-05-08T19:13:32.000+0000
+00Tg8000001PVRREA4,Check In @ Demo Account 25 - Angelo - Retail Fuel Program,Not Started,Normal,,Task,006g8000002TAo1AAG,Demo Account 25 - Angelo - Retail Fuel Program,Opportunity,,,,,RedPoint Admin,2026-05-08T18:09:42.000+0000,
+00Tg8000001PZRpEAO,Check In @ Demo Account 30 - Tomah,Completed,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,RedPoint Admin,2026-05-08T18:50:01.000+0000,2026-05-08T19:07:18.000+0000
+00Tg8000001PZrdEAG,Check In @ Demo Account 30 - Tomah,Completed,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,RedPoint Admin,2026-05-08T19:00:18.000+0000,2026-05-08T19:07:04.000+0000
+00Tg8000001PaAzEAK,Check In @ Demo Account 30 - Tomah,Completed,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,RedPoint Admin,2026-05-08T19:07:30.000+0000,2026-05-08T19:13:37.000+0000
+00Tg8000001PaULEA0,Check In @ Demo Account 30 - Tomah,Completed,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,RedPoint Admin,2026-05-08T19:14:45.000+0000,2026-05-08T19:15:35.000+0000
+00Tg8000001PaVxEAK,Check In @ Demo Account 30 - Tomah,Completed,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,Dalton Heckel,2026-05-08T19:16:28.000+0000,2026-05-12T18:34:07.000+0000
+00Tg8000001PzJ3EAK,Check In @ Demo Account 27 - Fort McCoy,Completed,Normal,,Task,001g800000F67hjAAB,Demo Account 27 - Fort McCoy,Account,,,,,RedPoint Admin,2026-05-08T23:05:42.000+0000,2026-05-08T23:05:54.000+0000
+00Tg8000001PzKfEAK,Check In @ Demo Account 30 - Tomah,Completed,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,RedPoint Admin,2026-05-08T23:05:50.000+0000,2026-05-08T23:05:58.000+0000
+00Tg8000001PzNtEAK,Check In @ Demo Account 16 - West Salem,Completed,Normal,,Task,001g800000F67hYAAR,Demo Account 16 - West Salem,Account,,,,,RedPoint Admin,2026-05-08T23:06:01.000+0000,2026-05-08T23:06:05.000+0000
+00Tg8000001PzPVEA0,Check In @ Demo Account 19 - Bangor,Completed,Normal,,Task,001g800000F67hbAAB,Demo Account 19 - Bangor,Account,,,,,RedPoint Admin,2026-05-08T23:06:10.000+0000,2026-05-08T23:06:13.000+0000
+00Tg8000001PzyzEAC,Check In @ HTP Retail Station - La Crosse,Completed,Normal,,Task,001g800000E6hufAAB,HTP Retail Station - La Crosse,Account,,,,,Dalton Heckel,2026-05-08T23:12:27.000+0000,2026-05-08T23:12:31.000+0000
+00Tg8000001Q00bEAC,Check In @ Demo Account 16 - West Salem,Completed,Normal,,Task,001g800000F67hYAAR,Demo Account 16 - West Salem,Account,,,,,Dalton Heckel,2026-05-08T23:12:47.000+0000,2026-05-08T23:12:51.000+0000
+00Tg8000001Q02DEAS,Check In @ Demo Account 19 - Bangor,Completed,Normal,,Task,001g800000F67hbAAB,Demo Account 19 - Bangor,Account,,,,,Dalton Heckel,2026-05-08T23:12:57.000+0000,2026-05-08T23:13:01.000+0000
+00Tg8000001Q05REAS,Check In @ Demo Account 11 - Holmen,Completed,Normal,,Task,001g800000F67hTAAR,Demo Account 11 - Holmen,Account,,,,,Dalton Heckel,2026-05-08T23:13:06.000+0000,2026-05-08T23:13:10.000+0000
+00Tg8000001Q073EAC,Check In @ Demo Account 28 - Fort McCoy,Completed,Normal,,Task,001g800000F67hkAAB,Demo Account 28 - Fort McCoy,Account,,,,,Dalton Heckel,2026-05-08T23:13:16.000+0000,2026-05-08T23:13:20.000+0000
+00Tg8000001Q08fEAC,Check In @ Demo Account 22 - Sparta,Completed,Normal,,Task,001g800000F67heAAB,Demo Account 22 - Sparta,Account,,,,,Dalton Heckel,2026-05-08T23:13:26.000+0000,2026-05-08T23:13:29.000+0000
+00Tg8000001Q0jlEAC,Check In @ Demo Account 30 - Tomah,Not Started,Normal,,Task,001g800000F67hmAAB,Demo Account 30 - Tomah,Account,,,,,RedPoint Admin,2026-05-08T23:29:39.000+0000,
+00Tg8000001UiK5EAK,Check In @ Demo Account 09 - New Amsterdam - Retail Fuel Program,Completed,Normal,,Task,006g8000002TAnlAAG,Demo Account 09 - New Amsterdam - Retail Fuel Program,Opportunity,,,,,RedPoint Admin,2026-05-12T18:36:13.000+0000,2026-05-12T18:36:18.000+0000
+00Tg8000001UkHlEAK,Call,Not Started,Normal,2026-05-12,Task,,,,00Qg8000003tfXAEAY,Nicole Simmons,Lead,,RedPoint Admin,2026-05-12T18:24:36.000+0000,
+00Tg8000001UkMbEAK,Email,Not Started,Normal,2026-05-12,Task,,,,00Qg8000003tfX8EAI,Rachel Foster,Lead,,RedPoint Admin,2026-05-12T18:24:48.000+0000,
+00Tg8000001UkODEA0,Email,Not Started,Normal,2026-05-12,Task,,,,00Qg8000003tfX5EAI,Chris Morgan,Lead,,RedPoint Admin,2026-05-12T18:24:59.000+0000,
+00Tg8000001Ul0vEAC,Check In @ Stephanie Parker,Completed,Normal,,Task,,,,00Qg8000003r1VqEAI,Stephanie Parker,Lead,,Dalton Heckel,2026-05-12T18:34:13.000+0000,2026-05-12T18:34:18.000+0000
+00Tg8000001Ul2XEAS,Check In @ Brian Nelson,Completed,Normal,,Task,,,,00Qg8000003tfXBEAY,Brian Nelson,Lead,,Dalton Heckel,2026-05-12T18:34:23.000+0000,2026-05-12T18:34:27.000+0000
+00Tg8000001Ul49EAC,Check In @ Demo Account 27 - Fort McCoy,Completed,Normal,,Task,001g800000F67hjAAB,Demo Account 27 - Fort McCoy,Account,,,,,Dalton Heckel,2026-05-12T18:34:32.000+0000,2026-05-12T18:34:37.000+0000
+00Tg8000001Ul5lEAC,Check In @ Demo Account 29 - Leon,Completed,Normal,,Task,001g800000F67hlAAB,Demo Account 29 - Leon,Account,,,,,Dalton Heckel,2026-05-12T18:34:42.000+0000,2026-05-12T18:34:47.000+0000
+00Tg8000001Ul7NEAS,Check In @ Demo Account 25 - Angelo - Retail Fuel Program,Completed,Normal,,Task,006g8000002TAo1AAG,Demo Account 25 - Angelo - Retail Fuel Program,Opportunity,,,,,Dalton Heckel,2026-05-12T18:34:53.000+0000,2026-05-12T18:34:57.000+0000
+00Tg8000001Ul8zEAC,Check In @ Nicole Simmons,Completed,Normal,,Task,,,,00Qg8000003r1VoEAI,Nicole Simmons,Lead,,Dalton Heckel,2026-05-12T18:35:03.000+0000,2026-05-12T18:35:08.000+0000
+00Tg8000001UlFREA0,Check In @ Demo Account 13 - Holmen - Retail Fuel Program,Completed,Normal,,Task,006g8000002TAnpAAG,Demo Account 13 - Holmen - Retail Fuel Program,Opportunity,,,,,RedPoint Admin,2026-05-12T18:36:21.000+0000,2026-05-12T18:36:26.000+0000
+00Tg8000001UlIfEAK,Check In @ Amanda Reed,Completed,Normal,,Task,,,,00Qg8000003r1VkEAI,Amanda Reed,Lead,,RedPoint Admin,2026-05-12T18:36:30.000+0000,2026-05-12T18:36:34.000+0000
+00Tg8000001UlKHEA0,Check In @ Daniel Cooper,Completed,Normal,,Task,,,,00Qg8000003tfX7EAI,Daniel Cooper,Lead,,RedPoint Admin,2026-05-12T18:36:38.000+0000,2026-05-12T18:36:44.000+0000
+00Tg8000001UlQjEAK,Check In @ HTP Retail Station - La Crosse,Completed,Normal,,Task,001g800000E6hufAAB,HTP Retail Station - La Crosse,Account,,,,,RedPoint Admin,2026-05-12T18:39:41.000+0000,2026-05-12T18:39:45.000+0000
+00Tg8000002wSyrEAE,Check-in call,Completed,Normal,2026-06-24,Task,001g800000UVG5kAAH,Halston & Reed LLP,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSysEAE,Check-in call,Completed,Normal,2026-07-02,Task,001g800000UVG5lAAH,Verity Financial Group,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSytEAE,Check-in call,Completed,Normal,2026-06-30,Task,001g800000UVG5mAAH,Kestrel Data Systems,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSyuEAE,Check-in call,Completed,Normal,2026-07-06,Task,001g800000UVG5nAAH,Marlowe & Finch Architects,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSyvEAE,Check-in call,Completed,Normal,2026-06-18,Task,001g800000UVG5oAAH,Ironvale Insurance Services,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSywEAE,Check-in call,Completed,Normal,2026-07-01,Task,001g800000UVG5pAAH,Corrigan Energy Partners,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSyxEAE,Check-in call,Completed,Normal,2026-06-26,Task,001g800000UVG5qAAH,Beacon Hill Wealth Management,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSyyEAE,Check-in call,Completed,Normal,2026-07-03,Task,001g800000UVG5rAAH,Tanager Media Group,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSyzEAE,Check-in call,Completed,Normal,2026-02-18,Task,001g800000UVG5sAAH,Redbud Title Co,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz0EAE,Check-in call,Completed,Normal,2026-06-29,Task,001g800000UVG5tAAH,Solara Health Administrators,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz1EAE,Check-in call,Completed,Normal,2026-07-05,Task,001g800000UVG5uAAH,Northfield Robotics,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz2EAE,Check-in call,Completed,Normal,2026-02-26,Task,001g800000UVG5vAAH,Pinebrook Staffing,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz3EAE,Check-in call,Completed,Normal,2026-03-05,Task,001g800000UVG5wAAH,Whitmore Legal Group,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz4EAE,Site walk - dock & freight access,Completed,Normal,2026-05-04,Task,001g800000T9Ce4AAF,Comerica Bank Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz5EAE,Property assessment - elevator specs,Completed,Normal,2026-05-13,Task,001g800000T8sH4AAJ,Trammell Crow Center,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz6EAE,COI renewal follow-up,Completed,Normal,2026-05-22,Task,001g800000US95VAAT,Burnett Plaza,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz7EAE,Building management intro call,Completed,Normal,2026-06-02,Task,001g800000US95WAAT,Williams Square Central Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz8EAE,Site walk - dock & freight access,Completed,Normal,2026-06-09,Task,001g800000UNbKAAA1,The Crescent,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSz9EAE,Property assessment - elevator specs,Completed,Normal,2026-06-16,Task,001g800000UNbKBAA1,Fountain Place,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzAEAU,COI renewal follow-up,Completed,Normal,2026-06-23,Task,001g800000UNbKCAA1,Galleria Tower II,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzBEAU,Building management intro call,Completed,Normal,2026-06-27,Task,001g800000UNbKDAA1,Granite Park Plaza,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzCEAU,Site walk - dock & freight access,Completed,Normal,2026-07-01,Task,001g800000UNbKEAA1,CityLine Commons,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzDEAU,Property assessment - elevator specs,Completed,Normal,2026-07-06,Task,001g800000UNbKFAA1,Commerce Street Centre,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzEEAU,COI renewal follow-up,Completed,Normal,2026-05-04,Task,001g800000UNbKGAA1,Colonnade West,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzFEAU,Building management intro call,Completed,Normal,2026-05-13,Task,001g800000UNbKHAA1,Ross Avenue Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzGEAU,Site walk - dock & freight access,Completed,Normal,2026-05-22,Task,001g800000UNbKIAA1,Elm Place,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzHEAU,Property assessment - elevator specs,Completed,Normal,2026-06-02,Task,001g800000UNbKJAA1,McKinney Centre,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzIEAU,COI renewal follow-up,Completed,Normal,2026-06-09,Task,001g800000UNbKKAA1,Uptown Exchange,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzJEAU,Building management intro call,Completed,Normal,2026-06-16,Task,001g800000UNbKLAA1,Preston Center Pavilion,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzKEAU,Site walk - dock & freight access,Completed,Normal,2026-06-23,Task,001g800000UNbKMAA1,Turtle Creek Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzLEAU,Property assessment - elevator specs,Completed,Normal,2026-06-27,Task,001g800000UNbKNAA1,Mockingbird Station Offices,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzMEAU,COI renewal follow-up,Completed,Normal,2026-07-01,Task,001g800000UNbKOAA1,Central Forest Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzNEAU,Building management intro call,Completed,Normal,2026-07-06,Task,001g800000UNbKPAA1,Lincoln Park Place,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzOEAU,Site walk - dock & freight access,Completed,Normal,2026-05-04,Task,001g800000UNbKQAA1,Legacy Circle Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzPEAU,Property assessment - elevator specs,Completed,Normal,2026-05-13,Task,001g800000UNbKRAA1,Frisco Station One,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzQEAU,COI renewal follow-up,Completed,Normal,2026-05-22,Task,001g800000UNbKSAA1,Hall Office Park Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzREAU,Building management intro call,Completed,Normal,2026-06-02,Task,001g800000UNbKTAA1,Las Colinas Gateway,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzSEAU,Site walk - dock & freight access,Completed,Normal,2026-06-09,Task,001g800000UNbKUAA1,Royal Tech Commons,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzTEAU,Property assessment - elevator specs,Completed,Normal,2026-06-16,Task,001g800000UNbKVAA1,DFW Freeport Centre,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzUEAU,COI renewal follow-up,Completed,Normal,2026-06-23,Task,001g800000UNbKWAA1,Sundance Plaza,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzVEAU,Building management intro call,Completed,Normal,2026-06-27,Task,001g800000UNbKXAA1,Camp Bowie Office Park,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzWEAU,Site walk - dock & freight access,Completed,Normal,2026-07-01,Task,001g800000UNbKYAA1,Arlington Downs Tower,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzXEAU,Portfolio review call,Completed,Normal,2026-06-11,Task,001g800000UOUJpAAP,Meridian Property Group,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzYEAU,Portfolio review call,Completed,Normal,2026-06-19,Task,001g800000UOUJqAAP,Stonebridge Management Co,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzZEAU,Portfolio review call,Completed,Normal,2026-06-25,Task,001g800000UOUJrAAP,Vantage Realty Services,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzaEAE,Portfolio review call,Completed,Normal,2026-07-02,Task,001g800000UOUJsAAP,Ironwood Property Management,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzbEAE,Portfolio review call,Completed,Normal,2026-06-11,Task,001g800000UOUJtAAP,BlueSky Building Services,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzcEAE,Portfolio review call,Completed,Normal,2026-06-19,Task,001g800000UOUJuAAP,Crescent Ridge Management,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzdEAE,Portfolio review call,Completed,Normal,2026-06-25,Task,001g800000UOUJvAAP,Lakeview Property Partners,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzeEAE,Portfolio review call,Completed,Normal,2026-07-02,Task,001g800000UOUJwAAP,Summit Commercial Management,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzfEAE,Portfolio review call,Completed,Normal,2026-06-11,Task,001g800000UOUJxAAP,Alamo Capital Holdings,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzgEAE,Portfolio review call,Completed,Normal,2026-06-19,Task,001g800000UOUJyAAP,Trinity Ridge Equity,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzhEAE,Portfolio review call,Completed,Normal,2026-06-25,Task,001g800000UOUJzAAP,Palomar Real Estate Partners,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSziEAE,Portfolio review call,Completed,Normal,2026-07-02,Task,001g800000UOUK0AAP,Redstone Asset Group,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzjEAE,Portfolio review call,Completed,Normal,2026-06-11,Task,001g800000UOUK1AAP,Caprock Investments,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzkEAE,Portfolio review call,Completed,Normal,2026-06-19,Task,001g800000UOUK2AAP,Longhorn Property Trust,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzlEAE,Portfolio review call,Completed,Normal,2026-06-25,Task,001g800000UOUK3AAP,Silverado Holdings,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wSzmEAE,Portfolio review call,Completed,Normal,2026-07-02,Task,001g800000UOUK4AAP,Pecan Grove Capital,Account,,,,,RedPoint Admin,2026-07-13T02:55:29.000+0000,2026-07-13T02:55:29.000+0000
+00Tg8000002wUMLEA2,Confirm crew assignments,Completed,High,2026-06-10,Task,006g80000057DiPAAU,Kestrel - Floor 36 Reconfiguration,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMMEA2,Confirm dock windows with building,Completed,High,2026-06-18,Task,006g80000057DiQAAU,Corrigan - Suite 800 Expansion Install,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMNEA2,Schedule white-glove install,Completed,Normal,2026-06-25,Task,006g80000057DiRAAU,Beacon Hill - Executive Suite Refresh,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMOEA2,Stage panels at warehouse,Completed,Normal,2026-06-30,Task,006g80000057DiSAAU,Solara - 9th Floor Cubicle Reconfig,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMPEA2,Receive lab bench shipment,In Progress,High,2026-07-13,Task,006g80000057DiTAAU,Northfield - Lab Furniture Install,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,
+00Tg8000002wUMQEA2,Initial discovery call,Completed,Normal,2026-07-06,Task,006g80000057DiUAAU,Verity - Suite 2200 to 2600 Relocation,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMREA2,Present quote v2 to facilities,Not Started,High,2026-07-16,Task,006g80000057DiUAAU,Verity - Suite 2200 to 2600 Relocation,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,
+00Tg8000002wUMSEA2,Initial discovery call,Completed,Normal,2026-07-02,Task,006g80000057DiVAAU,Tanager - Fountain Place Exit Move,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMTEA2,Site walk with PM - confirm scope,Not Started,High,2026-07-14,Task,006g80000057DiVAAU,Tanager - Fountain Place Exit Move,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,
+00Tg8000002wUMUEA2,Qualify timeline vs lease expiration,Not Started,Normal,2026-07-17,Task,006g80000057DiWAAU,Ironvale - Downsize to Suite 900,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,
+00Tg8000002wUMVEA2,Initial discovery call,Completed,Normal,2026-06-29,Task,006g80000057DiXAAU,Halston & Reed - File Room Buildout,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMWEA2,Send proposal for shelving install,Not Started,Normal,2026-07-15,Task,006g80000057DiXAAU,Halston & Reed - File Room Buildout,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,
+00Tg8000002wUMXEA2,Final pricing review with principal,Not Started,High,2026-07-13,Task,006g80000057DiYAAU,Marlowe & Finch - Studio Reconfiguration,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,
+00Tg8000002wUMYEA2,Initial discovery call,Completed,Normal,2026-07-07,Task,006g80000057DiZAAU,Solara - Records Storage Move,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wUMZEA2,Log loss reason - self-perform,Completed,Low,2026-06-05,Task,006g80000057DiaAAE,Tanager - Storage Overflow Move,Opportunity,,,,,RedPoint Admin,2026-07-13T02:57:10.000+0000,2026-07-13T02:57:09.000+0000
+00Tg8000002wWrCEAU,Logged call - project coordination,Completed,Normal,2026-06-20,Task,,,,003g800000PgfI5AAJ,Elaine Marsh,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrDEAU,Logged call - project coordination,Completed,Normal,2026-06-26,Task,,,,003g800000PgfI6AAJ,Robert Kessler,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrEEAU,Logged call - project coordination,Completed,Normal,2026-07-01,Task,,,,003g800000PgfI7AAJ,Dana Whitcomb,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrFEAU,Logged call - project coordination,Completed,Normal,2026-07-06,Task,,,,003g800000PgfI8AAJ,Miguel Santana,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrGEAU,Logged call - project coordination,Completed,Normal,2026-06-20,Task,,,,003g800000PgfI9AAJ,Iris Chen,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrHEAU,Logged call - project coordination,Completed,Normal,2026-06-26,Task,,,,003g800000PgfIAAAZ,Paul Gerrity,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrIEAU,Logged call - project coordination,Completed,Normal,2026-07-01,Task,,,,003g800000PgfIBAAZ,Sheila Dunmore,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrJEAU,Logged call - project coordination,Completed,Normal,2026-07-06,Task,,,,003g800000PgfICAAZ,Wade Corrigan,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrKEAU,Logged call - project coordination,Completed,Normal,2026-06-20,Task,,,,003g800000PgfIDAAZ,Felicia Vaughn,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrLEAU,Logged call - project coordination,Completed,Normal,2026-06-26,Task,,,,003g800000PgfIEAAZ,Grant Ellsworth,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrMEAU,Logged call - project coordination,Completed,Normal,2026-07-01,Task,,,,003g800000PgfIFAAZ,Nadia Brooks,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrNEAU,Logged call - project coordination,Completed,Normal,2026-02-18,Task,,,,003g800000PgfIGAAZ,Tom Ridley,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrOEAU,Logged call - project coordination,Completed,Normal,2026-06-20,Task,,,,003g800000PgfIHAAZ,Angela Osei,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrPEAU,Logged call - project coordination,Completed,Normal,2026-06-26,Task,,,,003g800000PgfIIAAZ,Devin Marsh,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrQEAU,Logged call - project coordination,Completed,Normal,2026-02-26,Task,,,,003g800000PgfIJAAZ,Carrie Lund,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrREAU,Logged call - project coordination,Completed,Normal,2026-03-05,Task,,,,003g800000PgfIKAAZ,Stephen Whitmore,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrSEAU,Logged call - portfolio check-in,Completed,Normal,2026-06-20,Task,,,,003g800000PdSxJAAV,Renata Vogel,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrTEAU,Logged call - portfolio check-in,Completed,Normal,2026-06-26,Task,,,,003g800000PdSxKAAV,Curtis Alvarado,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrUEAU,Logged call - portfolio check-in,Completed,Normal,2026-07-01,Task,,,,003g800000PdSxLAAV,Dionne Carver,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrVEAU,Logged call - portfolio check-in,Completed,Normal,2026-07-06,Task,,,,003g800000PdSxMAAV,Emil Novak,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrWEAU,Logged call - portfolio check-in,Completed,Normal,2026-06-20,Task,,,,003g800000PdSxNAAV,Tasha Reddick,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrXEAU,Logged call - portfolio check-in,Completed,Normal,2026-06-26,Task,,,,003g800000PdSxOAAV,Julian Ferrer,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrYEAU,Logged call - portfolio check-in,Completed,Normal,2026-07-01,Task,,,,003g800000PdSxPAAV,Opal Mercer,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrZEAU,Logged call - portfolio check-in,Completed,Normal,2026-07-06,Task,,,,003g800000PdSxQAAV,Reid Halloran,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWraEAE,Logged call - portfolio check-in,Completed,Normal,2026-06-20,Task,,,,003g800000PdSxRAAV,Saul Bergeron,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrbEAE,Logged call - portfolio check-in,Completed,Normal,2026-06-26,Task,,,,003g800000PdSxSAAV,Ingrid Falk,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrcEAE,Logged call - portfolio check-in,Completed,Normal,2026-07-01,Task,,,,003g800000PdSxTAAV,Dmitri Kessler,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrdEAE,Logged call - portfolio check-in,Completed,Normal,2026-07-06,Task,,,,003g800000PdSxUAAV,Yvette Toussaint,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWreEAE,Logged call - portfolio check-in,Completed,Normal,2026-06-20,Task,,,,003g800000PdSxVAAV,Harlan Pryce,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrfEAE,Logged call - portfolio check-in,Completed,Normal,2026-06-26,Task,,,,003g800000PdSxWAAV,Celeste Marchetti,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrgEAE,Logged call - portfolio check-in,Completed,Normal,2026-07-01,Task,,,,003g800000PdSxXAAV,Boone Whitaker,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wWrhEAE,Logged call - portfolio check-in,Completed,Normal,2026-07-06,Task,,,,003g800000PdSxYAAV,Priscilla Ondo,Contact,,RedPoint Admin,2026-07-13T03:02:58.000+0000,2026-07-13T03:02:58.000+0000
+00Tg8000002wYPxEAM,Intro call,Not Started,High,2026-07-13,Task,,,,00Qg80000080swfEAA,Patricia Holloway,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYPyEAM,Intro call,Not Started,High,2026-07-14,Task,,,,00Qg80000081AQXEA2,Derek Sandoval,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYPzEAM,Intro call,Not Started,Normal,2026-07-15,Task,,,,00Qg80000080tRJEAY,Janet Whitfield,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQ0EAM,Intro call - discussed portfolio needs,Completed,Normal,2026-06-20,Task,,,,00Qg80000081B01EAE,Omar Reyes,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQ1EAM,Intro call,Not Started,Normal,2026-07-16,Task,,,,00Qg8000008Ru3nEAC,Lisa Chennault,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQ2EAM,Intro call - discussed portfolio needs,Completed,Normal,2026-06-24,Task,,,,00Qg80000080tpVEAQ,Victor Nguyen,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQ3EAM,Intro call,Not Started,Normal,2026-07-17,Task,,,,00Qg8000008Ru3oEAC,Amanda Brooks,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQ4EAM,Intro call,Not Started,Normal,2026-07-20,Task,,,,00Qg80000081BHlEAM,Frank Delacroix,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQ5EAM,Intro call - discussed portfolio needs,Completed,Normal,2026-06-27,Task,,,,00Qg80000081BKzEAM,Monica Esparza,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQ6EAM,Intro call,Not Started,Normal,2026-07-21,Task,,,,00Qg80000081BeLEAU,Colin McAdams,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQ7EAM,Intro call,Not Started,High,2026-07-22,Task,,,,00Qg8000008Ru3pEAC,Russell Okonkwo,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQ8EAM,Intro call,Not Started,High,2026-07-23,Task,,,,00Qg8000008Ru3qEAC,Bethany Kroll,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQ9EAM,Intro call,Not Started,Normal,2026-07-24,Task,,,,00Qg8000008Ru3rEAC,Diane Pruett,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQAEA2,Intro call,Not Started,Normal,2026-07-13,Task,,,,00Qg8000008Ru3sEAC,Alonzo Vick,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQBEA2,Intro call - discussed portfolio needs,Completed,Normal,2026-07-01,Task,,,,00Qg8000008Ru3tEAC,Harriet Osgood,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQCEA2,Intro call,Not Started,Normal,2026-07-14,Task,,,,00Qg8000008Ru3uEAC,Terrence Lau,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQDEA2,Intro call,Not Started,High,2026-07-15,Task,,,,00Qg8000008Ru3vEAC,Simone Barrios,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQEEA2,Intro call,Not Started,Normal,2026-07-16,Task,,,,00Qg8000008Ru3wEAC,Gideon Falk,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQFEA2,Intro call,Not Started,Normal,2026-07-17,Task,,,,00Qg8000008Ru3xEAC,Wanda Cho,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQGEA2,Intro call - discussed portfolio needs,Completed,Normal,2026-07-03,Task,,,,00Qg8000008Ru3yEAC,Percy Ashford,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQHEA2,Intro call,Not Started,Normal,2026-07-20,Task,,,,00Qg8000008Ru3zEAC,Lorna Villareal,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQIEA2,Intro call,Not Started,Normal,2026-07-21,Task,,,,00Qg8000008Ru40EAC,Stefan Draper,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQJEA2,Intro call,Not Started,Normal,2026-07-22,Task,,,,00Qg8000008Ru41EAC,Imani Weathers,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQKEA2,Intro call,Not Started,High,2026-07-23,Task,,,,00Qg8000008Ru42EAC,Basil Trent,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQLEA2,Intro call - discussed portfolio needs,Completed,Normal,2026-07-07,Task,,,,00Qg8000008Ru43EAC,Colleen Marsh,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQMEA2,Intro call,Not Started,Normal,2026-07-24,Task,,,,00Qg8000008Ru44EAC,Rodney Iverson,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQNEA2,Intro call,Not Started,Normal,2026-07-13,Task,,,,00Qg8000008Ru45EAC,Patrice Nolan,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQOEA2,Intro call,Not Started,Normal,2026-07-14,Task,,,,00Qg8000008Ru46EAC,Emory Sikes,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQPEA2,Intro call,Not Started,Normal,2026-07-15,Task,,,,00Qg8000008Ru47EAC,Gwen Talbot,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQQEA2,Intro call - discussed portfolio needs,Completed,Normal,2026-06-20,Task,,,,00Qg8000008Ru48EAC,Hollis Vance,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQREA2,Intro call,Not Started,High,2026-07-16,Task,,,,00Qg8000008Ru49EAC,Rosa Delgadillo,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQSEA2,Intro call,Not Started,Normal,2026-07-17,Task,,,,00Qg8000008Ru4AEAS,Clint Yarbrough,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQTEA2,Intro call,Not Started,Normal,2026-07-20,Task,,,,00Qg8000008Ru4BEAS,June Okafor,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQUEA2,Intro call,Not Started,Normal,2026-07-21,Task,,,,00Qg8000008Ru4CEAS,Warren Pham,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQVEA2,Intro call - discussed portfolio needs,Completed,Normal,2026-06-24,Task,,,,00Qg8000008Ru4DEAS,Tilly Grosvenor,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQWEA2,Intro call,Not Started,Normal,2026-07-22,Task,,,,00Qg8000008Ru4EEAS,Nestor Aldana,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQXEA2,Intro call,Not Started,Normal,2026-07-23,Task,,,,00Qg8000008Ru4FEAS,Blair Hutchins,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQYEA2,Intro call,Not Started,High,2026-07-24,Task,,,,00Qg8000008Ru4GEAS,Silas Monroe,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQZEA2,Intro call,Not Started,Normal,2026-07-13,Task,,,,00Qg8000008Ru4HEAS,Petra Vollmer,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQaEAM,Intro call - discussed portfolio needs,Completed,Normal,2026-06-27,Task,,,,00Qg8000008Ru4IEAS,Dean Castellano,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQbEAM,Intro call,Not Started,Normal,2026-07-14,Task,,,,00Qg8000008Ru4JEAS,Ophelia Reyes,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQcEAM,Intro call,Not Started,Normal,2026-07-15,Task,,,,00Qg8000008Ru4KEAS,Truman Ellery,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQdEAM,Intro call,Not Started,Normal,2026-07-16,Task,,,,00Qg8000008Ru4LEAS,Kendra Bowie,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQeEAM,Intro call,Not Started,Normal,2026-07-17,Task,,,,00Qg8000008Ru4MEAS,Forrest Naylor,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQfEAM,Intro call - discussed portfolio needs,Completed,High,2026-07-01,Task,,,,00Qg8000008Ru4NEAS,Ada Lindqvist,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002wYQgEAM,Intro call,Not Started,Normal,2026-07-20,Task,,,,00Qg8000008Ru4OEAS,Emmett Rourke,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQhEAM,Intro call,Not Started,Normal,2026-07-21,Task,,,,00Qg8000008Ru4PEAS,Sylvia Trang,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQiEAM,Intro call,Not Started,Normal,2026-07-22,Task,,,,00Qg8000008Ru4QEAS,Oscar Whitfield,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQjEAM,Intro call,Not Started,Normal,2026-07-23,Task,,,,00Qg8000008Ru4REAS,Noelle Ferris,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,
+00Tg8000002wYQkEAM,Intro call - discussed portfolio needs,Completed,Normal,2026-07-03,Task,,,,00Qg8000008Ru4SEAS,Hank Osei,Lead,,RedPoint Admin,2026-07-13T03:04:38.000+0000,2026-07-13T03:04:38.000+0000
+00Tg8000002xtqXEAQ,Site walk - dock & freight access,Completed,Normal,2026-05-12,Task,001g800000Uc8EbAAJ,One McKinney Place,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqYEAQ,Site walk - dock & freight access,Completed,Normal,2026-05-27,Task,001g800000Uc8EcAAJ,Allen Central Park Tower,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqZEAQ,Site walk - dock & freight access,Completed,Normal,2026-06-05,Task,001g800000Uc8EdAAJ,Southlake Town Square Offices,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqaEAA,Site walk - dock & freight access,Completed,Normal,2026-06-17,Task,001g800000Uc8EeAAJ,Grapevine Station Offices,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqbEAA,Site walk - dock & freight access,Completed,Normal,2026-06-25,Task,001g800000Uc8EfAAJ,Coppell Crossing,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqcEAA,Site walk - dock & freight access,Completed,Normal,2026-07-02,Task,001g800000Uc8EgAAJ,Carrollton Tower,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqdEAA,Site walk - dock & freight access,Completed,Normal,2026-05-12,Task,001g800000Uc8EhAAJ,Garland Business Centre,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqeEAA,Site walk - dock & freight access,Completed,Normal,2026-05-27,Task,001g800000Uc8EiAAJ,Mesquite Corporate Park,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqfEAA,Site walk - dock & freight access,Completed,Normal,2026-06-05,Task,001g800000Uc8EjAAJ,Lewisville Lakepointe Tower,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqgEAA,Site walk - dock & freight access,Completed,Normal,2026-06-17,Task,001g800000Uc8EkAAJ,Flower Mound Parker Square,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqhEAA,Site walk - dock & freight access,Completed,Normal,2026-06-25,Task,001g800000Uc8ElAAJ,Denton Square Offices,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqiEAA,Site walk - dock & freight access,Completed,Normal,2026-07-02,Task,001g800000Uc8EmAAJ,Hurst Mid-Cities Plaza,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqjEAA,Site walk - dock & freight access,Completed,Normal,2026-05-12,Task,001g800000Uc8EnAAJ,Deep Ellum Works,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqkEAA,Site walk - dock & freight access,Completed,Normal,2026-05-27,Task,001g800000Uc8EoAAJ,Design District Studios,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqlEAA,Site walk - dock & freight access,Completed,Normal,2026-06-05,Task,001g800000Uc8EpAAJ,Cedar Hill Plaza,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqmEAA,Check-in call,Completed,Normal,2026-05-06,Task,001g800000UbrRqAAJ,Ashcroft Wealth Planning,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqnEAA,Check-in call,Completed,Normal,2026-05-19,Task,001g800000UbrRrAAJ,McKinney Pediatric Dentistry,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqoEAA,Check-in call,Completed,Normal,2026-06-03,Task,001g800000UbrRsAAJ,Allen Premier Orthopedics,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqpEAA,Check-in call,Completed,Normal,2026-06-12,Task,001g800000UbrRtAAJ,Ridgeview Title Group,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqqEAA,Check-in call,Completed,Normal,2026-06-22,Task,001g800000UbrRuAAJ,Southlake Family Law,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqrEAA,Check-in call,Completed,Normal,2026-06-30,Task,001g800000UbrRvAAJ,Carillon Marketing Co,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqsEAA,Check-in call,Completed,Normal,2026-07-06,Task,001g800000UbrRwAAJ,Grapevine Vintners Association,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqtEAA,Check-in call,Completed,Normal,2026-05-06,Task,001g800000UbrRxAAJ,Lonestar Payroll Services,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtquEAA,Check-in call,Completed,Normal,2026-05-19,Task,001g800000UbrRyAAJ,Coppell Logistics Advisors,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqvEAA,Check-in call,Completed,Normal,2026-06-03,Task,001g800000UbrRzAAJ,Beltline Engineering Group,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqwEAA,Check-in call,Completed,Normal,2026-06-12,Task,001g800000UbrS0AAJ,Carrollton Eye Associates,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqxEAA,Check-in call,Completed,Normal,2026-06-22,Task,001g800000UbrS1AAJ,Garland Manufacturing Services,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqyEAA,Check-in call,Completed,Normal,2026-06-30,Task,001g800000UbrS2AAJ,Firewheel Insurance Agency,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtqzEAA,Check-in call,Completed,Normal,2026-07-06,Task,001g800000UbrS3AAJ,Mesquite Freight Brokers,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr0EAA,Check-in call,Completed,Normal,2026-05-06,Task,001g800000UbrS4AAJ,Trinity Valley CPAs,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr1EAA,Check-in call,Completed,Normal,2026-05-19,Task,001g800000UbrS5AAJ,Lakepointe Software Group,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr2EAA,Check-in call,Completed,Normal,2026-06-03,Task,001g800000UbrS6AAJ,Stemmons Staffing Solutions,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr3EAA,Check-in call,Completed,Normal,2026-06-12,Task,001g800000UbrS7AAJ,Parker Square Realty,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr4EAA,Check-in call,Completed,Normal,2026-06-22,Task,001g800000UbrS8AAJ,Denton Legal Collective,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr5EAA,Check-in call,Completed,Normal,2026-06-30,Task,001g800000UbrS9AAJ,Hickory Street Architects,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr6EAA,Check-in call,Completed,Normal,2026-07-06,Task,001g800000UbrSAAAZ,Mid-Cities Physical Therapy,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr7EAA,Check-in call,Completed,Normal,2026-05-06,Task,001g800000UbrSBAAZ,Harwood Benefits Group,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr8EAA,Check-in call,Completed,Normal,2026-06-03,Task,001g800000UbrSCAAZ,Main Street Ventures,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtr9EAA,Check-in call,Completed,Normal,2026-06-12,Task,001g800000UbrSDAAZ,Hi Line Design Collective,Account,,,,,RedPoint Admin,2026-07-13T14:44:35.000+0000,2026-07-13T14:44:35.000+0000
+00Tg8000002xtwzEAA,Logged call - project coordination,Completed,Normal,2026-06-12,Task,,,,003g800000PnfA5AAJ,Marla Pemberton,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx0EAA,Logged call - project coordination,Completed,Normal,2026-06-22,Task,,,,003g800000PnfA6AAJ,Quentin Salazar,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx1EAA,Logged call - project coordination,Completed,Normal,2026-06-30,Task,,,,003g800000PnfA7AAJ,Bianca Krieger,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx2EAA,Logged call - project coordination,Completed,Normal,2026-07-06,Task,,,,003g800000PnfA8AAJ,Reuben Ochoa,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx3EAA,Logged call - project coordination,Completed,Normal,2026-05-06,Task,,,,003g800000PnfA9AAJ,Celia Thistle,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx4EAA,Logged call - project coordination,Completed,Normal,2026-05-19,Task,,,,003g800000PnfAAAAZ,Duncan Marbury,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx5EAA,Logged call - project coordination,Completed,Normal,2026-06-03,Task,,,,003g800000PnfABAAZ,Farrah Ellison,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx6EAA,Logged call - project coordination,Completed,Normal,2026-06-12,Task,,,,003g800000PnfACAAZ,Gordon Vance,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx7EAA,Logged call - project coordination,Completed,Normal,2026-06-22,Task,,,,003g800000PnfADAAZ,Helene Duarte,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx8EAA,Logged call - project coordination,Completed,Normal,2026-06-30,Task,,,,003g800000PnfAEAAZ,Ivan Kowalski,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtx9EAA,Logged call - project coordination,Completed,Normal,2026-07-06,Task,,,,003g800000PnfAFAAZ,Jocelyn Renner,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxAEAQ,Logged call - project coordination,Completed,Normal,2026-05-06,Task,,,,003g800000PnfAGAAZ,Kurt Abbate,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxBEAQ,Logged call - project coordination,Completed,Normal,2026-05-19,Task,,,,003g800000PnfAHAAZ,Lena Fontaine,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxCEAQ,Logged call - project coordination,Completed,Normal,2026-06-03,Task,,,,003g800000PnfAIAAZ,Mason Grady,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxDEAQ,Logged call - project coordination,Completed,Normal,2026-06-12,Task,,,,003g800000PnfAJAAZ,Nora Hollis,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxEEAQ,Logged call - project coordination,Completed,Normal,2026-06-22,Task,,,,003g800000PnfAKAAZ,Otto Ibarra,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxFEAQ,Logged call - project coordination,Completed,Normal,2026-06-30,Task,,,,003g800000PnfALAAZ,Paloma Jessup,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxGEAQ,Logged call - project coordination,Completed,Normal,2026-07-06,Task,,,,003g800000PnfAMAAZ,Quinton Klein,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxHEAQ,Logged call - project coordination,Completed,Normal,2026-05-06,Task,,,,003g800000PnfANAAZ,Rhea Lozano,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxIEAQ,Logged call - project coordination,Completed,Normal,2026-05-19,Task,,,,003g800000PnfAOAAZ,Saul Merritt,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxJEAQ,Logged call - project coordination,Completed,Normal,2026-06-03,Task,,,,003g800000PnfAPAAZ,Tessa Navarro,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxKEAQ,Logged call - project coordination,Completed,Normal,2026-06-12,Task,,,,003g800000PnfAQAAZ,Ulric Oakes,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxLEAQ,Logged call - project coordination,Completed,Normal,2026-06-30,Task,,,,003g800000PnfARAAZ,Wesley Quill,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000002xtxMEAQ,Logged call - project coordination,Completed,Normal,2026-07-06,Task,,,,003g800000PnfASAAZ,Xiomara Reyna,Contact,,RedPoint Admin,2026-07-13T14:45:04.000+0000,2026-07-13T14:45:04.000+0000
+00Tg8000003253VEAQ,"Inbound call - Maya Benton: relocating Suite 1840 to 2320, lease turnover Aug 1",Completed,High,2026-06-22,Task,001g800000R9t7NAAR,BluePeak Advisors LLC,Account,,,,,RedPoint Admin,2026-07-15T03:01:43.000+0000,2026-07-15T03:01:43.000+0000
+00Tg8000003253WEAQ,"Pull building specs - freight elevator, dock rules, COI requirements",Completed,Normal,2026-06-24,Task,001g800000R9mHBAAZ,Riverfront Exchange Tower,Account,,,,,RedPoint Admin,2026-07-15T03:01:43.000+0000,2026-07-15T03:01:43.000+0000
+00Tg8000003253XEAQ,Request furniture BOM from dealer for Suite 2320 build-out,Completed,Normal,2026-06-26,Task,001g800000R9t7NAAR,BluePeak Advisors LLC,Account,,,,,RedPoint Admin,2026-07-15T03:01:43.000+0000,2026-07-15T03:01:43.000+0000
+00Tg8000003253YEAQ,Send BluePeak updated move timeline and certificate-of-insurance status,Completed,Normal,2026-07-08,Task,001g800000R9t7NAAR,BluePeak Advisors LLC,Account,,,,,RedPoint Admin,2026-07-15T03:01:43.000+0000,2026-07-15T03:01:43.000+0000
+00Tg8000003253ZEAQ,COI received and filed with building management - confirmation logged,Completed,Normal,2026-07-10,Task,001g800000R9mHBAAZ,Riverfront Exchange Tower,Account,,,,,RedPoint Admin,2026-07-15T03:01:43.000+0000,2026-07-15T03:01:43.000+0000
+00Tg8000003253aEAA,Prep crew roster + photo IDs for Riverfront security desk,Not Started,High,2026-07-15,Task,001g800000R9mHBAAZ,Riverfront Exchange Tower,Account,,,,,RedPoint Admin,2026-07-15T03:01:43.000+0000,
+00Tg8000003258LEAQ,"Draft quote v1 - labor, delivery, receiving, storage, disposal",Completed,Normal,2026-06-29,Task,006g8000004dpRlAAI,BluePeak Advisors - Suite 1840 to 2320 Relocation,Opportunity,,,,,RedPoint Admin,2026-07-15T03:02:42.000+0000,2026-07-15T03:02:42.000+0000
+00Tg8000003258MEAQ,Revise quote v2 - split disposal scope per Maya's walkthrough notes,Completed,Normal,2026-07-02,Task,006g8000004dpRlAAI,BluePeak Advisors - Suite 1840 to 2320 Relocation,Opportunity,,,,,RedPoint Admin,2026-07-15T03:02:42.000+0000,2026-07-15T03:02:42.000+0000
+00Tg8000003258NEAQ,Confirm dock + freight elevator reservation window for Jul 22-23,Completed,High,2026-07-09,Task,006g8000004dpRlAAI,BluePeak Advisors - Suite 1840 to 2320 Relocation,Opportunity,,,,,RedPoint Admin,2026-07-15T03:02:42.000+0000,2026-07-15T03:02:42.000+0000
+00Tg8000003258OEAQ,Call Maya Benton - confirm verbal approval and signature timing,Not Started,High,2026-07-21,Task,006g8000004dpRlAAI,BluePeak Advisors - Suite 1840 to 2320 Relocation,Opportunity,,,,,RedPoint Admin,2026-07-15T03:02:42.000+0000,
+00Tg8000003258PEAQ,Send final agreement for e-signature,Not Started,High,2026-07-21,Task,006g8000004dpRlAAI,BluePeak Advisors - Suite 1840 to 2320 Relocation,Opportunity,,,,,RedPoint Admin,2026-07-15T03:02:42.000+0000,
+00Tg8000003259xEAA,"Call Elena Cruz - dock reservation rules, 48-hr notice, truck size limits",Completed,Normal,2026-06-24,Task,,,,003g800000Lpkj3AAB,Elena Cruz,Contact,,RedPoint Admin,2026-07-15T03:03:15.000+0000,2026-07-15T03:03:15.000+0000
+00Tg8000003259yEAA,Follow-up with Maya - disposal scope question on existing cubicles,Completed,Normal,2026-07-01,Task,,,,003g800000LpkRJAAZ,Maya Benton,Contact,,RedPoint Admin,2026-07-15T03:03:15.000+0000,2026-07-15T03:03:15.000+0000
+00Tg8000003259zEAA,Intro call - Grant Ellison: owner sign-off for after-hours freight use,Completed,Normal,2026-07-07,Task,,,,003g800000LpkZNAAZ,Grant Ellison,Contact,,RedPoint Admin,2026-07-15T03:03:15.000+0000,2026-07-15T03:03:15.000+0000
+00Tg800000325A0EAI,"Confirm elevator reservation with Elena - hold Jul 22-23, 6 PM start",Completed,High,2026-07-08,Task,,,,003g800000Lpkj3AAB,Elena Cruz,Contact,,RedPoint Admin,2026-07-15T03:03:15.000+0000,2026-07-15T03:03:15.000+0000
+00Tg800000325A1EAI,Reserve freight elevator with Elena Cruz - final confirmation,Not Started,High,2026-07-15,Task,,,,003g800000Lpkj3AAB,Elena Cruz,Contact,,RedPoint Admin,2026-07-15T03:03:15.000+0000,
+00Tg800000325A2EAI,Email Grant Ellison - after-hours access approval letter for move dates,Not Started,Normal,2026-07-15,Task,,,,003g800000LpkZNAAZ,Grant Ellison,Contact,,RedPoint Admin,2026-07-15T03:03:15.000+0000,
+00Tg80000034T1hEAE,Check In @ Solara - Punch & Warranty Visit - Aug 2026,Completed,Normal,,Task,006g80000057E4rAAE,Solara - Punch & Warranty Visit - Aug 2026,Opportunity,,,,,RedPoint Admin,2026-07-15T17:27:59.000+0000,2026-07-15T17:28:12.000+0000
+00Tg80000034TGDEA2,Check In @ Solara - Punch & Warranty Visit - Aug 2026,Not Started,Normal,,Task,006g80000057E4rAAE,Solara - Punch & Warranty Visit - Aug 2026,Opportunity,,,,,RedPoint Admin,2026-07-15T17:28:26.000+0000,
+00Tg80000034TMfEAM,Check In @ Solara - Records Storage Move,Completed,Normal,,Task,006g80000057E3XAAU,Solara - Records Storage Move,Opportunity,,,,,RedPoint Admin,2026-07-15T17:30:28.000+0000,2026-07-15T17:30:30.000+0000
+00Tg8000004WCrlEAG,Check In @ Amanda Reed,Not Started,Normal,,Task,,,,00Qg8000003tfX6EAI,Amanda Reed,Lead,,RedPoint Admin,2026-09-03T15:00:28.000+0000,
+00Tg8000004WCyDEAW,Check In @ Demo Account 08 - Midway - Retail Fuel Program,Completed,Normal,,Task,006g8000002TAnkAAG,Demo Account 08 - Midway - Retail Fuel Program,Opportunity,,,,,RedPoint Admin,2026-09-03T15:00:47.000+0000,2026-09-03T15:01:44.000+0000
