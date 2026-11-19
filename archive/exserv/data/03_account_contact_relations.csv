@@ -1,0 +1,235 @@
+Id,AccountId,Account.Name,ContactId,Contact.Name,Roles,IsDirect,IsActive,StartDate,EndDate,Relationship_Status__c,Start_Date__c,End_Date__c,Relationship_Start_Date__c,Relationship_End_Date__c,CreatedDate
+07kg8000002UGFtAAO,001g800000E5haXAAR,Edge Communications,003g800000C5eqjAAB,Rose Gonzalez,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGFuAAO,001g800000E5haXAAR,Edge Communications,003g800000C5eqkAAB,Sean Forbes,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGFvAAO,001g800000E5haYAAR,Burlington Textiles Corp of America,003g800000C5eqlAAB,Jack Rogers,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGFwAAO,001g800000E5haZAAR,Pyramid Construction Inc.,003g800000C5eqmAAB,Pat Stumuller,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGFxAAO,001g800000E5haaAAB,Dickenson plc,003g800000C5eqnAAB,Andy Young,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGFyAAO,001g800000E5habAAB,Grand Hotels & Resorts Ltd,003g800000C5eqoAAB,Tim Barr,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGFzAAO,001g800000E5habAAB,Grand Hotels & Resorts Ltd,003g800000C5eqpAAB,John Bond,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG0AAO,001g800000E5hacAAB,United Oil & Gas Corp.,003g800000C5eqqAAB,Stella Pavlova,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG1AAO,001g800000E5hacAAB,United Oil & Gas Corp.,003g800000C5eqrAAB,Lauren Boyle,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG2AAO,001g800000E5hadAAB,Express Logistics and Transport,003g800000C5eqsAAB,Babara Levy,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG3AAO,001g800000E5hadAAB,Express Logistics and Transport,003g800000C5eqtAAB,Josh Davis,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG4AAO,001g800000E5haeAAB,Trailhead Demo Company,003g800000C5equAAB,Jane Grey,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG5AAO,001g800000E5hacAAB,United Oil & Gas Corp.,003g800000C5eqvAAB,Arthur Song,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG6AAO,001g800000E5hafAAB,"United Oil & Gas, UK",003g800000C5eqwAAB,Ashley James,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG7AAO,001g800000E5hagAAB,"United Oil & Gas, Singapore",003g800000C5eqxAAB,Tom Ripley,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG8AAO,001g800000E5hagAAB,"United Oil & Gas, Singapore",003g800000C5eqyAAB,Liz D'Cruz,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGG9AAO,001g800000E5hahAAB,GenePoint,003g800000C5eqzAAB,Edna Frank,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGAAA4,001g800000E5hacAAB,United Oil & Gas Corp.,003g800000C5er0AAB,Avi Green,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGBAA4,001g800000E5haiAAB,sForce,003g800000C5er1AAB,Siddartha Nedaerk,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGCAA4,001g800000E5haiAAB,sForce,003g800000C5er2AAB,Jake Llorrac,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGDAA4,001g800000E6hueAAB,HTP Retail Station - Onalaska,003g800000C8gfuAAB,CONTACT TEST 2,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGEAA4,001g800000F67hJAAR,Demo Account 01 - La Crescent,003g800000DANjpAAH,John Miller,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGFAA4,001g800000F67hKAAR,Demo Account 02 - La Crescent,003g800000DANjqAAH,Sarah Johnson,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGGAA4,001g800000F67hLAAR,Demo Account 03 - La Crescent,003g800000DANjrAAH,Michael Anderson,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGHAA4,001g800000F67hMAAR,Demo Account 04 - French Island,003g800000DANjsAAH,Emily Williams,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGIAA4,001g800000F67hNAAR,Demo Account 05 - French Island,003g800000DANjtAAH,David Brown,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGJAA4,001g800000F67hOAAR,Demo Account 06 - French Island,003g800000DANjuAAH,Jessica Davis,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGKAA4,001g800000F67hPAAR,Demo Account 07 - Midway,003g800000DANjvAAH,Robert Wilson,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGLAA4,001g800000F67hQAAR,Demo Account 08 - Midway,003g800000DANjwAAH,Ashley Moore,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGMAA4,001g800000F67hRAAR,Demo Account 09 - New Amsterdam,003g800000DANjxAAH,Daniel Taylor,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGNAA4,001g800000F67hSAAR,Demo Account 10 - New Amsterdam,003g800000DANjyAAH,Amanda Clark,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGOAA4,001g800000F67hTAAR,Demo Account 11 - Holmen,003g800000DANjzAAH,Matthew Hall,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGPAA4,001g800000F67hUAAR,Demo Account 12 - Holmen,003g800000DANk0AAH,Lauren Allen,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGQAA4,001g800000F67hVAAR,Demo Account 13 - Holmen,003g800000DANk1AAH,Andrew Young,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGRAA4,001g800000F67hWAAR,Demo Account 14 - Brice Prairie,003g800000DANk2AAH,Megan King,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGSAA4,001g800000F67hXAAR,Demo Account 15 - Brice Prairie,003g800000DANk3AAH,James Wright,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGTAA4,001g800000F67hYAAR,Demo Account 16 - West Salem,003g800000DANk4AAH,Nicole Scott,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGUAA4,001g800000F67hZAAR,Demo Account 17 - West Salem,003g800000DANk5AAH,Brian Green,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGVAA4,001g800000F67haAAB,Demo Account 18 - West Salem,003g800000DANk6AAH,Rachel Baker,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGWAA4,001g800000F67hbAAB,Demo Account 19 - Bangor,003g800000DANk7AAH,Kevin Adams,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGXAA4,001g800000F67hcAAB,Demo Account 20 - Bangor,003g800000DANk8AAH,Stephanie Nelson,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGYAA4,001g800000F67hdAAB,Demo Account 21 - Bangor,003g800000DANk9AAH,Jason Carter,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGZAA4,001g800000F67heAAB,Demo Account 22 - Sparta,003g800000DANkAAAX,Hannah Mitchell,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGaAAO,001g800000F67hfAAB,Demo Account 23 - Sparta,003g800000DANkBAAX,Ryan Perez,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGbAAO,001g800000F67hgAAB,Demo Account 24 - Sparta,003g800000DANkCAAX,Kayla Roberts,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGcAAO,001g800000F67hhAAB,Demo Account 25 - Angelo,003g800000DANkDAAX,Eric Turner,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGdAAO,001g800000F67hiAAB,Demo Account 26 - Angelo,003g800000DANkEAAX,Olivia Phillips,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGeAAO,001g800000F67hjAAB,Demo Account 27 - Fort McCoy,003g800000DANkFAAX,Justin Campbell,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGfAAO,001g800000F67hkAAB,Demo Account 28 - Fort McCoy,003g800000DANkGAAX,Natalie Parker,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGgAAO,001g800000F67hlAAB,Demo Account 29 - Leon,003g800000DANkHAAX,Brandon Evans,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002UGGhAAO,001g800000F67hmAAB,Demo Account 30 - Tomah,003g800000DANkIAAX,Samantha Edwards,,true,true,,,,,,,,2026-06-29T14:59:39.000+0000
+07kg8000002USnJAAW,001g800000R9t7NAAR,BluePeak Advisors LLC,003g800000LpkRJAAZ,Maya Benton,Tenant,true,true,,,,,,,,2026-06-29T18:22:54.000+0000
+07kg8000002USs9AAG,001g800000R9qKoAAJ,Riverstone Office Holdings LP,003g800000LpkZNAAZ,Grant Ellison,,true,true,,,,,,,,2026-06-29T18:24:00.000+0000
+07kg8000002UT0DAAW,001g800000R9tgsAAB,Cobalt Property Management,003g800000Lpkj3AAB,Elena Cruz,,true,true,,,,,,,,2026-06-29T18:25:07.000+0000
+07kg8000002UTUrAAO,001g800000R9mHBAAZ,Riverfront Exchange Tower,003g800000Lpkj3AAB,Elena Cruz,Property Manager,false,true,,,Current,,,,,2026-06-29T18:32:46.000+0000
+07kg8000002UTcvAAG,001g800000R9mHBAAZ,Riverfront Exchange Tower,003g800000LpkZNAAZ,Grant Ellison,Building Owner,false,true,,,Current,,,,,2026-06-29T18:33:36.000+0000
+07kg8000002UTg9AAG,001g800000R9mHBAAZ,Riverfront Exchange Tower,003g800000LpkRJAAZ,Maya Benton,Tenant,false,true,,,Current,,,,,2026-06-29T18:34:39.000+0000
+07kg8000002ngwDAAQ,001g800000UOUJpAAP,Meridian Property Group,003g800000PdSxJAAV,Renata Vogel,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwEAAQ,001g800000UOUJqAAP,Stonebridge Management Co,003g800000PdSxKAAV,Curtis Alvarado,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwFAAQ,001g800000UOUJrAAP,Vantage Realty Services,003g800000PdSxLAAV,Dionne Carver,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwGAAQ,001g800000UOUJsAAP,Ironwood Property Management,003g800000PdSxMAAV,Emil Novak,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwHAAQ,001g800000UOUJtAAP,BlueSky Building Services,003g800000PdSxNAAV,Tasha Reddick,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwIAAQ,001g800000UOUJuAAP,Crescent Ridge Management,003g800000PdSxOAAV,Julian Ferrer,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwJAAQ,001g800000UOUJvAAP,Lakeview Property Partners,003g800000PdSxPAAV,Opal Mercer,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwKAAQ,001g800000UOUJwAAP,Summit Commercial Management,003g800000PdSxQAAV,Reid Halloran,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwLAAQ,001g800000UOUJxAAP,Alamo Capital Holdings,003g800000PdSxRAAV,Saul Bergeron,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwMAAQ,001g800000UOUJyAAP,Trinity Ridge Equity,003g800000PdSxSAAV,Ingrid Falk,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwNAAQ,001g800000UOUJzAAP,Palomar Real Estate Partners,003g800000PdSxTAAV,Dmitri Kessler,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwOAAQ,001g800000UOUK0AAP,Redstone Asset Group,003g800000PdSxUAAV,Yvette Toussaint,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwPAAQ,001g800000UOUK1AAP,Caprock Investments,003g800000PdSxVAAV,Harlan Pryce,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwQAAQ,001g800000UOUK2AAP,Longhorn Property Trust,003g800000PdSxWAAV,Celeste Marchetti,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwRAAQ,001g800000UOUK3AAP,Silverado Holdings,003g800000PdSxXAAV,Boone Whitaker,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002ngwSAAQ,001g800000UOUK4AAP,Pecan Grove Capital,003g800000PdSxYAAV,Priscilla Ondo,,true,true,,,,,,,,2026-07-12T04:51:37.000+0000
+07kg8000002nhAjAAI,001g800000UNbKHAA1,Ross Avenue Tower,003g800000PdSxJAAV,Renata Vogel,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAkAAI,001g800000UNbKIAA1,Elm Place,003g800000PdSxJAAV,Renata Vogel,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAlAAI,001g800000UNbKKAA1,Uptown Exchange,003g800000PdSxJAAV,Renata Vogel,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAmAAI,001g800000UNbKJAA1,McKinney Centre,003g800000PdSxKAAV,Curtis Alvarado,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAnAAI,001g800000UNbKOAA1,Central Forest Tower,003g800000PdSxKAAV,Curtis Alvarado,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAoAAI,001g800000UNbKFAA1,Commerce Street Centre,003g800000PdSxLAAV,Dionne Carver,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhApAAI,001g800000UNbKWAA1,Sundance Plaza,003g800000PdSxLAAV,Dionne Carver,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAqAAI,001g800000UNbKXAA1,Camp Bowie Office Park,003g800000PdSxLAAV,Dionne Carver,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhArAAI,001g800000UNbKTAA1,Las Colinas Gateway,003g800000PdSxMAAV,Emil Novak,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAsAAI,001g800000UNbKUAA1,Royal Tech Commons,003g800000PdSxMAAV,Emil Novak,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAtAAI,001g800000UNbKVAA1,DFW Freeport Centre,003g800000PdSxMAAV,Emil Novak,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAuAAI,001g800000UNbKAAA1,The Crescent,003g800000PdSxNAAV,Tasha Reddick,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAvAAI,001g800000UNbKLAA1,Preston Center Pavilion,003g800000PdSxNAAV,Tasha Reddick,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAwAAI,001g800000UNbKMAA1,Turtle Creek Tower,003g800000PdSxNAAV,Tasha Reddick,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAxAAI,001g800000UNbKPAA1,Lincoln Park Place,003g800000PdSxNAAV,Tasha Reddick,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAyAAI,001g800000UNbKBAA1,Fountain Place,003g800000PdSxOAAV,Julian Ferrer,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhAzAAI,001g800000UNbKNAA1,Mockingbird Station Offices,003g800000PdSxOAAV,Julian Ferrer,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB0AAI,001g800000UNbKEAA1,CityLine Commons,003g800000PdSxPAAV,Opal Mercer,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB1AAI,001g800000UNbKGAA1,Colonnade West,003g800000PdSxPAAV,Opal Mercer,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB2AAI,001g800000UNbKYAA1,Arlington Downs Tower,003g800000PdSxPAAV,Opal Mercer,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB3AAI,001g800000UNbKQAA1,Legacy Circle Tower,003g800000PdSxQAAV,Reid Halloran,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB4AAI,001g800000UNbKRAA1,Frisco Station One,003g800000PdSxQAAV,Reid Halloran,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB5AAI,001g800000UNbKSAA1,Hall Office Park Tower,003g800000PdSxQAAV,Reid Halloran,Property Manager,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB6AAI,001g800000UNbKAAA1,The Crescent,003g800000PdSxRAAV,Saul Bergeron,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB7AAI,001g800000UNbKTAA1,Las Colinas Gateway,003g800000PdSxRAAV,Saul Bergeron,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB8AAI,001g800000UNbKHAA1,Ross Avenue Tower,003g800000PdSxSAAV,Ingrid Falk,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhB9AAI,001g800000UNbKWAA1,Sundance Plaza,003g800000PdSxSAAV,Ingrid Falk,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBAAAY,001g800000UNbKIAA1,Elm Place,003g800000PdSxTAAV,Dmitri Kessler,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBBAAY,001g800000UNbKQAA1,Legacy Circle Tower,003g800000PdSxTAAV,Dmitri Kessler,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBCAAY,001g800000UNbKYAA1,Arlington Downs Tower,003g800000PdSxTAAV,Dmitri Kessler,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBDAAY,001g800000UNbKJAA1,McKinney Centre,003g800000PdSxUAAV,Yvette Toussaint,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBEAAY,001g800000UNbKRAA1,Frisco Station One,003g800000PdSxUAAV,Yvette Toussaint,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBFAAY,001g800000UNbKBAA1,Fountain Place,003g800000PdSxVAAV,Harlan Pryce,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBGAAY,001g800000UNbKKAA1,Uptown Exchange,003g800000PdSxVAAV,Harlan Pryce,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBHAAY,001g800000UNbKUAA1,Royal Tech Commons,003g800000PdSxVAAV,Harlan Pryce,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBIAAY,001g800000UNbKEAA1,CityLine Commons,003g800000PdSxWAAV,Celeste Marchetti,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBJAAY,001g800000UNbKFAA1,Commerce Street Centre,003g800000PdSxWAAV,Celeste Marchetti,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBKAAY,001g800000UNbKLAA1,Preston Center Pavilion,003g800000PdSxWAAV,Celeste Marchetti,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBLAAY,001g800000UNbKSAA1,Hall Office Park Tower,003g800000PdSxWAAV,Celeste Marchetti,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBMAAY,001g800000UNbKGAA1,Colonnade West,003g800000PdSxXAAV,Boone Whitaker,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBNAAY,001g800000UNbKMAA1,Turtle Creek Tower,003g800000PdSxXAAV,Boone Whitaker,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBOAAY,001g800000UNbKNAA1,Mockingbird Station Offices,003g800000PdSxXAAV,Boone Whitaker,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBPAAY,001g800000UNbKVAA1,DFW Freeport Centre,003g800000PdSxXAAV,Boone Whitaker,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBQAAY,001g800000UNbKOAA1,Central Forest Tower,003g800000PdSxYAAV,Priscilla Ondo,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBRAAY,001g800000UNbKPAA1,Lincoln Park Place,003g800000PdSxYAAV,Priscilla Ondo,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002nhBSAAY,001g800000UNbKXAA1,Camp Bowie Office Park,003g800000PdSxYAAV,Priscilla Ondo,Building Owner,false,true,,,,,,,,2026-07-12T04:54:27.000+0000
+07kg8000002p09hAAA,001g800000UVG5kAAH,Halston & Reed LLP,003g800000PgfI5AAJ,Elaine Marsh,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09iAAA,001g800000UVG5kAAH,Halston & Reed LLP,003g800000PgfI6AAJ,Robert Kessler,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09jAAA,001g800000UVG5lAAH,Verity Financial Group,003g800000PgfI7AAJ,Dana Whitcomb,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09kAAA,001g800000UVG5mAAH,Kestrel Data Systems,003g800000PgfI8AAJ,Miguel Santana,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09lAAA,001g800000UVG5mAAH,Kestrel Data Systems,003g800000PgfI9AAJ,Iris Chen,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09mAAA,001g800000UVG5nAAH,Marlowe & Finch Architects,003g800000PgfIAAAZ,Paul Gerrity,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09nAAA,001g800000UVG5oAAH,Ironvale Insurance Services,003g800000PgfIBAAZ,Sheila Dunmore,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09oAAA,001g800000UVG5pAAH,Corrigan Energy Partners,003g800000PgfICAAZ,Wade Corrigan,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09pAAA,001g800000UVG5pAAH,Corrigan Energy Partners,003g800000PgfIDAAZ,Felicia Vaughn,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09qAAA,001g800000UVG5qAAH,Beacon Hill Wealth Management,003g800000PgfIEAAZ,Grant Ellsworth,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09rAAA,001g800000UVG5rAAH,Tanager Media Group,003g800000PgfIFAAZ,Nadia Brooks,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09sAAA,001g800000UVG5sAAH,Redbud Title Co,003g800000PgfIGAAZ,Tom Ridley,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09tAAA,001g800000UVG5tAAH,Solara Health Administrators,003g800000PgfIHAAZ,Angela Osei,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09uAAA,001g800000UVG5uAAH,Northfield Robotics,003g800000PgfIIAAZ,Devin Marsh,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09vAAA,001g800000UVG5vAAH,Pinebrook Staffing,003g800000PgfIJAAZ,Carrie Lund,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p09wAAA,001g800000UVG5wAAH,Whitmore Legal Group,003g800000PgfIKAAZ,Stephen Whitmore,,true,true,,,,,,,,2026-07-13T02:38:43.000+0000
+07kg8000002p12XAAQ,001g800000T9Ce4AAF,Comerica Bank Tower,003g800000PdSxJAAV,Renata Vogel,Property Manager,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12YAAQ,001g800000T8sH4AAJ,Trammell Crow Center,003g800000PdSxKAAV,Curtis Alvarado,Property Manager,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12ZAAQ,001g800000US95VAAT,Burnett Plaza,003g800000PdSxLAAV,Dionne Carver,Property Manager,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12aAAA,001g800000US95WAAT,Williams Square Central Tower,003g800000PdSxMAAV,Emil Novak,Property Manager,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12bAAA,001g800000T9Ce4AAF,Comerica Bank Tower,003g800000PdSxRAAV,Saul Bergeron,Building Owner,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12cAAA,001g800000T8sH4AAJ,Trammell Crow Center,003g800000PdSxSAAV,Ingrid Falk,Building Owner,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12dAAA,001g800000US95VAAT,Burnett Plaza,003g800000PdSxTAAV,Dmitri Kessler,Building Owner,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12eAAA,001g800000US95WAAT,Williams Square Central Tower,003g800000PdSxUAAV,Yvette Toussaint,Building Owner,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12fAAA,001g800000T9Ce4AAF,Comerica Bank Tower,003g800000PgfI5AAJ,Elaine Marsh,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12gAAA,001g800000T9Ce4AAF,Comerica Bank Tower,003g800000PgfI7AAJ,Dana Whitcomb,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12hAAA,001g800000T8sH4AAJ,Trammell Crow Center,003g800000PgfI8AAJ,Miguel Santana,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12iAAA,001g800000T8sH4AAJ,Trammell Crow Center,003g800000PgfIAAAZ,Paul Gerrity,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12jAAA,001g800000US95VAAT,Burnett Plaza,003g800000PgfIBAAZ,Sheila Dunmore,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12kAAA,001g800000US95WAAT,Williams Square Central Tower,003g800000PgfICAAZ,Wade Corrigan,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12lAAA,001g800000UNbKAAA1,The Crescent,003g800000PgfIEAAZ,Grant Ellsworth,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12mAAA,001g800000UNbKBAA1,Fountain Place,003g800000PgfIFAAZ,Nadia Brooks,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12nAAA,001g800000UNbKBAA1,Fountain Place,003g800000PgfIGAAZ,Tom Ridley,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12oAAA,001g800000UNbKCAA1,Galleria Tower II,003g800000PgfIHAAZ,Angela Osei,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12pAAA,001g800000UNbKDAA1,Granite Park Plaza,003g800000PgfIIAAZ,Devin Marsh,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12qAAA,001g800000UNbKEAA1,CityLine Commons,003g800000PgfIJAAZ,Carrie Lund,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002p12rAAA,001g800000UNbKFAA1,Commerce Street Centre,003g800000PgfIKAAZ,Stephen Whitmore,Tenant,false,true,,,,,,,,2026-07-13T02:54:10.000+0000
+07kg8000002piKPAAY,001g800000UbrRqAAJ,Ashcroft Wealth Planning,003g800000PnfA5AAJ,Marla Pemberton,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKQAAY,001g800000UbrRrAAJ,McKinney Pediatric Dentistry,003g800000PnfA6AAJ,Quentin Salazar,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKRAAY,001g800000UbrRsAAJ,Allen Premier Orthopedics,003g800000PnfA7AAJ,Bianca Krieger,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKSAAY,001g800000UbrRtAAJ,Ridgeview Title Group,003g800000PnfA8AAJ,Reuben Ochoa,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKTAAY,001g800000UbrRuAAJ,Southlake Family Law,003g800000PnfA9AAJ,Celia Thistle,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKUAAY,001g800000UbrRvAAJ,Carillon Marketing Co,003g800000PnfAAAAZ,Duncan Marbury,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKVAAY,001g800000UbrRwAAJ,Grapevine Vintners Association,003g800000PnfABAAZ,Farrah Ellison,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKWAAY,001g800000UbrRxAAJ,Lonestar Payroll Services,003g800000PnfACAAZ,Gordon Vance,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKXAAY,001g800000UbrRyAAJ,Coppell Logistics Advisors,003g800000PnfADAAZ,Helene Duarte,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKYAAY,001g800000UbrRzAAJ,Beltline Engineering Group,003g800000PnfAEAAZ,Ivan Kowalski,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKZAAY,001g800000UbrS0AAJ,Carrollton Eye Associates,003g800000PnfAFAAZ,Jocelyn Renner,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKaAAI,001g800000UbrS1AAJ,Garland Manufacturing Services,003g800000PnfAGAAZ,Kurt Abbate,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKbAAI,001g800000UbrS2AAJ,Firewheel Insurance Agency,003g800000PnfAHAAZ,Lena Fontaine,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKcAAI,001g800000UbrS3AAJ,Mesquite Freight Brokers,003g800000PnfAIAAZ,Mason Grady,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKdAAI,001g800000UbrS4AAJ,Trinity Valley CPAs,003g800000PnfAJAAZ,Nora Hollis,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKeAAI,001g800000UbrS5AAJ,Lakepointe Software Group,003g800000PnfAKAAZ,Otto Ibarra,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKfAAI,001g800000UbrS6AAJ,Stemmons Staffing Solutions,003g800000PnfALAAZ,Paloma Jessup,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKgAAI,001g800000UbrS7AAJ,Parker Square Realty,003g800000PnfAMAAZ,Quinton Klein,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKhAAI,001g800000UbrS8AAJ,Denton Legal Collective,003g800000PnfANAAZ,Rhea Lozano,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKiAAI,001g800000UbrS9AAJ,Hickory Street Architects,003g800000PnfAOAAZ,Saul Merritt,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKjAAI,001g800000UbrSAAAZ,Mid-Cities Physical Therapy,003g800000PnfAPAAZ,Tessa Navarro,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKkAAI,001g800000UbrSBAAZ,Harwood Benefits Group,003g800000PnfAQAAZ,Ulric Oakes,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKlAAI,001g800000UbrSCAAZ,Main Street Ventures,003g800000PnfARAAZ,Wesley Quill,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piKmAAI,001g800000UbrSDAAZ,Hi Line Design Collective,003g800000PnfASAAZ,Xiomara Reyna,,true,true,,,,,,,,2026-07-13T14:39:50.000+0000
+07kg8000002piSTAAY,001g800000Uc8EbAAJ,One McKinney Place,003g800000PdSxJAAV,Renata Vogel,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSUAAY,001g800000Uc8EnAAJ,Deep Ellum Works,003g800000PdSxJAAV,Renata Vogel,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSVAAY,001g800000Uc8EcAAJ,Allen Central Park Tower,003g800000PdSxKAAV,Curtis Alvarado,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSWAAY,001g800000Uc8ElAAJ,Denton Square Offices,003g800000PdSxKAAV,Curtis Alvarado,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSXAAY,001g800000Uc8EmAAJ,Hurst Mid-Cities Plaza,003g800000PdSxLAAV,Dionne Carver,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSYAAY,001g800000Uc8EpAAJ,Cedar Hill Plaza,003g800000PdSxLAAV,Dionne Carver,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSZAAY,001g800000Uc8EfAAJ,Coppell Crossing,003g800000PdSxMAAV,Emil Novak,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSaAAI,001g800000Uc8EgAAJ,Carrollton Tower,003g800000PdSxMAAV,Emil Novak,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSbAAI,001g800000Uc8EoAAJ,Design District Studios,003g800000PdSxNAAV,Tasha Reddick,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piScAAI,001g800000Uc8EjAAJ,Lewisville Lakepointe Tower,003g800000PdSxOAAV,Julian Ferrer,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSdAAI,001g800000Uc8EkAAJ,Flower Mound Parker Square,003g800000PdSxOAAV,Julian Ferrer,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSeAAI,001g800000Uc8EhAAJ,Garland Business Centre,003g800000PdSxPAAV,Opal Mercer,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSfAAI,001g800000Uc8EiAAJ,Mesquite Corporate Park,003g800000PdSxPAAV,Opal Mercer,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSgAAI,001g800000Uc8EdAAJ,Southlake Town Square Offices,003g800000PdSxQAAV,Reid Halloran,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piShAAI,001g800000Uc8EeAAJ,Grapevine Station Offices,003g800000PdSxQAAV,Reid Halloran,Property Manager,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSiAAI,001g800000Uc8EdAAJ,Southlake Town Square Offices,003g800000PdSxRAAV,Saul Bergeron,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSjAAI,001g800000Uc8EjAAJ,Lewisville Lakepointe Tower,003g800000PdSxRAAV,Saul Bergeron,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSkAAI,001g800000Uc8EmAAJ,Hurst Mid-Cities Plaza,003g800000PdSxSAAV,Ingrid Falk,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSlAAI,001g800000Uc8EpAAJ,Cedar Hill Plaza,003g800000PdSxSAAV,Ingrid Falk,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSmAAI,001g800000Uc8EbAAJ,One McKinney Place,003g800000PdSxTAAV,Dmitri Kessler,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSnAAI,001g800000Uc8EgAAJ,Carrollton Tower,003g800000PdSxTAAV,Dmitri Kessler,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSoAAI,001g800000Uc8EeAAJ,Grapevine Station Offices,003g800000PdSxUAAV,Yvette Toussaint,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSpAAI,001g800000Uc8EkAAJ,Flower Mound Parker Square,003g800000PdSxUAAV,Yvette Toussaint,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSqAAI,001g800000Uc8EfAAJ,Coppell Crossing,003g800000PdSxVAAV,Harlan Pryce,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSrAAI,001g800000Uc8EnAAJ,Deep Ellum Works,003g800000PdSxVAAV,Harlan Pryce,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSsAAI,001g800000Uc8EhAAJ,Garland Business Centre,003g800000PdSxWAAV,Celeste Marchetti,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piStAAI,001g800000Uc8ElAAJ,Denton Square Offices,003g800000PdSxWAAV,Celeste Marchetti,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSuAAI,001g800000Uc8EiAAJ,Mesquite Corporate Park,003g800000PdSxXAAV,Boone Whitaker,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSvAAI,001g800000Uc8EoAAJ,Design District Studios,003g800000PdSxXAAV,Boone Whitaker,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSwAAI,001g800000Uc8EcAAJ,Allen Central Park Tower,003g800000PdSxYAAV,Priscilla Ondo,Building Owner,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSxAAI,001g800000Uc8EbAAJ,One McKinney Place,003g800000PnfA5AAJ,Marla Pemberton,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSyAAI,001g800000Uc8EbAAJ,One McKinney Place,003g800000PnfA6AAJ,Quentin Salazar,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piSzAAI,001g800000Uc8EcAAJ,Allen Central Park Tower,003g800000PnfA7AAJ,Bianca Krieger,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT0AAI,001g800000Uc8EcAAJ,Allen Central Park Tower,003g800000PnfA8AAJ,Reuben Ochoa,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT1AAI,001g800000Uc8EdAAJ,Southlake Town Square Offices,003g800000PnfA9AAJ,Celia Thistle,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT2AAI,001g800000Uc8EdAAJ,Southlake Town Square Offices,003g800000PnfAAAAZ,Duncan Marbury,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT3AAI,001g800000Uc8EeAAJ,Grapevine Station Offices,003g800000PnfABAAZ,Farrah Ellison,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT4AAI,001g800000Uc8EfAAJ,Coppell Crossing,003g800000PnfACAAZ,Gordon Vance,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT5AAI,001g800000Uc8EfAAJ,Coppell Crossing,003g800000PnfADAAZ,Helene Duarte,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT6AAI,001g800000Uc8EgAAJ,Carrollton Tower,003g800000PnfAEAAZ,Ivan Kowalski,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT7AAI,001g800000Uc8EgAAJ,Carrollton Tower,003g800000PnfAFAAZ,Jocelyn Renner,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT8AAI,001g800000Uc8EhAAJ,Garland Business Centre,003g800000PnfAGAAZ,Kurt Abbate,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piT9AAI,001g800000Uc8EhAAJ,Garland Business Centre,003g800000PnfAHAAZ,Lena Fontaine,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTAAAY,001g800000Uc8EiAAJ,Mesquite Corporate Park,003g800000PnfAIAAZ,Mason Grady,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTBAAY,001g800000Uc8EiAAJ,Mesquite Corporate Park,003g800000PnfAJAAZ,Nora Hollis,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTCAAY,001g800000Uc8EjAAJ,Lewisville Lakepointe Tower,003g800000PnfAKAAZ,Otto Ibarra,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTDAAY,001g800000Uc8EjAAJ,Lewisville Lakepointe Tower,003g800000PnfALAAZ,Paloma Jessup,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTEAAY,001g800000Uc8EkAAJ,Flower Mound Parker Square,003g800000PnfAMAAZ,Quinton Klein,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTFAAY,001g800000Uc8ElAAJ,Denton Square Offices,003g800000PnfANAAZ,Rhea Lozano,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTGAAY,001g800000Uc8ElAAJ,Denton Square Offices,003g800000PnfAOAAZ,Saul Merritt,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTHAAY,001g800000Uc8EmAAJ,Hurst Mid-Cities Plaza,003g800000PnfAPAAZ,Tessa Navarro,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTIAAY,001g800000Uc8EmAAJ,Hurst Mid-Cities Plaza,003g800000PnfAQAAZ,Ulric Oakes,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTJAAY,001g800000Uc8EnAAJ,Deep Ellum Works,003g800000PnfARAAZ,Wesley Quill,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000
+07kg8000002piTKAAY,001g800000Uc8EoAAJ,Design District Studios,003g800000PnfASAAZ,Xiomara Reyna,Tenant,false,true,,,,,,,,2026-07-13T14:43:07.000+0000

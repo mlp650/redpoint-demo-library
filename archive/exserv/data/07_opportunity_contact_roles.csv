@@ -1,0 +1,7 @@
+Id,OpportunityId,Opportunity.Name,ContactId,Contact.Name,Role,IsPrimary
+00Kg8000000JQejEAG,006g8000002M4OnAAK,NEW TEST 2,003g800000C8gfuAAB,CONTACT TEST 2,Decision Maker,true
+00Kg8000001GmCzEAK,006g8000004dpRlAAI,BluePeak Advisors - Suite 1840 to 2320 Relocation,003g800000LpkRJAAZ,Maya Benton,Decision Maker,true
+00Kg8000001o5VNEAY,006g8000006I8enAAC,Bayfront Regional - Ultrasound System Purchase,003g800000LpkRJAAZ,Maya Benton,Decision Maker,false
+00Kg8000001o5VOEAY,006g8000006I8enAAC,Bayfront Regional - Ultrasound System Purchase,003g800000LpkZNAAZ,Grant Ellison,Business User,false
+00Kg8000001o5VPEAY,006g8000006I8enAAC,Bayfront Regional - Ultrasound System Purchase,003g800000PnfASAAZ,Xiomara Reyna,Economic Decision Maker,false
+00Kg8000001o5VQEAY,006g8000006I8enAAC,Bayfront Regional - Ultrasound System Purchase,003g800000PnfAQAAZ,Ulric Oakes,Evaluator,false

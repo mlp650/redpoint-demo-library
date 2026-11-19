@@ -1,0 +1,4 @@
+Id,ServiceAppointmentId,ServiceAppointment.AppointmentNumber,ServiceResourceId,ServiceResource.Name,IsRequiredResource,CreatedDate
+03rg8000000DflJAAS,08pg8000000GOj7AAG,SA-0040,0Hng80000003pSbCAI,RedPoint Admin,false,2026-07-21T18:10:49.000+0000
+03rg8000000DfrlAAC,08pg8000000GOj8AAG,SA-0041,0Hng80000003pSbCAI,RedPoint Admin,false,2026-07-21T18:28:46.000+0000
+03rg8000000DftNAAS,08pg8000000GOj9AAG,SA-0042,0Hng80000003pSbCAI,RedPoint Admin,false,2026-07-21T18:29:19.000+0000

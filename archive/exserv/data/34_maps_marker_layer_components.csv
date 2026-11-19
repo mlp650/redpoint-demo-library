@@ -1,0 +1,12 @@
+Id,Name,CreatedDate,maps__MarkerLayer__c,maps__BaseObject__c,maps__CrossField__c,maps__CrossFilterLogic__c,maps__CrossObject__c,maps__Field__c,maps__GrandparentField__c,maps__Index__c,maps__MarkerLayerRelatedList__c,maps__Operator__c,maps__ParentField__c,maps__Parent__c,maps__Type__c,maps__Value2__c,maps__Value__c
+a0tg8000004K0O9AAK,SQC000081,2026-07-13T15:23:26.000+0000,a0vg80000068Fo1AAE,Account,,,,RecordTypeId,,0,,equals,DeveloperName,,Filter,,Customer
+a0tg8000004K0OAAA0,SQC000082,2026-07-13T15:23:26.000+0000,a0vg80000068Fo1AAE,Account,,,,Account_Grade__c,,1,,equals,,,Filter,,A~~B~~C~~D
+a0tg8000004K1C9AAK,SQC000094,2026-07-13T15:39:20.000+0000,a0vg80000068RcHAAU,Task,,,,CreatedDate,,0,,less than,,,Activity Subfilter,NULL,2026-04-30T05:00:00Z
+a0tg8000004K1CAAA0,SQC000095,2026-07-13T15:39:20.000+0000,a0vg80000068RcHAAU,Event,,,,CreatedDate,,1,,less than,,,Activity Subfilter,NULL,2026-04-30T05:00:00Z
+a0tg8000004K1CBAA0,SQC000096,2026-07-13T15:39:20.000+0000,a0vg80000068RcHAAU,Account,,,,RecordTypeId,,2,,equals,DeveloperName,,Filter,,Customer
+a0tg8000004K1CCAA0,SQC000097,2026-07-13T15:39:20.000+0000,a0vg80000068RcHAAU,Account,,,,Account_Grade__c,,3,,equals,,,Filter,,A
+a0tg8000004LpoPAAS,SQC000103,2026-07-14T15:19:38.000+0000,a0vg8000005p0mIAAQ,Account,,,,RecordTypeId,,0,,equals,DeveloperName,,Filter,,Building
+a0tg8000004Lpy5AAC,SQC000104,2026-07-14T15:27:33.000+0000,a0vg80000068KYTAA2,Opportunity,,,,StageName,,0,,equals,,,Filter,,Closed Won
+a0tg8000004W3jdAAC,SQC000110,2026-07-20T00:59:37.000+0000,a0vg80000068AE9AAM,Opportunity,,,,StageName,,0,,equals,,,Filter,,Requirements Gathering~~Site Visit~~Quote~~Proposal~~Submitted
+a0tg8000004X0N7AAK,SQC000111,2026-07-20T14:51:41.000+0000,a0vg8000006CqCHAA0,Account,,,,RecordTypeId,,0,,equals,DeveloperName,,Filter,,Customer
+a0tg8000004X0N8AAK,SQC000112,2026-07-20T14:51:41.000+0000,a0vg8000006CqCHAA0,Account,,,,Lease_Expiration__c,,1,,less than,,,Filter,NULL,2026-12-31

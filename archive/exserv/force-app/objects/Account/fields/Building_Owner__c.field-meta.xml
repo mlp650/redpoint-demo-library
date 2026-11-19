@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Building_Owner__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Building Owner</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Accounts (Building Owner)</relationshipLabel>
+    <relationshipName>Accounts2</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

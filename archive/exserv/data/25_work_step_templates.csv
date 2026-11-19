@@ -1,0 +1,2 @@
+Id,OwnerId,IsDeleted,Name,CreatedDate,CreatedById,LastModifiedDate,LastModifiedById,SystemModstamp,LastViewedDate,LastReferencedDate,IsActive,Description,ActionDefinition,ActionType
+4L0g80000006UUrCAM,005g80000035fDhAAI,false,Take furniture Images,2026-07-10T16:45:29.000+0000,005g80000035fDhAAI,2026-07-10T16:45:29.000+0000,005g80000035fDhAAI,2026-07-10T16:45:29.000+0000,,,true,,Data_Capture_I_Take_Picture,Flow

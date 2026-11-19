@@ -1,0 +1,9 @@
+ »   Warning: @salesforce/cli update available from 2.155.8 to 2.159.7.
+Querying Data... done
+Error (1): 
+ActivityDate, IsAllDayEvent, Location, Type, EventSubtype, WhatId, What.Name
+                                       ^
+ERROR at Row:1:Column:88
+No such column 'Type' on entity 'Event'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.
+
+

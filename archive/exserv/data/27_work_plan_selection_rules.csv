@@ -1,0 +1,2 @@
+Id,OwnerId,IsDeleted,WorkPlanSelectionRuleNumber,CreatedDate,CreatedById,LastModifiedDate,LastModifiedById,SystemModstamp,LastViewedDate,LastReferencedDate,WorkPlanTemplateId,WorkTypeId,AssetId,LocationId,Product2Id,ServiceContractId,ServiceTerritoryId,IsActive,AccountId,Description
+0grg80000035NQTAA2,005g80000035fDhAAI,false,WPSR-0001,2026-07-10T16:45:48.000+0000,005g80000035fDhAAI,2026-07-10T16:45:48.000+0000,005g80000035fDhAAI,2026-07-10T16:45:48.000+0000,,,7Iyg80000005YHBCA2,08qg80000006W6rAAE,,,,,,true,,
