@@ -19,7 +19,7 @@ works (the work order), two records on one account, tied to one serialized asset
 - **The ten repair work orders** behind the Work Order Status dashboard (Evaluation, Repair In Progress, Ready To Ship,
   Completed with and without issues, Closed), with Anchor's work order statuses added to the org's list.
 - **List views** for every object loaded, starting with "Anchor –". Dates moved so load day plays Aug 21, 2026.
-- **The Work Order Status dashboard and Work Orders report** on Home, once the report type is captured (below).
+- **The Work Order Status dashboard and Work Orders report** on Home.
 
 ## Changed to make it install
 
@@ -29,9 +29,5 @@ works (the work order), two records on one account, tied to one serialized asset
 | Einstein company insight and merge-candidate cards on the pages | Removed | Not every SDO has them |
 | Record type picklist value lists from the ExServ org | Not carried | They name values an SDO may not have |
 | Report and dashboard in unfiled / FSL Dashboards | Anchor Medical folders, report limited to Anchor's records | Shared folders named after the demo |
-
-## Not yet included
-
-- The custom report type behind the Work Orders report (`Work_Orders__c`) wasn't in the capture. Until it is, the
-  report, the dashboard and the Home page are left out. Retrieve it with:
-  `sf project retrieve start --metadata "ReportType:Work_Orders__c" --target-org field-service-lightning-with-maps-demo --output-dir archive/anchor/force-app`
+| Custom report type Work Orders, with ~140 fields including that org's own Account fields | Anchor Work Orders report type with standard Work Order fields and Anchor's fields | The org's fields don't exist in a fresh SDO |
+| Dashboard runs as the ExServ org's Maps user | Runs as the person viewing it | That user doesn't exist in another org |

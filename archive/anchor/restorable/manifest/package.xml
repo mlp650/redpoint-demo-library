@@ -21,7 +21,13 @@
         <name>CustomField</name>
     </types>
     <types>
+        <members>Anchor_Dashboards</members>
+        <members>Anchor_Dashboards/Anchor_Work_Order_Status</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
         <members>Anchor_Account</members>
+        <members>Anchor_Home</members>
         <members>Anchor_Medical_UtilityBar</members>
         <members>Anchor_Opportunity</members>
         <name>FlexiPage</name>
@@ -56,6 +62,15 @@
         <members>Opportunity.Anchor_Demo</members>
         <members>WorkOrder.Anchor_Work_Order</members>
         <name>RecordType</name>
+    </types>
+    <types>
+        <members>Anchor_Reports</members>
+        <members>Anchor_Reports/Anchor_Work_Orders</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>Anchor_Work_Orders</members>
+        <name>ReportType</name>
     </types>
     <types>
         <members>OpportunityStage</members>

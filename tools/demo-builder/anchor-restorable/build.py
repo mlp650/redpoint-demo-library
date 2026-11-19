@@ -36,7 +36,7 @@ def drop_blocks(x, tag, test):
 # Anchor used three ExServ work order fields; here they are Anchor's own.
 FIELDS = {'Opportunity__c': 'Opportunity_Anchor__c', 'Technician_Notes__c': 'Technician_Notes_Anchor__c',
           'Completion_Outcome__c': 'Completion_Outcome_Anchor__c'}
-SHIPPED = set(FIELDS.values()) | {'RPDemo_Key__c'}
+SHIPPED = set(FIELDS.values()) | {'RPDemo_Key__c', 'Anchor_Work_Orders__c'}
 def rename(t):
     for a, b in FIELDS.items(): t = re.sub(r'(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])' % a, b, t)
     return t
@@ -97,20 +97,29 @@ for old, (new, label) in PAGES.items():
     out('flexipages/%s.flexipage-meta.xml' % new, x)
 
 if have_report:
-    rt = rename(rd(report_type))
-    # The report filters on RPDemo_Key__c, so the report type has to offer it
-    if 'RPDemo_Key__c' not in rt:
-        col = ('        <columns>\n            <checkedByDefault>false</checkedByDefault>\n            <field>RPDemo_Key__c</field>\n'
-               '            <table>WorkOrder</table>\n        </columns>\n')
-        rt = re.sub(r'(<sections>\s*\n)', lambda m: m.group(1) + col, rt, count=1)
-    out('reportTypes/Work_Orders.reportType-meta.xml', rt)
-    x = rename(src('reports/unfiled$public/Work_Orders_Report_Vnm.report-meta.xml'))
+    # The org's report type lists ~140 fields, many of them that org's own (Account.Brand__c, maps__, sma__...).
+    # Ship a lean Anchor_Work_Orders with standard Work Order fields, Anchor's fields and the key, so it deploys anywhere.
+    RT_KEEP = ['Id', 'Name', 'Owner', 'CreatedDate', 'CreatedBy', 'LastModifiedDate', 'LastModifiedBy', 'Account', 'Contact', 'Asset',
+               'Subject', 'Description', 'Status', 'StatusCategory', 'Priority', 'StartDate', 'EndDate', 'IsClosed', 'WorkType',
+               'ServiceTerritory', 'Duration', 'DurationType', 'Street', 'City', 'State', 'PostalCode', 'Country']
+    orig = re.findall(r'<field>([^<]*)</field>\s*<table>WorkOrder</table>', rd(report_type))
+    keep = [f for f in RT_KEEP if f in orig] + [FIELDS[f] for f in FIELDS if f in orig] + ['RPDemo_Key__c']
+    cols = ''.join('        <columns>\n            <checkedByDefault>%s</checkedByDefault>\n            <field>%s</field>\n'
+                   '            <table>WorkOrder</table>\n        </columns>\n' % ('true' if f == 'Name' else 'false', f) for f in keep)
+    out('reportTypes/Anchor_Work_Orders.reportType-meta.xml', xml(
+        '    <baseObject>WorkOrder</baseObject>\n    <category>other</category>\n    <deployed>true</deployed>\n'
+        '    <description>Anchor Medical work orders</description>\n    <label>Anchor Work Orders</label>\n'
+        '    <sections>\n%s        <masterLabel>Work Orders</masterLabel>\n    </sections>\n' % cols, 'ReportType'))
+    x = rename(src('reports/unfiled$public/Work_Orders_Report_Vnm.report-meta.xml')).replace('<reportType>Work_Orders__c<', '<reportType>Anchor_Work_Orders__c<')
     # Only Anchor's work orders
     item = ('        <criteriaItems>\n            <column>WorkOrder$RPDemo_Key__c</column>\n            <columnToColumn>false</columnToColumn>\n'
             '            <isUnlocked>true</isUnlocked>\n            <operator>startsWith</operator>\n            <value>%s</value>\n        </criteriaItems>\n' % PREFIX)
     x = x.replace('<filter>\n', '<filter>\n' + item, 1) if '<filter>' in x else x.replace('    <format>', '    <filter>\n%s        <language>en_US</language>\n    </filter>\n    <format>' % item, 1)
     out('reports/Anchor_Reports/Anchor_Work_Orders.report-meta.xml', x)
     x = src('dashboards/FSL_Dashboards/BrqvtgImKPnESpDDcPaAwVjOMiDXZe.dashboard-meta.xml').replace('unfiled$public/Work_Orders_Report_Vnm', 'Anchor_Reports/Anchor_Work_Orders')
+    # The org's dashboard runs as a user from that org; run as whoever views it instead
+    x = re.sub(r'<dashboardType>[^<]*</dashboardType>', '<dashboardType>LoggedInUser</dashboardType>', x)
+    x = re.sub(r'[ \t]*<(owner|runningUser)>[^<]*</\1>\n', '', x)
     out('dashboards/Anchor_Dashboards/Anchor_Work_Order_Status.dashboard-meta.xml', x)
     for kind, folder, label in (('ReportFolder', 'reports/Anchor_Reports.reportFolder-meta.xml', 'Anchor Medical'),
                                 ('DashboardFolder', 'dashboards/Anchor_Dashboards.dashboardFolder-meta.xml', 'Anchor Medical Dashboards')):
