@@ -82,6 +82,7 @@
         <members>Account.Construction_RPDemo</members>
         <members>Contact.Construction_RPDemo</members>
         <members>Opportunity.Construction_RPDemo</members>
+        <members>Quote.Construction_Quote_RPDemo</members>
         <name>RecordType</name>
     </types>
     <types>

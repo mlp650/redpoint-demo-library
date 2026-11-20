@@ -198,8 +198,8 @@ t = t.replace('<members>Quote-RC Quote Layout</members>', '<members>Quote-Constr
 t = t.replace('<members>Quote-Construction Quote %28RPDemo%29</members>', '<members>Quote-Construction Quote (RPDemo)</members>')
 t = t.replace('<members>Quote.RC_Quote_Compact_Layout</members>', '<members>Quote.%s</members>' % RT)
 def add_member(t, typ, member):
-    if '<members>%s</members>' % member in t: return t
     m = re.search(r'(<types>\n)((?:\s*<members>[^<]*</members>\n)*)(\s*<name>%s</name>)' % typ, t)
+    if m and '<members>%s</members>' % member in m.group(2): return t     # already listed under this type
     if m:
         mem = sorted(re.findall(r'<members>([^<]*)</members>', m.group(2)) + [member])
         return t[:m.start(2)] + ''.join('        <members>%s</members>\n' % x for x in mem) + t[m.start(3):]
