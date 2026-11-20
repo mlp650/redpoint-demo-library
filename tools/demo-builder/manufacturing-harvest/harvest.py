@@ -3,7 +3,7 @@
 
     python3 tools/demo-builder/manufacturing-harvest/harvest.py
 
-Reads prospects/mfg-chemical (as captured from the org) and writes demo-types/manufacturing. It is a rename, not a
+Reads archive/mfg-chemical/restorable (as captured from the org) and writes demo-types/manufacturing. It is a rename, not a
 rebuild: every page, layout, report and data file is carried over as it is, with the prospect's name, divisions and
 chemical-specific ERP swapped for generic ones. Rerun it after a new capture of the prospect folder; README.md,
 demo.json and maps-setup.md in the demo type are written by hand and are left alone.
@@ -19,7 +19,7 @@ The checks at the end fail the run if a prospect name survives or a renamed API 
 import csv, io, os, re, shutil, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-SRC = os.path.join(ROOT, 'prospects', 'mfg-chemical')
+SRC = os.path.join(ROOT, 'archive', 'mfg-chemical', 'restorable')
 DEST = os.path.join(ROOT, 'demo-types', 'manufacturing')
 HAND_WRITTEN = {'README.md', 'demo.json', 'maps-setup.md'}          # never copied, never overwritten
 DROP = [os.path.join('main', 'default', 'lwc', 'mfgCustomerGradeRPDemo')]  # retired component, on no page

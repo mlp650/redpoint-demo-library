@@ -3,7 +3,7 @@ Adds plain fields (no formulas, no profile changes, no org-wide picklist changes
 and open deals with their tooltip values stamped from the same generated data as mfg-sdo."""
 import io, contextlib, csv, os, json, shutil
 from lib import esc, HDR, NS
-ROOT = '/home/claude/kit'; K = 'prospects/mfg-maps-mobile'; MD = f'{K}/main/default'
+ROOT = '/home/claude/kit'; K = 'archive/mfg-chemical/maps-kit'; MD = f'{K}/main/default'
 shutil.rmtree(ROOT, ignore_errors=True)
 def write(rel, text):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', newline='\n').write(text)
@@ -43,7 +43,7 @@ man('PermissionSet', 'MFG_Maps_Kit_Access_RPDemo')
 t = ''.join('    <types>\n' + ''.join(f'        <members>{esc(m)}</members>\n' for m in sorted(MAN[k])) + f'        <name>{k}</name>\n    </types>\n' for k in sorted(MAN))
 write(f'{K}/manifest/package.xml', f'{HDR}<Package {NS}>\n{t}    <version>68.0</version>\n</Package>\n')
 write(f'{K}/demo.json', json.dumps({"name": "MFG Chemical Maps kit", "buildOrg": "demo-org", "permissionSets": ["MFG_Maps_Kit_Access_RPDemo"],
-      "postInstall": ["Maps layers and the route are built by hand: see prospects/mfg-maps-mobile/README.md."]}, indent=2) + '\n')
+      "postInstall": ["Maps layers and the route are built by hand: see archive/mfg-chemical/maps-kit/README.md."]}, indent=2) + '\n')
 
 # ---------- data, from the same generated MFG data ----------
 src = open('/home/claude/gen/gen_data.py').read().replace("sys.exit(0 if all(c[1] for c in checks) else 1)", "")

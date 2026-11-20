@@ -1,7 +1,7 @@
-# MFG Chemical (prospect demo)
+# MFG Chemical (restorable archive)
 
 Built for MFG Chemical, a specialty chemical manufacturer selling across three ERPs (Chempax for MFG, Sage for HPP,
-NetSuite for a third business). Prospect demos keep the prospect's name and language; the reusable Manufacturing demo
+NetSuite for a third business). Archives keep the client's name and language; the reusable Manufacturing demo
 type is harvested from this one after the demo.
 
 ## The story
@@ -17,7 +17,7 @@ type is harvested from this one after the demo.
 ## Install
 
 ```bash
-bash scripts/install.sh prospects/mfg-chemical <org-alias>
+bash scripts/install.sh archive/mfg-chemical/restorable <org-alias>
 ```
 
 ## What the org needs
@@ -29,4 +29,4 @@ see `demo.json` (postInstall) and `maps-setup.md`.
 
 Captured from `mfg-sdo` on Nov 16, 2026, as it was shown: record pages, layouts, the app, both dashboards, the price
 list, the visit fields and the Visit Check-Out field set. The data in `data/` is the demo-day set (the presenter's
-tasks and visits follow the Maps route). `prospects/mfg-maps-mobile` is the light kit used for mobile Maps in `demo-org`.
+tasks and visits follow the Maps route). `archive/mfg-chemical/maps-kit` is the light kit used for mobile Maps in `demo-org`.

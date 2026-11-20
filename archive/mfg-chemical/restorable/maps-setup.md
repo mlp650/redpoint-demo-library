@@ -69,4 +69,4 @@ open with Visit Outcome, Competitor Activity and Comments.
 - Open the saved **route** rather than the bare map: the app centers on the phone's location, and a route zooms to
   its stops.
 - On the demo-day Android phone the marker card would not scroll or respond in this org. The fallback was the kit in
-  `prospects/mfg-maps-mobile`, which runs the same Maps story in `demo-org`.
+  `archive/mfg-chemical/maps-kit`, which runs the same Maps story in `demo-org`.

@@ -1,10 +1,10 @@
 """MFG Chemical dummy data generator.
-Builds the load files for prospects/mfg-chemical/data from a recipe, then checks the output against the recipe.
+Builds the load files for archive/mfg-chemical/restorable/data from a recipe, then checks the output against the recipe.
 Dates are written relative to the load day (D-30, D+14, D-2T15:00:00Z); relationships as RPDemo keys."""
 import csv, os, random, math, json, sys
 from collections import defaultdict, Counter
 random.seed(20261030)
-OUT = '/home/claude/out/prospects/mfg-chemical/data'
+OUT = '/home/claude/out/archive/mfg-chemical/restorable/data'
 os.makedirs(OUT, exist_ok=True)
 R = random
 

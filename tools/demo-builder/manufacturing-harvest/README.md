@@ -1,6 +1,6 @@
 # Manufacturing harvest
 
-`harvest.py` turns the captured MFG Chemical prospect demo (`prospects/mfg-chemical`) into the generic Manufacturing
+`harvest.py` turns the captured MFG Chemical prospect demo (`archive/mfg-chemical/restorable`) into the generic Manufacturing
 demo type (`demo-types/manufacturing`). It needs Python 3 and nothing else.
 
 ```bash

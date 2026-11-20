@@ -1,13 +1,13 @@
 # MFG Chemical Maps kit (mobile Maps demo)
 
 Just enough of the MFG Chemical demo to run the Maps story in the Max Trans org (`demo-org`), where mobile Maps works.
-Same accounts, prospects and open deals as `prospects/mfg-chemical`, with the tooltip values stamped as plain fields.
+Same accounts, prospects and open deals as `archive/mfg-chemical/restorable`, with the tooltip values stamped as plain fields.
 It changes nothing shared: no profile, record type defaults, page layouts or org-wide picklists. Records use the org's
 existing Business Account, SDO Lead and New Opportunity record types and are told apart by `RPDemo Key` starting `mfg-`.
 
 ```bash
-bash scripts/install.sh prospects/mfg-maps-mobile demo-org
-node scripts/load.js prospects/mfg-maps-mobile demo-org --reset   # remove the kit's records
+bash scripts/install.sh archive/mfg-chemical/maps-kit demo-org
+node scripts/load.js archive/mfg-chemical/maps-kit demo-org --reset   # remove the kit's records
 ```
 
 ## Layers (built by hand in Maps)

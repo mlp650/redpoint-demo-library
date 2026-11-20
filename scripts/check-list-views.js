@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Every demo (demo type, prospect, archive restorable) ships list views scoped to its own records for every object
+// Every demo (demo type, archive restorable) ships list views scoped to its own records for every object
 // it loads, so its records can be found without going through the org's pages or other demos' records.
 //
 //   node scripts/check-list-views.js <demo-folder>        e.g. demo-types/manufacturing, archive/honc/restorable

@@ -1,6 +1,6 @@
 import os, html
 OUT = '/home/claude/out'
-P = 'prospects/mfg-chemical/main/default'
+P = 'archive/mfg-chemical/restorable/main/default'
 F = 'foundation/main/default'
 def esc(s): return html.escape(str(s), quote=False)
 def write(rel, text):

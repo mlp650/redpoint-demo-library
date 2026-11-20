@@ -5,6 +5,6 @@
     "MFG_Maps_Kit_Access_RPDemo"
   ],
   "postInstall": [
-    "Maps layers and the route are built by hand: see prospects/mfg-maps-mobile/README.md."
+    "Maps layers and the route are built by hand: see archive/mfg-chemical/maps-kit/README.md."
   ]
 }
