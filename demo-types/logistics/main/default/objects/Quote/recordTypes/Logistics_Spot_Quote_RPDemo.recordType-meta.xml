@@ -2,6 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Logistics_Spot_Quote_RPDemo</fullName>
     <active>true</active>
+    <compactLayoutAssignment>Logistics_Spot_Quote_Compact_RPDemo</compactLayoutAssignment>
     <description>Spot quotes: a price for one load, attached straight to the account with no opportunity.</description>
     <label>Logistics Spot Quote</label>
     <picklistValues>

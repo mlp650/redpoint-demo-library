@@ -4,8 +4,7 @@
     python3 -I tools/demo-builder/logistics-contact-page/build.py
 
 Edits demo-types/logistics in place (it is past the harvest, so the harvest is not rerun):
-  - Logistics Contact record page: highlights, Details tab first and Related second, Activity on the side.
-    Replaces the SDO's default contact page (duplicate check, Einstein Scoring, Cases, Campaign History, Chatter).
+  - (The Logistics Contact record page is now written by tools/demo-builder/logistics-review/build.py.)
   - Logistics Contact Layout: who they are, how to reach them, address, notes, system info. No fax, assistant,
     stay-in-touch, birthday, currency or Google links. Related: the RFPs (opportunities) they're on, and files.
   - Logistics Contact compact layout: Title, Account, Phone, Email.
@@ -23,11 +22,7 @@ def wr(p, t):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8', newline='\n').write(t)
 
-# Record page: the Construction contact page's simple shape (Details first), labelled for Logistics
-page = rd(os.path.join(ROOT, 'demo-types/construction/main/default/flexipages/Construction_Contact_RPDemo.flexipage-meta.xml'))
-page = page.replace('<masterLabel>Construction Contact (RPDemo)</masterLabel>', '<masterLabel>Logistics Contact (RPDemo)</masterLabel>')
-assert '<value>details</value>' in page and page.index('detailsTab') < page.index('relatedTab')
-wr(os.path.join(M, 'flexipages/%s.flexipage-meta.xml' % PAGE), page)
+# Record page: written by tools/demo-builder/logistics-review/build.py (Details and Activity, no empty Related tab)
 
 # Layout
 def item(field, behavior='Edit'):
@@ -87,6 +82,6 @@ def add_member(t, typ, member):
         mem = sorted(re.findall(r'<members>([^<]*)</members>', m.group(2)) + [member])
         return t[:m.start(2)] + ''.join('        <members>%s</members>\n' % x for x in mem) + t[m.start(3):]
     return t.replace('    <version>', '    <types>\n        <members>%s</members>\n        <name>%s</name>\n    </types>\n    <version>' % (member, typ), 1)
-t = add_member(t, 'FlexiPage', PAGE); t = add_member(t, 'CompactLayout', 'Contact.' + COMPACT)
+t = add_member(t, 'CompactLayout', 'Contact.' + COMPACT)
 wr(p, t)
 print('Logistics contact: record page, pared layout and compact layout written')

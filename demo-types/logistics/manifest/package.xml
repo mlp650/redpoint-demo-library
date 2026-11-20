@@ -9,6 +9,8 @@
         <members>Contact.Logistics_Contact_RPDemo</members>
         <members>Lead.Logistics_Lead_RPDemo</members>
         <members>Opportunity.Logistics_RFP_RPDemo</members>
+        <members>Quote.Logistics_Spot_Quote_Compact_RPDemo</members>
+        <members>TMS_Order_RPDemo__c.Logistics_TMS_Order_Compact_RPDemo</members>
         <name>CompactLayout</name>
     </types>
     <types>
@@ -83,6 +85,8 @@
         <members>Logistics_Home_RPDemo</members>
         <members>Logistics_Lead_RPDemo</members>
         <members>Logistics_Quote_RPDemo</members>
+        <members>Logistics_RFP_RPDemo</members>
+        <members>Logistics_TMS_Order_RPDemo</members>
         <members>Logistics_UtilityBar_RPDemo</members>
         <name>FlexiPage</name>
     </types>
@@ -107,6 +111,7 @@
         <name>ListView</name>
     </types>
     <types>
+        <members>Logistics_RFP_Path_RPDemo</members>
         <members>Logistics_Spot_Quote_Path_RPDemo</members>
         <name>PathAssistant</name>
     </types>

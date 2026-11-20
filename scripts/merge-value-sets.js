@@ -7,7 +7,8 @@
 // A standard picklist is one list for the whole org. Deploying a demo's copy as it is would switch off every value
 // another demo type added. So the org's list is kept exactly as it is, in its order, and this demo's values are
 // added to it: before the first closed value for stages (so Closed Won and Closed Lost stay last), at the end
-// otherwise. Nothing the org has is removed or reordered, and the org keeps its own default:
+// otherwise. Nothing the org has is removed or reordered (one opt-in exception, keep-order, below), and the org
+// keeps its own default:
 //   - an added value is never the default (two defaults fail the deploy);
 //   - a value this demo needs that the org has switched off is switched back on, with <isActive>true</isActive>
 //     written out (leaving the flag out does not switch an inactive value back on; see docs/process.md).
@@ -59,8 +60,21 @@ for (const file of fs.readdirSync(DEMO_DIR).filter(f => f.endsWith('.standardVal
     const at = firstClosed ? orgText.indexOf(firstClosed) : orgText.indexOf(orgBlocks[orgBlocks.length - 1]) + orgBlocks[orgBlocks.length - 1].length;
     merged = orgText.slice(0, at) + add.join('') + orgText.slice(at);
   }
+  // Opt-in, for a picklist a Path shows (Quote Status): <!-- rpdemo:keep-order --> in the demo's file puts this demo's
+  // values in the order the demo lists them. Only those values swap places, among the slots they already hold;
+  // every other value stays where it is and nothing is removed.
+  let reordered = false;
+  if (demoText.includes('rpdemo:keep-order')) {
+    const want = demoBlocks.map(b => nameOf(b).toLowerCase());
+    const byName = new Map((merged.match(BLOCK) || []).map(b => [nameOf(b).toLowerCase(), b]));
+    const queue = want.filter(n => byName.has(n)).map(n => byName.get(n));
+    const before = (merged.match(BLOCK) || []).map(nameOf).join('|');
+    merged = merged.replace(BLOCK, b => (want.includes(nameOf(b).toLowerCase()) ? queue.shift() : b));
+    reordered = before !== (merged.match(BLOCK) || []).map(nameOf).join('|');
+  }
   fs.writeFileSync(path.join(DEMO_DIR, file), merged);
   console.log(`     ${label}: kept the org's ${orgBlocks.length} values, added ${add.length}` + (add.length ? ` (${add.map(nameOf).join(', ')})` : '') +
-    (reactivated.length ? `; switched back on ${reactivated.join(', ')}` : ''));
+    (reactivated.length ? `; switched back on ${reactivated.join(', ')}` : '') +
+    (reordered ? `; put ${demoBlocks.map(nameOf).join(', ')} in this demo's order` : ''));
 }
 process.exit(failed ? 1 : 0);

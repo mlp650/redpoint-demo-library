@@ -44,7 +44,7 @@ Each module stands on its own in the demo; skip the ones the audience does not n
 
 | Area | Components |
 |---|---|
-| Account, Contact, Lead, Opportunity | A Logistics record type on each, with its layout and compact layout. Account, Contact and Lead have their own record pages (app default); the contact page opens on Details, with Related second and Activity on the side. Opportunity has the Logistics RFP sales process |
+| Account, Contact, Lead, Opportunity | A Logistics record type on each, with its layout and compact layout. Account, Contact, Lead, Quote, Opportunity and TMS Order have their own record pages (app default), modeled on the Max Trans demo: details and Activity, no empty Related tabs. The spot quote page and New Spot Quote form carry only Account, Quote Name, Price, Estimate Date, Status, Lost Reason and Description; the RFP page has one Opportunity Summary section with a path. Quote Status keeps Logistics' order (Sent, Countered, Accepted, Rejected) for the path. Opportunity has the Logistics RFP sales process |
 | Quote | Logistics Spot Quote record type, layout, record page and path. Five fields: Price, Estimate Date, Submitted Date, Lost Reason, Missed Reason |
 | TMS Order | Custom object under Account (master-detail), layout, tab, list view |
 | Lead fields | Priority Score, Priority, Priority Reason, Pool Status, Pause Reason, Days Since Last Contact, Expected RFP Date, Prospecting Tool, Primary Commodity, Lane Compatibility, Estimated Annual Revenue, Employee Count |
