@@ -52,13 +52,13 @@
         <headerColor>#0B5394</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
-    <description>RedPoint demo: fuel and lubricant distribution. Inspired by Walthall Oil discovery (fuel and lubricant distributor).</description>
+    <description>Fuel Distribution demo: fuel and lubricant distribution.</description>
     <formFactors>Small</formFactors>
     <formFactors>Large</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
-    <label>RedPoint Fuel Distribution</label>
+    <label>Fuel Distribution</label>
     <navType>Standard</navType>
     <profileActionOverrides>
         <actionName>View</actionName>

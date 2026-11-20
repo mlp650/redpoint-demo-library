@@ -6,7 +6,7 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 
 | Demo type | What it shows | Inspired by | Status |
 |---|---|---|---|
-| Construction | Project intake from Dodge/ConstructConnect, go/no-go and bidding, award and Procore handoff, PM and superintendent team planning, pipeline dashboard | Camosy, IET | Ready. Tested in a fresh SDO: installs in under 7 minutes |
+| Construction | Project intake from Dodge/ConstructConnect, go/no-go and bidding, bid quotes broken into trade packages, award and Procore handoff, PM and superintendent team planning, pipeline dashboard | Camosy, IET | Ready. Tested in a fresh SDO: installs in under 7 minutes |
 | Logistics | Prospect pool with lead scoring, spot quotes with no opportunity behind them, RFPs with bid deadlines, TMS order and margin history | Max Trans | Built by harvest from `archive/max-trans`. Installed in build-sdo (Nov 17); fresh-SDO test pending |
 | Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc | Installed in build-sdo Nov 19 |
 | Commercial Services | Buildings, tenants and leases; property managers and owners on every building; Closed Won to a Field Service work order with the building's details; crew checklist with escalation | ExServ | Built by harvest from `archive/exserv` (Nov 19). Installed in build-sdo Nov 19; Marc's review pending |

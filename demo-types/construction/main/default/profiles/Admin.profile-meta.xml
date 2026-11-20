@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Profile xmlns="http://soap.sforce.com/2006/04/metadata">
     <layoutAssignments>
+        <layout>Quote-Construction Quote %28RPDemo%29</layout>
+        <recordType>Quote.Construction_Quote_RPDemo</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
         <layout>Account-Construction %28RPDemo%29</layout>
         <recordType>Account.Construction_RPDemo</recordType>
     </layoutAssignments>

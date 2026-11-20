@@ -31,7 +31,7 @@
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
-    <label>RedPoint Manufacturing</label>
+    <label>Manufacturing</label>
     <navType>Standard</navType>
     <profileActionOverrides>
         <actionName>View</actionName>

@@ -3,7 +3,7 @@
   "buildOrg": "build-sdo",
   "permissionSets": ["Residential_Access_RPDemo"],
   "postInstall": [
-    "Open the App Launcher, search \"RedPoint\", and open RedPoint Residential. Click Refresh on the Home dashboard once.",
+    "Open the App Launcher, search \"Residential Contractor\" and open it. Click Refresh on the Home dashboard once.",
     "Maps (optional): follow demo-types/residential-contractor/maps-setup.md."
   ]
 }

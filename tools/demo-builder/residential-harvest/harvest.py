@@ -8,7 +8,7 @@ README.md, demo.json, maps-setup.md and demo-script.md in the demo type are writ
 
 Decided Nov 19, 2026: generalize, don't just rename. Honc built docks and boat lifts; the demo type is a residential
 remodeler/builder (kitchens and baths, decks and outdoor living, additions, roofing and exterior, service).
-  - Every Honc API name gets a generic name with the RPDemo ending; the app is "RedPoint Residential".
+  - Every Honc API name gets a generic name with the RPDemo ending; the app is "Residential Contractor".
   - Marine-only fields go (Water Depth, Lift Capacity, Parse Match Key, the Project fields from older demos).
     The rest are renamed: Dock Dimensions -> Project Dimensions, Access Type -> Site Access, Bottom Condition ->
     Existing Condition, Power Location -> Utilities / Electrical Notes, BuilderTrend Job -> Production Job #,
@@ -307,7 +307,7 @@ x = re.sub(r'<masterLabel>[^<]*', '<masterLabel>Residential Utility Bar', x)
 out('flexipages/%s.flexipage-meta.xml' % UTIL, x)
 
 x = common(src('applications/Sales_Honc.app-meta.xml'))
-x = x.replace('<label>Honc Sales</label>', '<label>RedPoint Residential</label>')
+x = x.replace('<label>Honc Sales</label>', '<label>Residential Contractor</label>')
 x = re.sub(r'<headerColor>[^<]*', '<headerColor>#2F5D50', x)
 x = re.sub(r'<description>[^<]*</description>\s*', '', x)
 x = x.replace('    <tabs>standard-Opportunity</tabs>\n',

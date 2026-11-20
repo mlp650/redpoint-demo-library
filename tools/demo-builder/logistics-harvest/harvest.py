@@ -9,7 +9,7 @@ rename, not a rebuild: the account and lead pages, layouts, reports and dashboar
 README.md, demo.json, demo-script.md and prereq/ in the demo type are written by hand and are left alone.
 
 What changes (decided Nov 16, 2026):
-  - "Max Trans" -> Logistics; the app is "RedPoint Logistics". "McLeod Order" -> "TMS Order".
+  - "Max Trans" -> Logistics; the app is "Logistics". "McLeod Order" -> "TMS Order".
   - Every field, record type, list view, page, report and dashboard gets the RPDemo ending in its API name.
   - Spot quotes get their own Quote record type, layout, page and path, so the org's Quote Layout is untouched.
   - Statuses stay Sent, Countered, Accepted, Rejected. Stages and statuses are added to the org's lists, never replaced.
@@ -381,7 +381,7 @@ def do_dashboard(text):
 def do_app(text):
     text = rename(text)
     text = cut(text, r'    <profileActionOverrides>.*?    </profileActionOverrides>\n', 'record-type page assignments in the app', count=2)
-    # Pages are the app's defaults: inside RedPoint Logistics every account, lead and quote opens on the demo's page.
+    # Pages are the app's defaults: inside the Logistics app every account, lead and quote opens on the demo's page.
     pages = ''.join(block('actionOverrides', ['<actionName>View</actionName>', f'<content>{page}</content>', '<formFactor>Large</formFactor>',
                                               '<skipRecordTypeSelect>false</skipRecordTypeSelect>', '<type>Flexipage</type>',
                                               f'<pageOrSobjectType>{obj}</pageOrSobjectType>'])
@@ -396,8 +396,8 @@ def do_app(text):
                                           ('Quote', 'Logistics_Quote_RPDemo', 'Logistics_Spot_Quote_RPDemo')))
     text = swap(text, '    <tabs>standard-home</tabs>', by_rt + '    <tabs>standard-home</tabs>')
     text = swap(text, '<headerColor>#0070D2</headerColor>', '<headerColor>#1B5E7B</headerColor>')
-    text = swap(text, '    <formFactors>Small</formFactors>', '    <description>RedPoint demo: freight brokerage and logistics sales. Prospect pool, spot quotes, RFPs and customer load history.</description>\n    <formFactors>Small</formFactors>')
-    return swap(text, '<label>Logistics Sales</label>', '<label>RedPoint Logistics</label>')
+    text = swap(text, '    <formFactors>Small</formFactors>', '    <description>Logistics demo: freight brokerage and logistics sales. Prospect pool, spot quotes, RFPs and customer load history.</description>\n    <formFactors>Small</formFactors>')
+    return swap(text, '<label>Logistics Sales</label>', '<label>Logistics</label>')
 
 
 def field_item(api, ident):

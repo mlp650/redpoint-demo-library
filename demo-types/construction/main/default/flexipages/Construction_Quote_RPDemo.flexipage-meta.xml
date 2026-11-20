@@ -175,7 +175,7 @@
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>Quote Record Page</masterLabel>
+    <masterLabel>Construction Quote</masterLabel>
     <parentFlexiPage>runtime_sales_quotes__Quote_rec_L_cpq</parentFlexiPage>
     <sobjectType>Quote</sobjectType>
     <template>

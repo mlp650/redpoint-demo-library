@@ -95,14 +95,14 @@
         <headerColor>#1F4E79</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
-    <description>RedPoint Commercial Services demo: buildings, tenants, leases, projects and Field Service delivery.</description>
+    <description>Commercial Services demo: buildings, tenants, leases, projects and Field Service delivery.</description>
     <formFactors>Small</formFactors>
     <formFactors>Large</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
-    <label>RedPoint Commercial Services</label>
+    <label>Commercial Services</label>
     <navType>Standard</navType>
     <profileActionOverrides>
         <actionName>View</actionName>

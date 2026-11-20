@@ -18,7 +18,7 @@ bash scripts/install.sh demo-types/residential-contractor <org-alias> --validate
 bash scripts/install.sh demo-types/residential-contractor <org-alias>                   # deploy, permissions, data
 ```
 
-Then open the App Launcher, search "RedPoint" and open **RedPoint Residential**. Click **Refresh** on the Home
+Then open the App Launcher, search "Residential Contractor" and open it. Click **Refresh** on the Home
 dashboard once. Maps is optional: see `maps-setup.md`. The walkthrough is in `demo-script.md`.
 
 ## What the org needs

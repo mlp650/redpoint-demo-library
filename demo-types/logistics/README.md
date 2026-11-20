@@ -48,7 +48,7 @@ Each module stands on its own in the demo; skip the ones the audience does not n
 | Quote | Logistics Spot Quote record type, layout, record page and path. Five fields: Price, Estimate Date, Submitted Date, Lost Reason, Missed Reason |
 | TMS Order | Custom object under Account (master-detail), layout, tab, list view |
 | Lead fields | Priority Score, Priority, Priority Reason, Pool Status, Pause Reason, Days Since Last Contact, Expected RFP Date, Prospecting Tool, Primary Commodity, Lane Compatibility, Estimated Annual Revenue, Employee Count |
-| Navigation | RedPoint Logistics app: Home, Leads, Accounts, Contacts, Quotes, Opportunities, TMS Orders, Reports, Dashboards. A "Logistics ..." list view on Leads, Accounts, Contacts, Quotes and Opportunities; All on TMS Orders |
+| Navigation | Logistics app: Home, Leads, Accounts, Contacts, Quotes, Opportunities, TMS Orders, Reports, Dashboards. A "Logistics ..." list view on Leads, Accounts, Contacts, Quotes and Opportunities; All on TMS Orders |
 | Reporting | 1 custom report type (spot quotes with their account), 13 reports, 2 dashboards. All org-wide, filtered to this demo's records, with no fixed dates or customer names |
 | Access | Logistics Access permission set. The Admin profile file carries layout assignments and record type visibility only |
 | Prospect Pool | A Lead queue with All Internal Users as members, so any rep can claim from it |

@@ -294,10 +294,10 @@ def pao(content, obj):
 PAGES = {'Account': 'Fuel_Account_RPDemo', 'Contact': 'Fuel_Contact_RPDemo', 'Opportunity': 'Fuel_Opportunity_RPDemo', TANK: 'Fuel_Tank_Site_RPDemo', DEL: 'Fuel_Delivery_RPDemo'}
 app = '\n'.join([ao('Fuel_Home_RPDemo', 'standard-home')] + [ao(c, o) for o, c in PAGES.items()]) + '\n' + '\n'.join([
     '    <brand>\n        <headerColor>#0B5394</headerColor>\n        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>\n    </brand>',
-    x('description', 'RedPoint demo: fuel and lubricant distribution. Inspired by Walthall Oil discovery (fuel and lubricant distributor).'),
+    x('description', 'Fuel Distribution demo: fuel and lubricant distribution.'),
     x('formFactors', 'Small'), x('formFactors', 'Large'),
     x('isNavAutoTempTabsDisabled', 'false'), x('isNavPersonalizationDisabled', 'false'), x('isNavTabPersistenceDisabled', 'false'),
-    x('label', 'RedPoint Fuel Distribution'), x('navType', 'Standard')]) + '\n' + '\n'.join(pao(PAGES[o], o) for o in ('Account', 'Contact', 'Opportunity')) + '\n' + '\n'.join(
+    x('label', 'Fuel Distribution'), x('navType', 'Standard')]) + '\n' + '\n'.join(pao(PAGES[o], o) for o in ('Account', 'Contact', 'Opportunity')) + '\n' + '\n'.join(
     [x('setupExperience', 'all')] + [x('tabs', t) for t in ['standard-home', 'standard-Account', 'standard-Contact', 'standard-Opportunity', TANK, DEL, 'standard-report', 'standard-Dashboard']] + [x('uiType', 'Lightning')])
 write(f'{P}/applications/Fuel_Distribution_RPDemo.app-meta.xml', wrap('CustomApplication', app))
 add('CustomApplication', 'Fuel_Distribution_RPDemo')

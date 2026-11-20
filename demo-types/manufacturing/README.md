@@ -20,7 +20,7 @@ bash scripts/install.sh demo-types/manufacturing <org-alias>            # deploy
 
 Then, once per org: map the Lead field **Product Interest** to the Opportunity field **Requested Product**
 (Setup > Object Manager > Lead > Fields & Relationships > Map Lead Fields). Open the App Launcher and search
-"RedPoint" to find **RedPoint Manufacturing**. Maps is optional: see `maps-setup.md`.
+"Manufacturing" to find it. Maps is optional: see `maps-setup.md`.
 
 ## What the org needs
 

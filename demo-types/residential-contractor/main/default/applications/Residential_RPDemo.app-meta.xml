@@ -46,7 +46,7 @@
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
-    <label>RedPoint Residential</label>
+    <label>Residential Contractor</label>
     <navType>Standard</navType>
     <profileActionOverrides>
         <actionName>Tab</actionName>

@@ -7,7 +7,7 @@ Reads archive/exserv (force-app and data, captured Nov 19, 2026) and writes demo
 README.md, demo.json and maps-setup.md in the demo type are written by hand and left alone.
 
 Keep/cut agreed Nov 19, 2026:
-  - App "RedPoint Commercial Services"; record keys cs-; every API name ends in RPDemo; demo company "Summit".
+  - App "Commercial Services"; record keys cs-; every API name ends in RPDemo; demo company "Summit".
   - Account record types Building, Tenant and Property Company (ExServ's management and owner companies had the
     Customer record type). Building and tenant fields kept; Building_Class__c (which held Number of Floors) is renamed
     Number_of_Floors_RPDemo__c. Lookup relationship names are the demo's own (CS_...).
@@ -447,10 +447,10 @@ tabs = ['standard-home', 'standard-Account', 'standard-Contact', 'standard-Lead'
         'standard-WorkOrder', 'standard-ServiceAppointment', 'FSL__FieldService', 'standard-report', 'standard-Dashboard']
 out('applications/%s.app-meta.xml' % APP, xml(
     home + ov + '    <brand>\n        <headerColor>#1F4E79</headerColor>\n        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>\n    </brand>\n'
-    '    <description>RedPoint Commercial Services demo: buildings, tenants, leases, projects and Field Service delivery.</description>\n'
+    '    <description>Commercial Services demo: buildings, tenants, leases, projects and Field Service delivery.</description>\n'
     '    <formFactors>Small</formFactors>\n    <formFactors>Large</formFactors>\n    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>\n'
     '    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>\n    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>\n'
-    '    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>\n    <label>RedPoint Commercial Services</label>\n    <navType>Standard</navType>\n'
+    '    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>\n    <label>Commercial Services</label>\n    <navType>Standard</navType>\n'
     + pov + '    <setupExperience>all</setupExperience>\n'
     + ''.join('    <tabs>%s</tabs>\n' % t for t in tabs) + '    <uiType>Lightning</uiType>\n    <utilityBar>%s</utilityBar>\n' % UTIL,
     'CustomApplication'))

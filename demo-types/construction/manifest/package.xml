@@ -46,7 +46,7 @@
         <members>Construction_Contact_RPDemo</members>
         <members>Construction_Home_RPDemo</members>
         <members>Construction_Opportunity_RPDemo</members>
-        <members>Quote_Record_Page</members>
+        <members>Construction_Quote_RPDemo</members>
         <name>FlexiPage</name>
     </types>
     <types>
@@ -54,7 +54,7 @@
         <members>Contact-Construction (RPDemo)</members>
         <members>Opportunity-Construction (RPDemo)</members>
         <members>OpportunityContactRole-Opportunity Contact Role Layout</members>
-        <members>Quote-RC Quote Layout</members>
+        <members>Quote-Construction Quote %28RPDemo%29</members>
         <members>QuoteLineGroup-Quote Line Group Layout</members>
         <name>Layout</name>
     </types>
@@ -62,6 +62,8 @@
         <members>Account.Construction_Accounts_RPDemo</members>
         <members>Contact.Construction_Contacts_RPDemo</members>
         <members>Opportunity.Construction_Opportunities_RPDemo</members>
+        <members>Product2.Construction_Bid_Items_RPDemo</members>
+        <members>Quote.Construction_Quotes_RPDemo</members>
         <name>ListView</name>
     </types>
     <types>
@@ -111,7 +113,7 @@
     <types>
         <members>Account.Construction_RPDemo</members>
         <members>Opportunity.Construction_RPDemo</members>
-        <members>Quote.RC_Quote_Compact_Layout</members>
+        <members>Quote.Construction_Quote_RPDemo</members>
         <name>CompactLayout</name>
     </types>
     <version>68.0</version>

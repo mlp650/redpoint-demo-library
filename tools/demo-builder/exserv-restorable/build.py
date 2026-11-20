@@ -26,6 +26,7 @@ if r.returncode: print(r.stdout, r.stderr); sys.exit('harvest failed')
 LITERAL = [
     ('Is_Commercial_Project', 'Is_ExServ_Project'), ('<name>Commercial_Project</name>', '<name>ExServ_Project_Rule</name>'),
     ('Commercial Services Access (RPDemo)', 'ExServ Archive Access'), ('Commercial_Access_RPDemo', 'ExServ_Archive_Access'),
+    ('<description>Commercial Services demo:', '<description>ExServ demo:'),
     ('RedPoint Commercial Services', 'ExServ'), ('Commercial Services Home', 'ExServ Home'),
     ('Commercial Services Utility Bar', 'ExServ Utility Bar'), ('Commercial Services Dashboards', 'ExServ Dashboards'),
     ('Commercial Services RPDemo', 'ExServ Projects'), ('Commercial Project &amp; Pipeline Hub', 'ExServ Project &amp; Pipeline Hub'),

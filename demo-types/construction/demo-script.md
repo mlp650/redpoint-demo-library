@@ -12,6 +12,6 @@
 | 5 | Account | Organization Type, every opportunity with this owner, activity history | "The whole relationship in one place." |
 | 6 | Contact (architect) | Their projects across owners | "Architects drive repeat work. Here's the history." |
 | 7 | Team Planning (optional) | Construction Start/End, Project Manager, Superintendent; PM Workload and Superintendent Assignments charts | "Before you say yes, can you staff it?" |
-| 8 | Advance the stage | Estimating → Proposal Submitted; dates fill in; optionally create a Quote for the bid live | "The bid moves, the record keeps up." |
+| 8 | Advance the stage | Estimating → Proposal Submitted; dates fill in; optionally create a Construction Quote for the bid live. For a finished one, open any submitted bid's quote: the bid broken into trade packages, and on some, Version 1 value-engineered down to Version 2 | "The bid moves, the record keeps up." |
 | 9 | Award or loss | Awarded: Procore ID and Procore Status; or Closed Lost with Loss Reason and Awarded Bidder | "Win it and it hands off. Lose it and you know why." |
 | 10 | Back to Home | Win / Loss, Opportunities by Client Type | "Leadership sees the outcome without asking." |

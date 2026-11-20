@@ -36,14 +36,14 @@
         <headerColor>#1B5E7B</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
-    <description>RedPoint demo: freight brokerage and logistics sales. Prospect pool, spot quotes, RFPs and customer load history.</description>
+    <description>Logistics demo: freight brokerage and logistics sales. Prospect pool, spot quotes, RFPs and customer load history.</description>
     <formFactors>Small</formFactors>
     <formFactors>Large</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
-    <label>RedPoint Logistics</label>
+    <label>Logistics</label>
     <navType>Standard</navType>
     <profileActionOverrides>
         <actionName>View</actionName>

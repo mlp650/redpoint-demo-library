@@ -9,7 +9,7 @@ chemical-specific ERP swapped for generic ones. Rerun it after a new capture of 
 demo.json and maps-setup.md in the demo type are written by hand and are left alone.
 
 What changes (decided Nov 16, 2026):
-  - "MFG Chemical" / MFG_ in API names and labels -> Manufacturing; the app is "RedPoint Manufacturing".
+  - "MFG Chemical" / MFG_ in API names and labels -> Manufacturing; the app is "Manufacturing".
   - Divisions MFG, HPP, NetSuite Integration   -> Industrial, Performance Products, Specialty.
   - ERPs: API names Chempax_/Sage_/NetSuite_   -> ERP1_/ERP2_/ERP3_; visible names Epicor, Sage, NetSuite.
   - The two hand-built visit fields and the check-out field set get the RPDemo ending.
@@ -116,7 +116,7 @@ TEXT_PATTERNS = [
     (re.compile(r'\bChempax\b'), 'Epicor'),
     (re.compile(r'NetSuite Integration'), 'Specialty'),
 ]
-APP_LABEL = ('<label>Manufacturing</label>', '<label>RedPoint Manufacturing</label>')   # applied to the app file only
+APP_LABEL = ('<label>Manufacturing</label>', '<label>Manufacturing</label>')   # applied to the app file only
 
 # The Quote record type listed every SDO quote status. Other demo types replace the org-wide status list
 # (Construction drops Approved and Rejected), and a record type cannot offer a value the org does not have.

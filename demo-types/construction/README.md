@@ -28,18 +28,18 @@ Maps is optional: see `maps-setup.md`. The demo walkthrough is in `demo-script.m
 |---|---|
 | Opportunity | Construction record type, sales process and Path; fields for intake and bidding, team planning, outcome and handoff; layout, record page and compact layout |
 | Account / Contact | Construction record types, Organization Type and Construction Role fields, layouts, record pages, Account compact layout |
-| Quote | Quote record page, layout, compact layout and status values (SDO components, captured as curated) |
+| Quote | Construction Quote record type with its own layout, record page (built on the SDO's Revenue Cloud quote components) and compact layout; quote status values; 11 bid items (lump-sum trade packages) in the standard price book |
 | Home and reporting | Construction Home page, Construction Pipeline Review dashboard, 12 reports, Construction list views |
 | Picklists | Construction stages and lead sources added alongside the SDO's own values; contact roles (Owner Representative, Architect, Engineer, Bidder, Awarded Bidder) |
-| Access | Construction Access permission set; Construction record types default for System Administrators |
-| Demo data | 99 accounts, 416 contacts, 206 opportunities, 230 contact roles, 389 tasks, 85 events. Dates are relative to load day. Demo company: Keystone Ridge Construction |
+| Access | Construction Access permission set (including quotes and the Construction Quote record type); Construction record types default for System Administrators |
+| Demo data | 99 accounts, 416 contacts, 206 opportunities, 230 contact roles, 389 tasks, 85 events, 116 quotes with 1,276 line items. Every bid that went out has a quote priced to the opportunity and broken into trade packages: Presented for submitted bids, Accepted for awarded, Denied for lost, Draft for bids being estimated and due within 45 days; one in five submitted or awarded bids has a Version 1 that was value-engineered down to Version 2. The hero has no quote, so one can be created live. Dates are relative to load day. Demo company: Keystone Ridge Construction |
 
 ## Known limits
 
 - Built for SDOs and the System Administrator profile. The Account header uses an SDO field (Days Since Activity), and
-  the Quote pieces are the SDO's own components, so this kit is not meant for non-SDO orgs.
-- The Quote layout, compact layout and status values are org-wide (Quote has no Construction record type), so
-  installing this kit changes Quote for the whole org.
+  the quote page uses the SDO's Revenue Cloud components, so this kit is not meant for non-SDO orgs.
+- Quote status values are an org-wide list; Construction adds its values without removing any.
+- New quotes created by hand open on the record type picker: pick Construction Quote.
 - Not included on purpose: the automated new-project intake notification (to be rebuilt generically), Easy Gantt
   team schedule (in the Camosy archive), Maps layers (manual, `maps-setup.md`).
 
