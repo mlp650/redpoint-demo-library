@@ -139,6 +139,13 @@ if have_report:
                   '                        <type>detail</type>\n                    </flexTableColumn>\n' % c for c in rcols)
     x = x.replace('<flexComponentProperties>\n', '<flexComponentProperties>\n' + ftc, 1) if '<flexTableColumn>' not in x else x
     x = re.sub(r'[ \t]*<(owner|runningUser)>[^<]*</\1>\n', '', x)
+    # The deploy can't resolve the table's columns on a custom report type ("WorkOrder$Name column is missing").
+    # Ship the donut full width; the table is added by hand on the Work Orders List report (see README).
+    blocks = re.findall(r'[ \t]*<dashboardGridComponents>.*?</dashboardGridComponents>\n', x, flags=re.S)
+    table = next(b for b in blocks if '<componentType>FlexTable<' in b)
+    x = x.replace(table, '')
+    donut = next(b for b in blocks if '<componentType>Donut<' in b)
+    x = x.replace(donut, re.sub(r'<colSpan>\d+</colSpan>', '<colSpan>12</colSpan>', re.sub(r'<columnIndex>\d+</columnIndex>', '<columnIndex>0</columnIndex>', donut, 1), 1))
     out('dashboards/Anchor_Dashboards/Anchor_Work_Order_Status.dashboard-meta.xml', x)
     for kind, folder, label in (('ReportFolder', 'reports/Anchor_Reports.reportFolder-meta.xml', 'Anchor Medical'),
                                 ('DashboardFolder', 'dashboards/Anchor_Dashboards.dashboardFolder-meta.xml', 'Anchor Medical Dashboards')):

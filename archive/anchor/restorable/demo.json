@@ -1,8 +1,11 @@
 {
   "name": "Anchor Medical archive (as shown Aug 2026)",
   "buildOrg": "build-sdo",
-  "permissionSets": ["Anchor_Archive_Access"],
+  "permissionSets": [
+    "Anchor_Archive_Access"
+  ],
   "postInstall": [
-    "App Launcher > Anchor Medical. Open Bayfront Regional Medical Center: the sale (opportunity) and the service work (work order, tied to the serialized ultrasound asset) on one account."
+    "App Launcher > Anchor Medical. Open Bayfront Regional Medical Center: the sale (opportunity) and the service work (work order, tied to the serialized ultrasound asset) on one account.",
+    "Optional, to match the demo: Dashboards > Anchor Medical Dashboards > Work Order Status > Edit > + Component > report 'Work Orders List' > Lightning Table, put it left of the donut, Save. Then tell Claude so it can capture it."
   ]
 }

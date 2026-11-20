@@ -34,4 +34,4 @@ works (the work order), two records on one account, tied to one serialized asset
 | Work Order Status path on the master record type | On the Anchor Work Order record type | An SDO already has a Work Order path on master, and only one is allowed |
 | Work order quick actions the ExServ org made (Test Status, Change Status, Needs Escalation, Complete Job) | Removed from the layout | They aren't part of Anchor |
 | Report limited to work orders created Aug 21, 2026, and to the viewer's own | All dates, all of Anchor's work orders | Installed records are created on install day, by whoever installs |
-| Dashboard table on the grouped report | Table on its own Work Orders List report | Dashboard tables can't show work order rows from a grouped report |
+| Dashboard: work order table beside the status donut | Donut only; the Work Orders List report ships for the table, added by hand after install (see demo.json) | The deploy can't resolve table columns on a custom report type |
