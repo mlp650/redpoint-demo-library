@@ -9,7 +9,7 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | Construction | Project intake from Dodge/ConstructConnect, go/no-go and bidding, award and Procore handoff, PM and superintendent team planning, pipeline dashboard | Camosy, IET | Ready. Tested in a fresh SDO: installs in under 7 minutes |
 | Logistics | Prospect pool with lead scoring, spot quotes with no opportunity behind them, RFPs with bid deadlines, TMS order and margin history | Max Trans | Built by harvest from `archive/max-trans`. Installed in build-sdo (Nov 17); fresh-SDO test pending |
 | Residential Contractor | Inquiry, site visit, proposal versions and handoff, with the Maps check-in | Honc | Installed in build-sdo Nov 19 |
-| Commercial Services | Buildings, tenants and leases; property managers and owners on every building; Closed Won to a Field Service work order with the building's details; crew checklist with escalation | ExServ | Built by harvest from `archive/exserv` (Nov 19). Dry run in build-sdo pending |
+| Commercial Services | Buildings, tenants and leases; property managers and owners on every building; Closed Won to a Field Service work order with the building's details; crew checklist with escalation | ExServ | Built by harvest from `archive/exserv` (Nov 19). Installed in build-sdo Nov 19; Marc's review pending |
 | Fuel Distribution | Customer tanks running low, scheduled and missed deliveries, supply deals | Walthall Oil discovery | Ready. Designed from scratch, no source org |
 | Manufacturing | Purchase history across ERPs, customer grade, lab feasibility for new products, margin per lb on quotes | MFG Chemical | Built by harvest from `prospects/mfg-chemical`. Not yet installed in a fresh SDO |
 
@@ -20,8 +20,8 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | Camosy | Captured (configuration and data) | Yes: `bash archive/camosy/restorable/restore.sh <org>` |
 | Max Trans | Captured (configuration, data, reference screenshots) | Yes: `bash archive/max-trans/restorable/restore.sh <org>`. Restored into `test-sdo` and `build-sdo` |
 | Honc | Captured (configuration, data, reference screens) | Yes: see `archive/honc/restorable/README.md` |
-| ExServ | Captured Nov 19 (configuration, data, the BluePeak proposal PDF, and its Maps area in `demo-org`) | Not yet |
-| Anchor | Captured Nov 19 with ExServ (same org) | Archive only |
+| ExServ | Captured Nov 19 (configuration, data, the BluePeak proposal PDF, and its Maps area in `demo-org`) | Yes: `bash scripts/install.sh archive/exserv/restorable <org>`. Validated against build-sdo Nov 20 |
+| Anchor | Captured Nov 19 with ExServ (same org) | Yes: `bash scripts/install.sh archive/anchor/restorable <org>`. Installed in build-sdo Nov 20 (dashboard table is a hand add, see its README) |
 
 ## Prospect demos
 
