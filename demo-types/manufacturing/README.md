@@ -7,7 +7,7 @@ every ERP side by side, each customer carries a grade, new products go through t
 every quote line shows margin per lb against target.
 
 **Inspired by:** MFG Chemical (specialty chemical manufacturer, Salesforce co-sell, Nov 2026). The demo as it was
-shown lives in `prospects/mfg-chemical`. This is the generic, client-free version, harvested from it by
+shown lives in `archive/mfg-chemical/restorable`. This is the generic, client-free version, harvested from it by
 `tools/demo-builder/manufacturing-harvest/harvest.py`.
 
 ## Install
@@ -65,6 +65,6 @@ gone quiet), Greenway Minerals (grade C), and the lead Granite Water Services (f
 
 - To change it, curate in its SDO, then `bash scripts/capture.sh demo-types/manufacturing` and commit.
 - Anything new you create must be added to `manifest/package.xml` before it can be captured.
-- Do not rerun the harvest after curating here: it rebuilds this folder from `prospects/mfg-chemical` and would
+- Do not rerun the harvest after curating here: it rebuilds this folder from `archive/mfg-chemical/restorable` and would
   overwrite the curation (README.md, demo.json and maps-setup.md are the only files it leaves alone).
 - Reset demo data: `node scripts/load.js demo-types/manufacturing <org-alias> --reset`, then load again.
