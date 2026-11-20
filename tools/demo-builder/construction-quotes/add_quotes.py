@@ -60,15 +60,14 @@ lv('Quote', 'Construction_Quotes_RPDemo', 'Construction – Quotes',
 lv('Product2', 'Construction_Bid_Items_RPDemo', 'Construction – Bid Items',
    ['PRODUCT2.NAME', 'PRODUCT2.CUSTOMER_PRODUCT_ID', 'PRODUCT2.ACTIVE'])
 
-# App: the quote page opens for Construction quotes only (it was the default for every quote in the app)
+# App: Construction's quote page is the app's quote page (as the kit had it)
 p = os.path.join(M, 'applications/Construction_RPDemo.app-meta.xml'); t = rd(p)
 t = re.sub(r'[ \t]*<actionOverrides>(?:(?!</actionOverrides>).)*?<pageOrSobjectType>Quote</pageOrSobjectType>\s*</actionOverrides>\n', '', t, flags=re.S)
 t = re.sub(r'[ \t]*<profileActionOverrides>(?:(?!</profileActionOverrides>).)*?<pageOrSobjectType>Quote</pageOrSobjectType>(?:(?!</profileActionOverrides>).)*?</profileActionOverrides>\n', '', t, flags=re.S)
-pao = ''.join('    <profileActionOverrides>\n        <actionName>View</actionName>\n        <content>%s</content>\n        <formFactor>%s</formFactor>\n'
-              '        <pageOrSobjectType>Quote</pageOrSobjectType>\n        <profile>Admin</profile>\n        <recordType>Quote.%s</recordType>\n'
-              '        <type>Flexipage</type>\n    </profileActionOverrides>\n' % (RT, f, RT) for f in ('Large', 'Small'))
-i = t.find('    <profileActionOverrides>')
-t = t[:i] + pao + t[i:] if i >= 0 else t.replace('    <setupExperience>', pao + '    <setupExperience>', 1) if '<setupExperience>' in t else t.replace('    <tabs>', pao + '    <tabs>', 1)
+ao = ''.join('    <actionOverrides>\n        <actionName>View</actionName>\n        <content>%s</content>\n        <formFactor>%s</formFactor>\n'
+             '        <skipRecordTypeSelect>false</skipRecordTypeSelect>\n        <type>Flexipage</type>\n        <pageOrSobjectType>Quote</pageOrSobjectType>\n'
+             '    </actionOverrides>\n' % (RT, f) for f in ('Large', 'Small'))
+t = t.replace('    <actionOverrides>', ao + '    <actionOverrides>', 1)
 wr(p, t)
 
 # Admin profile: the Construction quote layout for its record type (visibility comes from the permission set)
@@ -85,11 +84,15 @@ def add_before(t, tag, block):
     return t[:i] + block + t[i:] if i >= 0 else t.replace('</PermissionSet>', block + '</PermissionSet>')
 for f in ('Quote.RPDemo_Key__c', 'QuoteLineItem.RPDemo_Key__c', 'Product2.RPDemo_Key__c', 'PricebookEntry.RPDemo_Key__c'):
     if '<field>%s</field>' % f not in t:
-        t = add_before(t, 'objectPermissions', '    <fieldPermissions>\n        <editable>false</editable>\n        <field>%s</field>\n'
+        t = add_before(t, 'hasActivationRequired', '    <fieldPermissions>\n        <editable>false</editable>\n        <field>%s</field>\n'
                        '        <readable>true</readable>\n    </fieldPermissions>\n' % f)
+def add_object(t, obj, block):
+    for m in re.finditer(r'[ \t]*<objectPermissions>.*?<object>([^<]*)</object>.*?</objectPermissions>\n', t, flags=re.S):
+        if m.group(1) > obj: return t[:m.start()] + block + t[m.start():]
+    return add_before(t, 'recordTypeVisibilities', block)
 for obj, c, e in (('Quote', 'true', 'true'), ('Product2', 'false', 'false')):
     if '<object>%s</object>' % obj not in t:
-        t = add_before(t, 'recordTypeVisibilities', '    <objectPermissions>\n        <allowCreate>%s</allowCreate>\n        <allowDelete>false</allowDelete>\n'
+        t = add_object(t, obj, '    <objectPermissions>\n        <allowCreate>%s</allowCreate>\n        <allowDelete>false</allowDelete>\n'
                        '        <allowEdit>%s</allowEdit>\n        <allowRead>true</allowRead>\n        <modifyAllRecords>false</modifyAllRecords>\n'
                        '        <object>%s</object>\n        <viewAllFields>false</viewAllFields>\n        <viewAllRecords>false</viewAllRecords>\n'
                        '    </objectPermissions>\n' % (c, e, obj))
@@ -101,6 +104,7 @@ def sort_blocks(t, tag, key):
     blocks = re.findall(r'[ \t]*<%s>.*?</%s>\n' % (tag, tag), t, flags=re.S)
     if not blocks: return t
     start = t.index(blocks[0]); end = t.index(blocks[-1]) + len(blocks[-1])
+    if t[start:end] != ''.join(blocks): return t      # other elements sit between them: leave the order alone
     return t[:start] + ''.join(sorted(blocks, key=lambda b: re.search(key, b).group(1))) + t[end:]
 t = sort_blocks(t, 'fieldPermissions', r'<field>([^<]*)'); t = sort_blocks(t, 'objectPermissions', r'<object>([^<]*)')
 t = sort_blocks(t, 'recordTypeVisibilities', r'<recordType>([^<]*)')
@@ -190,7 +194,8 @@ wr(p, json.dumps(plan, indent=2) + '\n')
 # manifest
 p = os.path.join(K, 'manifest/package.xml'); t = rd(p)
 t = t.replace('<members>Quote_Record_Page</members>', '<members>%s</members>' % RT)
-t = t.replace('<members>Quote-RC Quote Layout</members>', '<members>Quote-Construction Quote %28RPDemo%29</members>')
+t = t.replace('<members>Quote-RC Quote Layout</members>', '<members>Quote-Construction Quote (RPDemo)</members>')
+t = t.replace('<members>Quote-Construction Quote %28RPDemo%29</members>', '<members>Quote-Construction Quote (RPDemo)</members>')
 t = t.replace('<members>Quote.RC_Quote_Compact_Layout</members>', '<members>Quote.%s</members>' % RT)
 def add_member(t, typ, member):
     if '<members>%s</members>' % member in t: return t

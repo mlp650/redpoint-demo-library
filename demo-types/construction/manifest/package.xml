@@ -54,7 +54,7 @@
         <members>Contact-Construction (RPDemo)</members>
         <members>Opportunity-Construction (RPDemo)</members>
         <members>OpportunityContactRole-Opportunity Contact Role Layout</members>
-        <members>Quote-Construction Quote %28RPDemo%29</members>
+        <members>Quote-Construction Quote (RPDemo)</members>
         <members>QuoteLineGroup-Quote Line Group Layout</members>
         <name>Layout</name>
     </types>
