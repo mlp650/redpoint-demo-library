@@ -44,7 +44,7 @@ Each module stands on its own in the demo; skip the ones the audience does not n
 
 | Area | Components |
 |---|---|
-| Account, Contact, Lead, Opportunity | A Logistics record type on each, with its layout and compact layout. Account and Lead have their own record pages (app default). Opportunity has the Logistics RFP sales process |
+| Account, Contact, Lead, Opportunity | A Logistics record type on each, with its layout and compact layout. Account, Contact and Lead have their own record pages (app default); the contact page opens on Details, with Related second and Activity on the side. Opportunity has the Logistics RFP sales process |
 | Quote | Logistics Spot Quote record type, layout, record page and path. Five fields: Price, Estimate Date, Submitted Date, Lost Reason, Missed Reason |
 | TMS Order | Custom object under Account (master-detail), layout, tab, list view |
 | Lead fields | Priority Score, Priority, Priority Reason, Pool Status, Pause Reason, Days Since Last Contact, Expected RFP Date, Prospecting Tool, Primary Commodity, Lane Compatibility, Estimated Annual Revenue, Employee Count |

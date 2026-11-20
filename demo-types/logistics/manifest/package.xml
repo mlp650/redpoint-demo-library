@@ -6,6 +6,7 @@
     </types>
     <types>
         <members>Account.Logistics_Account_RPDemo</members>
+        <members>Contact.Logistics_Contact_RPDemo</members>
         <members>Lead.Logistics_Lead_RPDemo</members>
         <members>Opportunity.Logistics_RFP_RPDemo</members>
         <name>CompactLayout</name>
@@ -78,6 +79,7 @@
     </types>
     <types>
         <members>Logistics_Account_RPDemo</members>
+        <members>Logistics_Contact_RPDemo</members>
         <members>Logistics_Home_RPDemo</members>
         <members>Logistics_Lead_RPDemo</members>
         <members>Logistics_Quote_RPDemo</members>
