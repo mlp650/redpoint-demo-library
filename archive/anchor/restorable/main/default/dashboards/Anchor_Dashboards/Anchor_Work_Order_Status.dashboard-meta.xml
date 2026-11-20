@@ -28,6 +28,12 @@
                         <type>detail</type>
                     </flexTableColumn>
                     <flexTableColumn>
+                        <reportColumn>WorkOrder$Status</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>detail</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
                         <reportColumn>WorkOrder$Priority</reportColumn>
                         <showSubTotal>false</showSubTotal>
                         <showTotal>false</showTotal>
@@ -52,7 +58,7 @@
                 </flexComponentProperties>
                 <groupingSortProperties/>
                 <header>Work Orders Report</header>
-                <report>Anchor_Reports/Anchor_Work_Orders</report>
+                <report>Anchor_Reports/Anchor_Work_Orders_List</report>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
             <rowSpan>14</rowSpan>

@@ -40,7 +40,7 @@ SHIPPED = set(FIELDS.values()) | {'RPDemo_Key__c', 'Anchor_Work_Orders__c'}
 def rename(t):
     for a, b in FIELDS.items(): t = re.sub(r'(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])' % a, b, t)
     return t
-ORG_ONLY_ACTIONS = ['Create_a_Case', 'Change_Status', 'Needs_Escalation', 'Test_Status']   # quick actions the ExServ org made
+ORG_ONLY_ACTIONS = ['Create_a_Case', 'Change_Status', 'Needs_Escalation', 'Test_Status', 'Complete_Job']   # quick actions the ExServ org made
 def strip(t):
     """Drop anything naming a custom field Anchor doesn't ship, and components a fresh SDO may not have."""
     bad = lambda b: any(f not in SHIPPED and '__' not in f[:-3] for f in re.findall(r'([A-Za-z0-9_]+__c)(?![A-Za-z0-9_])', b))
@@ -119,12 +119,21 @@ if have_report:
     item = ('        <criteriaItems>\n            <column>WorkOrder$RPDemo_Key__c</column>\n            <columnToColumn>false</columnToColumn>\n'
             '            <isUnlocked>true</isUnlocked>\n            <operator>startsWith</operator>\n            <value>%s</value>\n        </criteriaItems>\n' % PREFIX)
     x = x.replace('<filter>\n', '<filter>\n' + item, 1) if '<filter>' in x else x.replace('    <format>', '    <filter>\n%s        <language>en_US</language>\n    </filter>\n    <format>' % item, 1)
+    # The org's report was fixed to Aug 21, 2026 (created date); a fresh install's records are created today
+    x = re.sub(r'[ \t]*<(startDate|endDate)>[^<]*</\1>\n', '', x)
+    x = x.replace('<scope>user</scope>', '<scope>organization</scope>')   # all of Anchor's work orders, not just the viewer's
     out('reports/Anchor_Reports/Anchor_Work_Orders.report-meta.xml', x)
+    # Dashboard tables can't show detail columns from a grouped report, so the work order list gets its own tabular report
+    lst = re.sub(r'[ \t]*<groupingsDown>.*?</groupingsDown>\n', '', x, flags=re.S).replace('<format>Summary<', '<format>Tabular<')
+    lst = lst.replace('<name>Work Orders Report<', '<name>Work Orders List<').replace('    <showSubTotals>true</showSubTotals>\n', '')
+    lst = lst.replace('        <field>WorkOrder$Priority</field>', '        <field>WorkOrder$Status</field>\n    </columns>\n    <columns>\n        <field>WorkOrder$Priority</field>', 1)
+    out('reports/Anchor_Reports/Anchor_Work_Orders_List.report-meta.xml', lst)
     x = src('dashboards/FSL_Dashboards/BrqvtgImKPnESpDDcPaAwVjOMiDXZe.dashboard-meta.xml').replace('unfiled$public/Work_Orders_Report_Vnm', 'Anchor_Reports/Anchor_Work_Orders')
     # The org's dashboard runs as a user from that org; run as whoever views it instead
     x = re.sub(r'<dashboardType>[^<]*</dashboardType>', '<dashboardType>LoggedInUser</dashboardType>', x)
     # A flex table must list its columns: the report's own
-    rcols = re.findall(r'<field>(WorkOrder\$[^<]*)</field>', rd(os.path.join(DMAIN, 'reports', 'Anchor_Reports', 'Anchor_Work_Orders.report-meta.xml')).split('<groupingsDown>')[0])
+    rcols = re.findall(r'<field>(WorkOrder\$[^<]*)</field>', lst.split('<filter>')[0])
+    x = x.replace('<report>Anchor_Reports/Anchor_Work_Orders</report>', '<report>Anchor_Reports/Anchor_Work_Orders_List</report>', 1)   # the table comes first
     ftc = ''.join('                    <flexTableColumn>\n                        <reportColumn>%s</reportColumn>\n'
                   '                        <showSubTotal>false</showSubTotal>\n                        <showTotal>false</showTotal>\n'
                   '                        <type>detail</type>\n                    </flexTableColumn>\n' % c for c in rcols)

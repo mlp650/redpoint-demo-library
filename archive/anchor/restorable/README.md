@@ -32,4 +32,6 @@ works (the work order), two records on one account, tied to one serialized asset
 | Custom report type Work Orders, with ~140 fields including that org's own Account fields | Anchor Work Orders report type with standard Work Order fields and Anchor's fields | The org's fields don't exist in a fresh SDO |
 | Dashboard runs as the ExServ org's Maps user | Runs as the person viewing it | That user doesn't exist in another org |
 | Work Order Status path on the master record type | On the Anchor Work Order record type | An SDO already has a Work Order path on master, and only one is allowed |
-| Work order quick actions the ExServ org made (Test Status, Change Status, Needs Escalation) | Removed from the layout | They aren't part of Anchor |
+| Work order quick actions the ExServ org made (Test Status, Change Status, Needs Escalation, Complete Job) | Removed from the layout | They aren't part of Anchor |
+| Report limited to work orders created Aug 21, 2026, and to the viewer's own | All dates, all of Anchor's work orders | Installed records are created on install day, by whoever installs |
+| Dashboard table on the grouped report | Table on its own Work Orders List report | Dashboard tables can't show work order rows from a grouped report |

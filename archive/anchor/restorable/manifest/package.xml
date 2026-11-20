@@ -66,6 +66,7 @@
     <types>
         <members>Anchor_Reports</members>
         <members>Anchor_Reports/Anchor_Work_Orders</members>
+        <members>Anchor_Reports/Anchor_Work_Orders_List</members>
         <name>Report</name>
     </types>
     <types>

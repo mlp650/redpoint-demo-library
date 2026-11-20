@@ -37,14 +37,12 @@
         <value>1</value>
     </params>
     <reportType>Anchor_Work_Orders__c</reportType>
-    <scope>user</scope>
+    <scope>organization</scope>
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
         <dateColumn>WorkOrder$CreatedDate</dateColumn>
-        <endDate>2026-08-21</endDate>
         <interval>INTERVAL_CUSTOM</interval>
-        <startDate>2026-08-21</startDate>
     </timeFrameFilter>
 </Report>
