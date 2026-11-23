@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heiman_Product_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Heiman_Product_RPDemo</compactLayoutAssignment>
+    <description>Heiman Fire catalog items (RPDemo).</description>
+    <label>Fire Equipment</label>
+    <picklistValues>
+        <picklist>Heiman_Product_Line_RPDemo__c</picklist>
+        <values>
+            <fullName>SCBA and Respiratory</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turnout Gear and PPE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hose and Nozzles</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rescue Tools</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Detection and Thermal Imaging</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service and Testing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heiman_Fire_Department_RPDemo</fullName>
+    <fields>Name</fields>
+    <fields>Heiman_Customer_Status_RPDemo__c</fields>
+    <fields>Heiman_Department_Type_RPDemo__c</fields>
+    <fields>Heiman_Last_Purchase_RPDemo__c</fields>
+    <fields>Heiman_Sales_12_Months_RPDemo__c</fields>
+    <fields>OwnerId</fields>
+    <label>Heiman Fire Department (RPDemo)</label>
+</CompactLayout>

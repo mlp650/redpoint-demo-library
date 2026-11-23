@@ -1,0 +1,88 @@
+{
+  "keyPrefix": "heiman-",
+  "users": {
+    "rep-1": "Alan Reed",
+    "rep-2": "Cindy Central",
+    "rep-3": "Ely East",
+    "rep-4": "Bill South"
+  },
+  "steps": [
+    {
+      "file": "01_Product2.csv",
+      "object": "Product2",
+      "mode": "upsert",
+      "recordType": "Heiman_Product_RPDemo"
+    },
+    {
+      "file": "02_Account.csv",
+      "object": "Account",
+      "mode": "upsert",
+      "recordType": "Heiman_Fire_Department_RPDemo"
+    },
+    {
+      "file": "03_Contact.csv",
+      "object": "Contact",
+      "mode": "upsert",
+      "recordType": "Heiman_Contact_RPDemo"
+    },
+    {
+      "file": "04_Sales_Order.csv",
+      "object": "Heiman_Sales_Order_RPDemo__c",
+      "mode": "upsert"
+    },
+    {
+      "file": "05_Order_Line.csv",
+      "object": "Heiman_Order_Line_RPDemo__c",
+      "mode": "upsert"
+    },
+    {
+      "file": "06_Task_Visit.csv",
+      "object": "Task",
+      "mode": "replace",
+      "replaceWhere": "RPDemo_Key__c LIKE 'heiman-visit-%'"
+    },
+    {
+      "file": "07_Task_Follow_Up.csv",
+      "object": "Task",
+      "mode": "replace",
+      "replaceWhere": "RPDemo_Key__c LIKE 'heiman-task-%'"
+    }
+  ],
+  "check": [
+    {
+      "label": "Stop 1, Brandon (hero)",
+      "file": "02_Account.csv",
+      "match": {
+        "Name": "Big Sioux Valley"
+      },
+      "fields": [
+        "Heiman_Customer_Status_RPDemo__c",
+        "Heiman_Last_Purchase_RPDemo__c",
+        "Heiman_Sales_12_Months_RPDemo__c"
+      ]
+    },
+    {
+      "label": "Stop 3, Tea (never purchased)",
+      "file": "02_Account.csv",
+      "match": {
+        "Name": "Tea Area"
+      },
+      "fields": [
+        "Heiman_Customer_Status_RPDemo__c",
+        "Heiman_Sales_12_Months_RPDemo__c"
+      ]
+    },
+    {
+      "label": "Stop 4, Hartford (lapsed)",
+      "file": "02_Account.csv",
+      "match": {
+        "Name": "Split Rock"
+      },
+      "fields": [
+        "Heiman_Customer_Status_RPDemo__c",
+        "Heiman_Last_Purchase_RPDemo__c",
+        "Heiman_Sales_Prior_12_Months_RPDemo__c"
+      ]
+    }
+  ]
+}

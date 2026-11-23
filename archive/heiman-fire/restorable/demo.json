@@ -1,0 +1,9 @@
+{
+  "name": "Heiman Fire Maps demo",
+  "buildOrg": "fresh-sdo",
+  "permissionSets": ["Heiman_Fire_Access_RPDemo"],
+  "postInstall": [
+    "Maps: follow archive/heiman-fire/restorable/maps-setup.md (base object tooltips, layers, check-out form, the route). About 25 minutes.",
+    "Open the App Launcher, search \"Heiman Fire\" and open it."
+  ]
+}

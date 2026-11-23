@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formula>OR(ISBLANK(LastActivityDate), TODAY() - LastActivityDate &gt; 90)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <fullName>Heiman_Visit_Due_RPDemo__c</fullName>
+    <inlineHelpText>Checked when nobody has logged a visit, call or email in 90 days.</inlineHelpText>
+    <label>Visit Due</label>
+    <type>Checkbox</type>
+</CustomField>

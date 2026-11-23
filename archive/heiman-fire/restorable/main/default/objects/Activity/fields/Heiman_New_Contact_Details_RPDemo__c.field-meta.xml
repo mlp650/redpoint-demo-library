@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heiman_New_Contact_Details_RPDemo__c</fullName>
+    <inlineHelpText>Who is new or who left, with title, phone and email if you have them.</inlineHelpText>
+    <label>New Contact Details</label>
+    <required>false</required>
+    <type>TextArea</type>
+</CustomField>

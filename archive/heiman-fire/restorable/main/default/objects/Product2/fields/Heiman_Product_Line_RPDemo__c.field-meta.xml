@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heiman_Product_Line_RPDemo__c</fullName>
+    <label>Product Line</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SCBA and Respiratory</fullName>
+                <default>false</default>
+                <label>SCBA and Respiratory</label>
+            </value>
+            <value>
+                <fullName>Turnout Gear and PPE</fullName>
+                <default>false</default>
+                <label>Turnout Gear and PPE</label>
+            </value>
+            <value>
+                <fullName>Hose and Nozzles</fullName>
+                <default>false</default>
+                <label>Hose and Nozzles</label>
+            </value>
+            <value>
+                <fullName>Rescue Tools</fullName>
+                <default>false</default>
+                <label>Rescue Tools</label>
+            </value>
+            <value>
+                <fullName>Detection and Thermal Imaging</fullName>
+                <default>false</default>
+                <label>Detection and Thermal Imaging</label>
+            </value>
+            <value>
+                <fullName>Service and Testing</fullName>
+                <default>false</default>
+                <label>Service and Testing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

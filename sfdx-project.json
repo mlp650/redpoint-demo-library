@@ -28,6 +28,9 @@
     },
     {
       "path": "demo-types/manufacturing"
+    },
+    {
+      "path": "archive/heiman-fire/restorable"
     }
   ]
 }

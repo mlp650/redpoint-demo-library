@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heiman_Sales_Order_RPDemo</fullName>
+    <fields>Name</fields>
+    <fields>Account_RPDemo__c</fields>
+    <fields>Order_Date_RPDemo__c</fields>
+    <fields>Sage_Status_RPDemo__c</fields>
+    <fields>Order_Total_RPDemo__c</fields>
+    <label>Heiman Sales Order (RPDemo)</label>
+</CompactLayout>

@@ -23,6 +23,7 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | ExServ | Captured Nov 19 (configuration, data, the BluePeak proposal PDF, and its Maps area in `demo-org`) | Yes: `bash scripts/install.sh archive/exserv/restorable <org>`. Validated against build-sdo Nov 20 |
 | Anchor | Captured Nov 19 with ExServ (same org) | Yes: `bash scripts/install.sh archive/anchor/restorable <org>`. Installed in build-sdo Nov 20 (dashboard table is a hand add, see its README) |
 | MFG Chemical | Captured as shown from `mfg-sdo` (built from a recipe, so the capture installs as is), plus a Maps kit for `demo-org` | Yes: `bash scripts/install.sh archive/mfg-chemical/restorable <org>`. Maps kit: `archive/mfg-chemical/maps-kit` |
+| Heiman Fire | Built from a recipe (Nov 23) for a Salesforce Maps demo: fire departments, Sage order history, station visits and the check-out handoff to sales support | Built, not yet installed: `bash scripts/install.sh archive/heiman-fire/restorable <org>`, then `maps-setup.md` |
 
 ## Install a demo type
 

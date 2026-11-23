@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heiman_Fire_Department_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Heiman_Fire_Department_RPDemo</compactLayoutAssignment>
+    <description>Fire departments and brigades Heiman Fire sells to (RPDemo).</description>
+    <label>Fire Department</label>
+    <picklistValues>
+        <picklist>Heiman_Customer_Status_RPDemo__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lapsed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prospect</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Heiman_Department_Type_RPDemo__c</picklist>
+        <values>
+            <fullName>Career</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Combination</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Volunteer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industrial Brigade</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Heiman_Territory_RPDemo__c</picklist>
+        <values>
+            <fullName>Sioux Falls Metro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>East River SD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>West River SD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North Dakota</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Minnesota and Iowa</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

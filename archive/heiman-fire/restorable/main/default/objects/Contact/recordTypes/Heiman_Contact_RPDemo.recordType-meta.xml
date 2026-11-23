@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Heiman_Contact_RPDemo</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Heiman_Contact_RPDemo</compactLayoutAssignment>
+    <description>Chiefs, officers and purchasing contacts at fire departments (RPDemo).</description>
+    <label>Fire Department Contact</label>
+    <picklistValues>
+        <picklist>Heiman_Department_Role_RPDemo__c</picklist>
+        <values>
+            <fullName>Fire Chief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Assistant Chief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Battalion Chief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Captain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Training Officer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fire Board</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchasing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Safety Manager</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Heiman_Relationship_RPDemo__c</picklist>
+        <values>
+            <fullName>Known</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Yet Met</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Longer There</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

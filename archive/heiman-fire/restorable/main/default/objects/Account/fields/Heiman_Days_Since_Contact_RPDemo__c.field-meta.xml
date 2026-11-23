@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formula>IF(ISBLANK(LastActivityDate), NULL, TODAY() - LastActivityDate)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <fullName>Heiman_Days_Since_Contact_RPDemo__c</fullName>
+    <inlineHelpText>Days since the last logged visit, call or email (Last Activity). Updates on its own when a visit is checked out.</inlineHelpText>
+    <label>Days Since Last Contact</label>
+    <precision>18</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

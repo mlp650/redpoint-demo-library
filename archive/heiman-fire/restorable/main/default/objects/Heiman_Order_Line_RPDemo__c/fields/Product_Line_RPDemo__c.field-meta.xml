@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formula>TEXT(Product_RPDemo__r.Heiman_Product_Line_RPDemo__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <fullName>Product_Line_RPDemo__c</fullName>
+    <label>Product Line</label>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deleteConstraint>SetNull</deleteConstraint>
+    <fullName>Account_RPDemo__c</fullName>
+    <label>Fire Department</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Sales Orders</relationshipLabel>
+    <relationshipName>Heiman_Sales_Orders</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>
