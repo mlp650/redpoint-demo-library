@@ -30,7 +30,7 @@ dashboard once. Maps is optional: see `maps-setup.md`. The walkthrough is in `de
 
 | Area | Components |
 |---|---|
-| Jobs (Opportunity) | Residential Job and Service Visit record types, Residential Sales process (Prospecting, Qualification, On-Site Scheduled, On-Site Complete, Proposal/Quote, Negotiation/Review) and Path; Line of Work; site-visit fields (Project Dimensions, Approx. Sq Ft, Site Access, Existing Condition, Utilities / Electrical Notes, Notes for Estimating); proposal follow-up (Proposal Sent Date, Days Since Proposal Sent); production hand-off (Handoff Status, Handoff Sent Date, Production Job #, Project Status) |
+| Jobs (Opportunity) | Residential Job and Service Visit record types, Residential Sales process (Prospecting, Qualification, On-Site Scheduled, On-Site Complete, Proposal/Quote, Negotiation/Review) and Path; Line of Work; site-visit fields (Project Dimensions, Approx. Sq Ft, Site Access, Existing Condition, Utilities / Electrical Notes, Notes for Estimating); proposal follow-up (Proposal Sent Date, Days Since Proposal Sent); production hand-off (Handoff Status, Handoff Sent Date, Production Job #, Project Status). Own record page modeled on the Honc demo: header Amount, Close Date, Owner; path; Opportunity Summary and Job Information sections; Related; Activity with Files |
 | Projects | The demo's own Project object with a tab, record page, Path and list views, linked to the job and the customer |
 | Customers | Residential Customer, Contact and Lead record types, layouts and headers; Preferred Contact Channel and Time, Seasonal Resident |
 | Quotes | Estimate Version (A, B, C, Revised) and Estimate Date, for proposal versions; a residential price list |

@@ -3,6 +3,7 @@
     <fullName>Honc_Service_Check_In</fullName>
     <active>true</active>
     <businessProcess>Honc Demo</businessProcess>
+    <compactLayoutAssignment>Honc_Opportunity_Compact</compactLayoutAssignment>
     <label>Honc Service Check-In</label>
     <picklistValues>
         <picklist>Access_Type__c</picklist>

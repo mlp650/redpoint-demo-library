@@ -8,6 +8,7 @@
         <members>Account.Residential_Account_Compact_RPDemo</members>
         <members>Contact.Residential_Contact_Compact_RPDemo</members>
         <members>Lead.Residential_Lead_Compact_RPDemo</members>
+        <members>Opportunity.Residential_Opportunity_RPDemo</members>
         <members>Residential_Project_RPDemo__c.Residential_Project_Compact_RPDemo</members>
         <name>CompactLayout</name>
     </types>
@@ -69,6 +70,7 @@
     </types>
     <types>
         <members>Residential_Home_RPDemo</members>
+        <members>Residential_Opportunity_RPDemo</members>
         <members>Residential_Project_RPDemo</members>
         <members>Residential_UtilityBar_RPDemo</members>
         <name>FlexiPage</name>

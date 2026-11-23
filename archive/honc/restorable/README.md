@@ -43,6 +43,7 @@ Then: App Launcher > **Honc Sales**.
 | No tab for Project | A Project tab (App Launcher > Projects), not on the app's bar | So Honc – All Projects can be opened; the bar stays as shown |
 | Opportunity.Project__c lookup | Added | Made before Honc, so not captured; 10 Honc opportunities use it |
 | Honc Opportunity record type assigned to another layout | Honc Layout | The reel shows the Honc layout on Bennet |
+| Opportunity page: the org's shared Opportunity_Record_Page (Max Trans rebuilt it in October; not captured) | Honc Opportunity Record Page, rebuilt from the recording (21:04 – 23:37): header Amount, Close Date, Opportunity Owner; path; Opportunity Summary and Opportunity Information sections; Related; Activity with Files | An SDO's own opportunity page looks nothing like the demo |
 | SheetRocks "estimator" action and the Create Quote / Create Quote from File buttons on the opportunity layout, Quote header with Account for Quote, Price Book Entry layout | Left out | Added after the demo (Aug), and need packages or org settings |
 | Lead "Sales Lead" process | Left out | The SDO's own; the org keeps its version |
 | Opportunity stages and lead sources | Added to the org's lists, never replacing them | Same rule as every demo type |

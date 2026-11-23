@@ -3,6 +3,7 @@
     <fullName>Honc_Opportunity</fullName>
     <active>true</active>
     <businessProcess>Honc Demo</businessProcess>
+    <compactLayoutAssignment>Honc_Opportunity_Compact</compactLayoutAssignment>
     <label>Honc Opportunity</label>
     <picklistValues>
         <picklist>Access_Type__c</picklist>

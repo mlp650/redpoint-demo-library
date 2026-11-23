@@ -8,6 +8,7 @@
         <members>Account.Honc_Demo_Account_Compact</members>
         <members>Contact.Honc_Contact_Compact</members>
         <members>Lead.Honc_Demo_Compact</members>
+        <members>Opportunity.Honc_Opportunity_Compact</members>
         <members>Project__c.Custom_Compact_Layout</members>
         <name>CompactLayout</name>
     </types>
@@ -79,6 +80,7 @@
         <name>FieldSet</name>
     </types>
     <types>
+        <members>Honc_Opportunity_Record_Page</members>
         <members>Honc_Opportunties_and_Projects</members>
         <members>Project_Record_Page</members>
         <members>Sales_UtilityBar</members>

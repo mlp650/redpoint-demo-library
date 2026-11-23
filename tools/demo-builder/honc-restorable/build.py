@@ -9,6 +9,8 @@ scripts/install.sh can install:  bash scripts/install.sh archive/honc/restorable
 What changes on the way, and why, is written up in archive/honc/restorable/README.md.
 """
 import csv, io, json, os, re, shutil, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
+from opportunity_page import opportunity_page, compact_layout, assign_compact
 from datetime import date
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
@@ -57,6 +59,9 @@ home_override = ('    <profileActionOverrides>\n'
                  '        <profile>Admin</profile>\n'
                  '    </profileActionOverrides>\n')
 app = app.replace('    <tabs>', home_override + '    <tabs>', 1)
+# Opportunity: the captured app opens the org's Opportunity_Record_Page, which Max Trans rebuilt in October and an
+# SDO has as its own busy page. Honc gets its own copy of the page as shown in the recording (21:04 - 23:37).
+app = app.replace('<content>Opportunity_Record_Page</content>', '<content>Honc_Opportunity_Record_Page</content>')
 out('applications/Sales_Honc.app-meta.xml', app)
 
 # Home page: point the embedded dashboard at the Honc dashboard (the captured page names an SDO dashboard).
@@ -64,6 +69,14 @@ home = src('flexipages/Honc_Opportunties_and_Projects.flexipage-meta.xml')
 home = home.replace('<value>CompanyPerformanceDashboard</value>', '<value>Honc_Opportunties_and_Projects</value>')
 out('flexipages/Honc_Opportunties_and_Projects.flexipage-meta.xml', home)
 copy('flexipages/Project_Record_Page.flexipage-meta.xml')
+out('flexipages/Honc_Opportunity_Record_Page.flexipage-meta.xml', opportunity_page(
+    'Honc Opportunity Record Page', 'Honc opportunity page as shown July 9, 2026 (rebuilt from the recording).',
+    (['Name', 'AccountId', 'Amount', 'StageName', 'Days_Since_Proposal_Sent__c'],
+     ['CloseDate', 'ForecastCategoryName', 'Probability', 'Proposal_Sent_Date__c']),
+    'Opportunity Information',
+    ['Description', 'Dock_Dimensions__c', 'Lift_Capacity_Required__c', 'Bottom_Condition__c', 'Power_Location_Electrical_Notes__c', 'Project_Status__c'],
+    ['Approx_Sq_Ft__c', 'Water_Depth_ft__c', 'Access_Type__c', 'Notes_for_Estimating__c', 'Handoff_Status__c'],
+    read_only=('Days_Since_Proposal_Sent__c',)))
 copy('flexipages/Sales_UtilityBar.flexipage-meta.xml')
 
 # Dashboard: the copy edited Jul 9 (the one in the reel), into the Honc folder. Folder share to the old user removed.
@@ -143,11 +156,14 @@ for rt in ('Account/recordTypes/Honc_Account', 'Contact/recordTypes/Honc_Contact
     x = src('objects/%s.recordType-meta.xml' % rt)
     x = drop_blocks(x, 'picklistValues', lambda b: re.search(
         r'<picklist>(Gender|GenderIdentity|Pronouns|BuyerAttributes|MaritalStatus)</picklist>', b) is not None)
+    if rt.startswith('Opportunity/'):
+        x = assign_compact(x, 'Honc_Opportunity_Compact')   # header as shown: Amount, Close Date, Opportunity Owner
     out('objects/%s.recordType-meta.xml' % rt, x)
 copy('objects/Opportunity/businessProcesses/Honc Demo.businessProcess-meta.xml')
 # Lead's "Sales Lead" process belongs to the SDO and is left as the org has it.
 copy('objects/Contact/compactLayouts/Honc_Contact_Compact.compactLayout-meta.xml')
 copy('objects/Lead/compactLayouts/Honc_Demo_Compact.compactLayout-meta.xml')
+out('objects/Opportunity/compactLayouts/Honc_Opportunity_Compact.compactLayout-meta.xml', compact_layout('Honc_Opportunity_Compact', 'Honc Opportunity'))
 # Account header: Max Trans swapped in its own fields in October. Rebuilt with fields Honc accounts have.
 acc_compact = src('objects/Account/compactLayouts/Honc_Demo_Account_Compact.compactLayout-meta.xml')
 acc_compact = re.sub(r'(\s*<fields>Name</fields>)(?:\s*<fields>[^<]*</fields>)+',

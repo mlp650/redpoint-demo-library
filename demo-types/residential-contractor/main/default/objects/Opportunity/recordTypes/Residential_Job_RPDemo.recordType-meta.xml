@@ -3,6 +3,7 @@
     <fullName>Residential_Job_RPDemo</fullName>
     <active>true</active>
     <businessProcess>Residential Sales RPDemo</businessProcess>
+    <compactLayoutAssignment>Residential_Opportunity_RPDemo</compactLayoutAssignment>
     <label>Residential Job</label>
     <picklistValues>
         <picklist>Site_Access_RPDemo__c</picklist>
