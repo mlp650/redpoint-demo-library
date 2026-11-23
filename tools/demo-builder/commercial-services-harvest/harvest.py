@@ -265,6 +265,28 @@ for rt, cl in COMPACT_OF.items():
     out(p, t)
 
 # Layouts
+def balance_columns(x):
+    """Two-column sections: even the columns out (Marc's review, Nov 23: the Work Order Information section had ten
+    fields on the left and five on the right). Trailing fields of the longer column move to the end of the shorter."""
+    def fix(sec):
+        cols = re.findall(r'(        <layoutColumns>\n)(.*?)(        </layoutColumns>\n)', sec, flags=re.S)
+        if len(cols) != 2: return sec
+        items = [re.findall(r'[ \t]*<layoutItems>.*?</layoutItems>\n', c[1], flags=re.S) for c in cols]
+        if abs(len(items[0]) - len(items[1])) <= 1: return sec
+        long_, short = (0, 1) if len(items[0]) > len(items[1]) else (1, 0)
+        while len(items[long_]) - len(items[short]) > 1:
+            items[short].append(items[long_].pop())
+            if long_ == 0: items[short].append(items[short].pop())   # keep order: moved fields go to the end
+        moved = len(items[short]) - len(re.findall(r'<layoutItems>', cols[short][1]))
+        if long_ == 0 and moved > 1:   # moved fields came off the end in reverse; put them back in order
+            tail = items[short][-moved:]; items[short][-moved:] = tail[::-1]
+        new_cols = [c[0] + ''.join(i) + c[2] for c, i in zip(cols, items)]
+        start = sec.index(cols[0][0] + cols[0][1] + cols[0][2])
+        end = sec.index(cols[1][0] + cols[1][1] + cols[1][2], start) + len(cols[1][0] + cols[1][1] + cols[1][2])
+        between = sec[start + len(cols[0][0] + cols[0][1] + cols[0][2]):sec.index(cols[1][0] + cols[1][1] + cols[1][2], start)]
+        return sec[:start] + new_cols[0] + between + new_cols[1] + sec[end:]
+    return re.sub(r'    <layoutSections>.*?</layoutSections>\n', lambda m: fix(m.group(0)) if 'TwoColumns' in m.group(0) else m.group(0), x, flags=re.S)
+
 for old, new in LAYOUTS.items():
     x = strip_foreign(rename(src('layouts/%s.layout-meta.xml' % old)))
     # Related lists on objects or lookups the demo doesn't ship (ExServ's Job Items).
@@ -276,6 +298,7 @@ for old, new in LAYOUTS.items():
         return parts[-1].endswith('__c') and parts[-1] not in KEPT_NEW and '__' not in parts[-1][:-3]
     x = drop_blocks(x, 'relatedLists', foreign_list)
     x = drop_actions(x)
+    if new.startswith('WorkOrder-'): x = balance_columns(x)
     out('layouts/%s.layout-meta.xml' % new, x)
 x = rd(os.path.join(DMAIN, 'layouts', LAYOUTS['Account-Customer Layout'] + '.layout-meta.xml'))
 x = drop_blocks(x, 'layoutItems', lambda b: any(f in b for f in ('Current_Building_RPDemo__c', 'Current_Suite_RPDemo__c',

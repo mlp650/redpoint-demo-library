@@ -43,7 +43,7 @@ def chart(kind, header, report, groupings, legend='Right', total=False, sort='Ro
             '                <drillEnabled>false</drillEnabled>\n                <drillToDetailEnabled>false</drillToDetailEnabled>\n                <enableHover>true</enableHover>\n'
             '                <expandOthers>false</expandOthers>\n%s                <groupingSortProperties>\n%s                </groupingSortProperties>\n'
             '                <header>%s</header>\n                <legendPosition>%s</legendPosition>\n                <report>%s</report>\n'
-            '                <showPercentage>false</showPercentage>\n                <showPicturesOnCharts>false</showPicturesOnCharts>\n%s'
+            '                <showPercentage>false</showPercentage>\n%s'
             '                <showValues>true</showValues>\n                <sortBy>%s</sortBy>\n                <sortLegendValues>true</sortLegendValues>\n'
             '                <useReportChart>false</useReportChart>\n'
             % (kind, g, gs, header, legend, report, '                <showTotal>true</showTotal>\n' if total else '', sort))
