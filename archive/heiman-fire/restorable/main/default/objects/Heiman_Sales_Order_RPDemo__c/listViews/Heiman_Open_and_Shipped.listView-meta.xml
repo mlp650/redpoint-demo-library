@@ -12,7 +12,7 @@
     <filters>
         <field>Sage_Status_RPDemo__c</field>
         <operation>equals</operation>
-        <value>Open,Shipped</value>
+        <value>Draft</value>
     </filters>
-    <label>Heiman – Open and Shipped</label>
+    <label>Heiman – Draft Orders</label>
 </ListView>

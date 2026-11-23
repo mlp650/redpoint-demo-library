@@ -41,9 +41,9 @@ CUSTOMER_STATUS = ['Active', 'Lapsed', 'Prospect']
 DEPT_TYPES = ['Career', 'Combination', 'Volunteer', 'Industrial Brigade']
 TERRITORIES = ['Sioux Falls Metro', 'East River SD', 'West River SD', 'North Dakota', 'Minnesota and Iowa']
 ROLES = ['Fire Chief', 'Assistant Chief', 'Battalion Chief', 'Captain', 'Training Officer', 'Fire Board', 'Purchasing', 'Safety Manager']
-RELATIONSHIP = ['Known', 'Not Yet Met', 'No Longer There']
-PRODUCT_LINES = ['SCBA and Respiratory', 'Turnout Gear and PPE', 'Hose and Nozzles', 'Rescue Tools', 'Detection and Thermal Imaging', 'Service and Testing']
-SAGE_STATUS = ['Open', 'Shipped', 'Invoiced', 'Paid']
+RELATIONSHIP = [('Known', 'Met'), 'Not Yet Met', 'No Longer There']   # value Known, label Met (Nov 23)
+PRODUCT_LINES = ['Gear Cleaning and Inspection', 'Apparatus Fabrication', 'SCBA and Respiratory', 'Turnout Gear and PPE', 'Hose and Nozzles', 'Rescue Tools', 'Detection and Thermal Imaging', 'Service and Testing']
+ORDER_STATUS = ['Draft', 'Activated']   # Heiman's orders are Draft or Activated (Scott, Nov 23)
 ENTERED_BY = ['Sales Rep', 'Sales Support']
 VISIT_RESULT = ['Quote Requested', 'Follow-Up Needed', 'Relationship Visit', 'No One Available']
 SUPPORT_STATUS = ['New', 'In Progress', 'Quote Sent']
@@ -79,7 +79,7 @@ def field(obj, api, label, ftype, **k):
     if 'desc' in k: e['description'] = k['desc']
     lines = [x(t, e[t]) for t in sorted(e)]
     if 'values' in k:
-        vals = ''.join(f'\n            <value>\n                <fullName>{esc(v)}</fullName>\n                <default>false</default>\n                <label>{esc(v)}</label>\n            </value>' for v in k['values'])
+        vals = ''.join(f'\n            <value>\n                <fullName>{esc(v[0] if isinstance(v, tuple) else v)}</fullName>\n                <default>false</default>\n                <label>{esc(v[1] if isinstance(v, tuple) else v)}</label>\n            </value>' for v in k['values'])
         lines.append(f'    <valueSet>\n        <restricted>true</restricted>\n        <valueSetDefinition>\n            <sorted>false</sorted>{vals}\n        </valueSetDefinition>\n    </valueSet>')
     write(f'{P}/objects/{obj}/fields/{api}.field-meta.xml', wrap('CustomField', '\n'.join(lines)))
     add('CustomField', f'{obj}.{api}')
@@ -88,7 +88,7 @@ def field(obj, api, label, ftype, **k):
 
 # --- Account: what the rep sees before walking in (Sage summary + visit planning) ---
 A = 'Account'
-field(A, 'Heiman_Sage_Customer_No_RPDemo__c', 'Sage Customer #', 'Text', length=20,
+field(A, 'Heiman_Sage_Customer_No_RPDemo__c', 'Sage Customer Number', 'Text', length=20,
       help='The customer number in Sage. Orders only sync for departments that have one.')
 field(A, 'Heiman_Customer_Status_RPDemo__c', 'Customer Status', 'Picklist', values=CUSTOMER_STATUS,
       help='Active: bought in the last 12 months. Lapsed: bought before, nothing in 12 months. Prospect: never bought.')
@@ -117,7 +117,7 @@ field(A, 'Heiman_Next_Visit_Focus_RPDemo__c', 'Next Visit Focus', 'Text', length
 C = 'Contact'
 field(C, 'Heiman_Department_Role_RPDemo__c', 'Department Role', 'Picklist', values=ROLES)
 field(C, 'Heiman_Relationship_RPDemo__c', 'Relationship', 'Picklist', values=RELATIONSHIP,
-      help='Known: we have met them. Not Yet Met: on file, no visit with them yet. No Longer There: left or retired.')
+      help='Met: a rep has met them. Not Yet Met: on file, no visit with them yet. No Longer There: left or retired.')
 
 # --- Product2: the catalog the order lines point at ---
 field('Product2', 'Heiman_Product_Line_RPDemo__c', 'Product Line', 'Picklist', values=PRODUCT_LINES)
@@ -147,16 +147,16 @@ def cobj(api, label, plural, name_label, desc, compact, autonum=None, controlled
     write(f'{P}/objects/{api}/{api}.object-meta.xml', wrap('CustomObject', body))
     add('CustomObject', api)
 
-cobj(ORD, 'Sales Order', 'Sales Orders', 'Sage Order #', 'Orders and invoices synced from Sage (Heiman Fire, RPDemo).', 'Heiman_Sales_Order_RPDemo')
+cobj(ORD, 'Sales Order', 'Sales Orders', 'Sage Order Number', 'Orders and invoices synced from Sage (Heiman Fire, RPDemo).', 'Heiman_Sales_Order_RPDemo')
 cobj(LINE, 'Order Line', 'Order Lines', 'Line', 'Line items on a Sage order (Heiman Fire, RPDemo).', 'Heiman_Order_Line_RPDemo',
      autonum='OL-{00000}', controlled=True)
 
 for o in (ORD, LINE):
     field(o, 'RPDemo_Key__c', 'RPDemo Key', 'Text', length=100, external=True)
 field(ORD, 'Account_RPDemo__c', 'Fire Department', 'Lookup', to='Account', rlabel='Sales Orders', rname='Heiman_Sales_Orders')
-field(ORD, 'Order_Date_RPDemo__c', 'Order Date', 'Date')
-field(ORD, 'Sage_Status_RPDemo__c', 'Sage Status', 'Picklist', values=SAGE_STATUS)
-field(ORD, 'PO_Number_RPDemo__c', 'PO Number', 'Text', length=40)
+field(ORD, 'Order_Date_RPDemo__c', 'Order Start Date', 'Date')
+field(ORD, 'Sage_Status_RPDemo__c', 'Status', 'Picklist', values=ORDER_STATUS)
+field(ORD, 'PO_Number_RPDemo__c', 'Customer PO', 'Text', length=40)
 field(ORD, 'Invoice_Number_RPDemo__c', 'Invoice #', 'Text', length=30)
 field(ORD, 'Invoice_Date_RPDemo__c', 'Invoice Date', 'Date')
 field(ORD, 'Entered_By_RPDemo__c', 'Entered By', 'Picklist', values=ENTERED_BY,
@@ -170,7 +170,7 @@ field(LINE, 'Unit_Price_RPDemo__c', 'Unit Price', 'Currency', precision=12, scal
 field(LINE, 'Line_Total_RPDemo__c', 'Line Total', 'Currency', precision=14, scale=2)
 field(LINE, 'Product_Line_RPDemo__c', 'Product Line', 'Formula', returns='Text',
       formula='TEXT(Product_RPDemo__r.Heiman_Product_Line_RPDemo__c)')
-field(ORD, 'Order_Total_RPDemo__c', 'Order Total', 'Summary', fk=f'{LINE}.Sales_Order_RPDemo__c', of=f'{LINE}.Line_Total_RPDemo__c')
+field(ORD, 'Order_Total_RPDemo__c', 'Order Amount', 'Summary', fk=f'{LINE}.Sales_Order_RPDemo__c', of=f'{LINE}.Line_Total_RPDemo__c')
 
 for o, motif in ((ORD, 'Custom98: Truck'), (LINE, 'Custom13: Box')):
     write(f'{P}/tabs/{o}.tab-meta.xml', wrap('CustomTab', x('customObject', 'true') + '\n' + x('motif', motif)))
@@ -218,7 +218,7 @@ compact(LINE, 'Heiman_Order_Line_RPDemo', 'Heiman Order Line (RPDemo)', ['Name',
 def rectype(obj, name, label, desc, comp, picks):
     b = [x('fullName', name), x('active', 'true'), x('compactLayoutAssignment', comp), x('description', desc), x('label', label)]
     for pk, vals in picks.items():
-        v = ''.join(f'\n        <values>\n            <fullName>{esc(s)}</fullName>\n            <default>false</default>\n        </values>' for s in vals)
+        v = ''.join(f'\n        <values>\n            <fullName>{esc(s[0] if isinstance(s, tuple) else s)}</fullName>\n            <default>false</default>\n        </values>' for s in vals)
         b.append(f'    <picklistValues>\n        <picklist>{pk}</picklist>{v}\n    </picklistValues>')
     write(f'{P}/objects/{obj}/recordTypes/{name}.recordType-meta.xml', wrap('RecordType', '\n'.join(b)))
     add('RecordType', f'{obj}.{name}')
@@ -262,7 +262,7 @@ lv('Product2', 'Heiman_Products', 'Heiman – Products', ['PRODUCT2.NAME', 'PROD
    [('Heiman_Product_Line_RPDemo__c', 'notEqual', '')])
 OCOLS = ['NAME', 'Account_RPDemo__c', 'Order_Date_RPDemo__c', 'Sage_Status_RPDemo__c', 'Order_Total_RPDemo__c', 'Invoice_Number_RPDemo__c', 'Entered_By_RPDemo__c']
 lv(ORD, 'Heiman_All_Sales_Orders', 'Heiman – All Sales Orders', OCOLS, [])
-lv(ORD, 'Heiman_Open_and_Shipped', 'Heiman – Open and Shipped', OCOLS, [('Sage_Status_RPDemo__c', 'equals', 'Open,Shipped')])
+lv(ORD, 'Heiman_Open_and_Shipped', 'Heiman – Draft Orders', OCOLS, [('Sage_Status_RPDemo__c', 'equals', 'Draft')])   # API name kept from v1
 lv(ORD, 'Heiman_Entered_by_Sales_Support', 'Heiman – Entered by Sales Support', OCOLS, [('Entered_By_RPDemo__c', 'equals', 'Sales Support')])
 lv(LINE, 'Heiman_All_Order_Lines', 'Heiman – All Order Lines',
    ['NAME', 'Sales_Order_RPDemo__c', 'Product_RPDemo__c', 'Quantity_RPDemo__c', 'Line_Total_RPDemo__c', 'Product_Line_RPDemo__c'], [])

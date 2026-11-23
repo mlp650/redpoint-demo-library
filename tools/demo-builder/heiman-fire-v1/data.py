@@ -92,32 +92,45 @@ def slug(name):
     return ''.join(ch for ch in name.lower().replace('&', 'and') if ch.isalnum())[:22]
 
 # ---------------------------------------------------------------- products (the Sage catalog)
-PRODUCTS = [  # code, name, line, list price
-    ('HF-SC-4500', 'SCBA Pack, 4500 psi, 45-Minute', 'SCBA and Respiratory', 8950),
-    ('HF-SC-CYL45', 'SCBA Cylinder, 45-Minute Carbon', 'SCBA and Respiratory', 1450),
-    ('HF-SC-MASK', 'SCBA Facepiece with Voice Amp', 'SCBA and Respiratory', 640),
-    ('HF-SC-RIT', 'RIT Air Pack and Bag', 'SCBA and Respiratory', 3200),
-    ('HF-TG-COAT', 'Structural Turnout Coat', 'Turnout Gear and PPE', 2150),
-    ('HF-TG-PANT', 'Structural Turnout Pants', 'Turnout Gear and PPE', 1480),
-    ('HF-TG-HELM', 'Structural Helmet, Traditional', 'Turnout Gear and PPE', 425),
-    ('HF-TG-BOOT', 'Leather Structural Boots', 'Turnout Gear and PPE', 395),
-    ('HF-TG-GLOVE', 'Structural Firefighting Gloves', 'Turnout Gear and PPE', 95),
-    ('HF-TG-HOOD', 'Particulate-Blocking Hood', 'Turnout Gear and PPE', 68),
-    ('HF-TG-WILD', 'Wildland Shirt and Pants Set', 'Turnout Gear and PPE', 310),
-    ('HF-HN-175', 'Attack Hose 1.75 in x 50 ft', 'Hose and Nozzles', 315),
-    ('HF-HN-250', 'Attack Hose 2.5 in x 50 ft', 'Hose and Nozzles', 425),
-    ('HF-HN-LDH5', 'Supply Hose 5 in x 100 ft', 'Hose and Nozzles', 1150),
-    ('HF-HN-COMBO', 'Combination Nozzle, 1.5 in', 'Hose and Nozzles', 1050),
-    ('HF-HN-SMOOTH', 'Smooth Bore Nozzle and Shutoff', 'Hose and Nozzles', 780),
-    ('HF-RT-SPREAD', 'Battery Rescue Spreader', 'Rescue Tools', 11800),
-    ('HF-RT-CUTTER', 'Battery Rescue Cutter', 'Rescue Tools', 10600),
-    ('HF-RT-STRUT', 'Stabilization Strut Kit', 'Rescue Tools', 3400),
+PRODUCTS = [  # internal code, name (Heiman's naming style), product line, price
+    # Gear cleaning, inspection and repair (Heiman's own 4519 service codes)
+    ('HF-GC-CAC', 'Coat, Advanced Cleaning', 'Gear Cleaning and Inspection', 75),
+    ('HF-GC-PAC', 'Pant, Advanced Cleaning', 'Gear Cleaning and Inspection', 60),
+    ('HF-GC-CAI', 'Coat, Advanced Inspection', 'Gear Cleaning and Inspection', 45),
+    ('HF-GC-PAI', 'Pant, Advanced Inspection', 'Gear Cleaning and Inspection', 40),
+    ('HF-GC-REPAIR', 'Repairs, Inspections, & Cleaning', 'Gear Cleaning and Inspection', 150),
+    # Apparatus fabrication and installs (per spec)
+    ('HF-FB-HBC', 'Hosebed Cover per Spec', 'Apparatus Fabrication', 1850),
+    ('HF-FB-HBCR', 'Hose Bed Cover Repair', 'Apparatus Fabrication', 350),
+    ('HF-FB-WC', 'Webbing Cover', 'Apparatus Fabrication', 220),
+    ('HF-FB-PANEL', 'Letter Panel, Per Spec', 'Apparatus Fabrication', 480),
+    ('HF-FB-PLATE', 'Custom Name Plate', 'Apparatus Fabrication', 95),
+    ('HF-FB-PUMP', 'Seko Pump Install', 'Apparatus Fabrication', 1200),
+    # Equipment, vendor part numbers
+    ('HF-SC-4500', 'SCBA, 4500 PSI 45-Min Pack', 'SCBA and Respiratory', 8950),
+    ('HF-SC-CYL45', 'SCBA Cylinder, 45-Min Carbon', 'SCBA and Respiratory', 1450),
+    ('HF-SC-MASK', 'SCBA Facepiece w/ Voice Amp', 'SCBA and Respiratory', 640),
+    ('HF-TG-COAT', 'Coat, Structural Turnout', 'Turnout Gear and PPE', 2150),
+    ('HF-TG-PANT', 'Pant, Structural Turnout', 'Turnout Gear and PPE', 1480),
+    ('HF-TG-HELM', 'Helmet, Structural Traditional', 'Turnout Gear and PPE', 425),
+    ('HF-TG-BOOT', 'Boot, Leather Structural', 'Turnout Gear and PPE', 395),
+    ('HF-TG-GLOVE', 'Glove, Structural', 'Turnout Gear and PPE', 95),
+    ('HF-TG-HOOD', 'Hood, Particulate Blocking', 'Turnout Gear and PPE', 68),
+    ('HF-TG-WILD', 'Wildland Shirt & Pant Set', 'Turnout Gear and PPE', 310),
+    ('HF-HN-175', 'Attack Hose 1.75 x 50', 'Hose and Nozzles', 315),
+    ('HF-HN-250', 'Attack Hose 2.5 x 50', 'Hose and Nozzles', 425),
+    ('HF-HN-LDH5', 'Supply Hose 5 x 100', 'Hose and Nozzles', 1150),
+    ('HF-HN-COMBO', 'Nozzle, Combination 1.5', 'Hose and Nozzles', 1050),
+    ('HF-HN-SMOOTH', 'Nozzle, Smooth Bore w/ Shutoff', 'Hose and Nozzles', 780),
+    ('HF-RT-SPREAD', 'Spreader, Battery Rescue', 'Rescue Tools', 11800),
+    ('HF-RT-CUTTER', 'Cutter, Battery Rescue', 'Rescue Tools', 10600),
+    ('HF-RT-STRUT', 'Kodiak VSS Deluxe Kit', 'Rescue Tools', 3620),
+    ('HF-RT-TRI', 'Kodiak VSS Tri Strut Deluxe Kit', 'Rescue Tools', 4975),
     ('HF-DT-TIC', 'Thermal Imaging Camera', 'Detection and Thermal Imaging', 6900),
-    ('HF-DT-GAS4', 'Four-Gas Detector', 'Detection and Thermal Imaging', 1650),
-    ('HF-SV-FLOW', 'SCBA Annual Flow Test (per pack)', 'Service and Testing', 95),
-    ('HF-SV-HOSE', 'Hose Testing (per length)', 'Service and Testing', 6),
+    ('HF-DT-GAS4', 'Gas Detector, 4-Gas', 'Detection and Thermal Imaging', 1650),
+    ('HF-SV-FLOW', 'SCBA Annual Flow Test', 'Service and Testing', 95),
+    ('HF-SV-HOSE', 'Hose Testing, Per Length', 'Service and Testing', 6),
     ('HF-SV-PUMP', 'Apparatus Pump Test', 'Service and Testing', 650),
-    ('HF-SV-PM', 'Apparatus Preventive Maintenance', 'Service and Testing', 1250),
 ]
 PROD = {code: (f'{PFX}prod-{i:04d}', name, line, price) for i, (code, name, line, price) in enumerate(PRODUCTS, 1)}
 
@@ -131,12 +144,19 @@ BASKETS = [
     ('SCBA packs and facepieces', [('HF-SC-4500', 2, 6), ('HF-SC-MASK', 2, 6)]),
     ('Annual SCBA flow testing', [('HF-SV-FLOW', 8, 30)]),
     ('Annual hose testing', [('HF-SV-HOSE', 20, 80)]),
-    ('Pump test and preventive maintenance', [('HF-SV-PUMP', 1, 2), ('HF-SV-PM', 1, 2)]),
+    ('Apparatus pump test', [('HF-SV-PUMP', 1, 2)]),
     ('Thermal imaging camera', [('HF-DT-TIC', 1, 2)]),
     ('Gas detectors', [('HF-DT-GAS4', 2, 4)]),
-    ('Battery extrication tools', [('HF-RT-SPREAD', 1, 1), ('HF-RT-CUTTER', 1, 1), ('HF-RT-STRUT', 0, 1)]),
+    ('Battery extrication tools', [('HF-RT-SPREAD', 1, 1), ('HF-RT-CUTTER', 1, 1)]),
     ('Wildland gear', [('HF-TG-WILD', 4, 12)]),
     ('Helmets', [('HF-TG-HELM', 4, 10)]),
+    ('Annual gear advanced cleaning and inspection', [('HF-GC-CAC', 10, 30), ('HF-GC-PAC', 10, 30), ('HF-GC-CAI', 10, 30), ('HF-GC-PAI', 10, 30)]),
+    ('Gear repairs', [('HF-GC-REPAIR', 2, 8)]),
+    ('Hosebed cover per spec', [('HF-FB-HBC', 1, 1), ('HF-FB-WC', 0, 2)]),
+    ('Hose bed cover repair', [('HF-FB-HBCR', 1, 2)]),
+    ('Letter panels and name plates', [('HF-FB-PANEL', 2, 4), ('HF-FB-PLATE', 1, 3)]),
+    ('Pump install', [('HF-FB-PUMP', 1, 1)]),
+    ('Vehicle stabilization kits', [('HF-RT-STRUT', 1, 1), ('HF-RT-TRI', 1, 1)]),
 ]
 SIZE = {'Career': 1.8, 'Combination': 1.2, 'Volunteer': 0.7, 'Industrial Brigade': 1.0}
 
@@ -146,8 +166,8 @@ def add_order(acct, days_ago, summary, items, po=None, entered=None):
     n = len(orders) + 1
     a = ACC[acct]
     key = f'{PFX}so-{n:04d}'
-    status = 'Open' if days_ago <= 9 else 'Shipped' if days_ago <= 24 else 'Invoiced' if days_ago <= 70 else 'Paid'
-    inv_date = days_ago - rnd.randint(5, 14) if status in ('Invoiced', 'Paid') else None
+    status = 'Draft' if days_ago <= 3 else 'Activated'   # Heiman's real order statuses
+    inv_date = days_ago - rnd.randint(5, 14) if days_ago > 24 else None   # invoiced a week or two after it ships
     disc = {'Career': 0.92, 'Combination': 0.95, 'Volunteer': 0.97, 'Industrial Brigade': 0.94}[a['dtype']]
     total = 0
     for code, qty in items:
@@ -160,10 +180,10 @@ def add_order(acct, days_ago, summary, items, po=None, entered=None):
         total += unit * qty
     if entered is None:   # the sales support coordinator started about six weeks ago
         entered = 'Sales Support' if days_ago <= 45 and rnd.random() < 0.85 else 'Sales Rep'
-    orders.append({'RPDemo_Key__c': key, 'Name': f'SO-{240000 + n * 37}', 'Account_RPDemo__c@Account': acct,
+    orders.append({'RPDemo_Key__c': key, 'Name': f'0{781000 + n * 37}', 'Account_RPDemo__c@Account': acct,
                    'Order_Date_RPDemo__c': f'D-{days_ago}', 'Sage_Status_RPDemo__c': status,
-                   'PO_Number_RPDemo__c': po if po is not None else (f'PO-{rnd.randint(1000, 9999)}' if rnd.random() < 0.6 else ''),
-                   'Invoice_Number_RPDemo__c': f'INV-{180000 + n * 11}' if inv_date is not None else '',
+                   'PO_Number_RPDemo__c': po if po is not None else (f'{rnd.randint(1000, 9999)}' if rnd.random() < 0.6 else ''),
+                   'Invoice_Number_RPDemo__c': f'{180000 + n * 11}' if inv_date is not None else '',
                    'Invoice_Date_RPDemo__c': f'D-{max(inv_date, 0)}' if inv_date is not None else '',
                    'Entered_By_RPDemo__c': entered, 'Order_Summary_RPDemo__c': summary, 'OwnerId@User': a['owner'], '_days': days_ago, '_acct': acct, '_total': total})
 
@@ -180,12 +200,12 @@ add_order(R1, 302, 'Annual SCBA flow testing', [('HF-SV-FLOW', 22)], po='', ente
 add_order(R1, 505, 'Thermal imaging camera', [('HF-DT-TIC', 1)], po='PO-22650', entered='Sales Rep')
 add_order(R2, 71, 'Gloves, hoods and boots restock', [('HF-TG-GLOVE', 12), ('HF-TG-HOOD', 12)], po='', entered='Sales Rep')
 add_order(R2, 214, 'SCBA cylinders', [('HF-SC-CYL45', 6)], po='PO-1187', entered='Sales Rep')
-add_order(R2, 420, 'Wildland gear', [('HF-TG-WILD', 8)], po='PO-1121', entered='Sales Rep')
+add_order(R2, 420, 'Hosebed cover per spec', [('HF-FB-HBC', 1), ('HF-FB-WC', 2)], po='PO-1121', entered='Sales Rep')
 add_order(R4, 458, 'SCBA packs and facepieces', [('HF-SC-4500', 4), ('HF-SC-MASK', 4)], po='PO-3302', entered='Sales Rep')
 add_order(R4, 612, 'Supply hose replacement', [('HF-HN-LDH5', 4), ('HF-HN-250', 4)], po='PO-3210', entered='Sales Rep')
 add_order(R5, 33, 'Annual hose testing', [('HF-SV-HOSE', 140)], po='SF-PO-88412', entered='Sales Support')
 add_order(R5, 151, 'Attack hose and nozzles', [('HF-HN-175', 20), ('HF-HN-SMOOTH', 4)], po='SF-PO-87790', entered='Sales Rep')
-add_order(R5, 262, 'Gas detectors', [('HF-DT-GAS4', 6)], po='SF-PO-87211', entered='Sales Rep')
+add_order(R5, 262, 'Annual gear advanced cleaning and inspection', [('HF-GC-CAC', 36), ('HF-GC-PAC', 36), ('HF-GC-CAI', 36), ('HF-GC-PAI', 36)], po='SF-PO-87211', entered='Sales Rep')
 add_order(R5, 389, 'SCBA cylinders', [('HF-SC-CYL45', 24)], po='SF-PO-86530', entered='Sales Rep')
 
 for a in accounts:
@@ -202,7 +222,7 @@ for a in accounts:
     a['last12'] = round(sum(o['_total'] for o in mine if o['_days'] <= 365))
     a['prior12'] = round(sum(o['_total'] for o in mine if 365 < o['_days'] <= 730))
     a['last_purchase'] = f"D-{min(o['_days'] for o in mine)}" if mine else ''
-    a['sage_no'] = f"C{10000 + DEPTS.index(next(d for d in DEPTS if d[1] == a['name'])) * 173 % 89999}" if mine else ''
+    a['sage_no'] = f"00{28000 + DEPTS.index(next(d for d in DEPTS if d[1] == a['name'])) * 37:05d}" if mine else ''   # like 0028138
     expect = 'Active' if a['last12'] else 'Lapsed' if mine else 'Prospect'
     assert expect == a['status'], (a['name'], expect, a['status'])
 
@@ -380,7 +400,18 @@ def save(name, rows, cols=None):
         w = csv.writer(fh, quoting=csv.QUOTE_ALL, lineterminator='\n'); w.writerow(cols)
         for r in rows: w.writerow([r.get(c, '') for c in cols])
 
-save('01_Product2.csv', [{'RPDemo_Key__c': k, 'Name': n, 'ProductCode': code, 'IsActive': 'true', 'Heiman_Product_Line_RPDemo__c': line}
+CODES = {'HF-GC-CAC': '4519-CAC', 'HF-GC-PAC': '4519-PAC', 'HF-GC-CAI': '4519-CAI', 'HF-GC-PAI': '4519-PAI', 'HF-GC-REPAIR': '4519-REPAIR',
+         'HF-FB-HBC': '4519-HBC-S', 'HF-FB-HBCR': '4519-HBC-REPAIR-S', 'HF-FB-WC': '4519-WC', 'HF-FB-PANEL': '4519-PANEL-S',
+         'HF-FB-PLATE': '4519-NAMEPLATE', 'HF-FB-PUMP': '4519-INSTALL-S',
+         'HF-SC-4500': '1610-SCB.450.045.1', 'HF-SC-CYL45': '1610-CYL.450.045.2', 'HF-SC-MASK': '1610-MSK.200.010.1',
+         'HF-TG-COAT': '1420-TOG.100.201.4', 'HF-TG-PANT': '1420-TOG.100.202.4', 'HF-TG-HELM': '1420-HLM.110.001.2', 'HF-TG-BOOT': '1420-BT.120.300.1',
+         'HF-TG-GLOVE': '1420-GLV.130.010.3', 'HF-TG-HOOD': '1420-HD.140.020.1', 'HF-TG-WILD': '1420-WLD.150.050.2',
+         'HF-HN-175': '1210-HSE.175.050.1', 'HF-HN-250': '1210-HSE.250.050.1', 'HF-HN-LDH5': '1210-LDH.500.100.1',
+         'HF-HN-COMBO': '1220-NOZ.150.100.2', 'HF-HN-SMOOTH': '1220-NOZ.150.200.1', 'HF-RT-SPREAD': '1810-ART.300.101.1',
+         'HF-RT-CUTTER': '1810-ART.300.102.1', 'HF-RT-STRUT': '1810-ART.500.102.2', 'HF-RT-TRI': '1984-ART5001033',
+         'HF-DT-TIC': '1710-TIC.100.001.3', 'HF-DT-GAS4': '1710-GAS.400.001.1', 'HF-SV-FLOW': '9010-SVC-SCB-FLOW',
+         'HF-SV-HOSE': '9010-SVC-HSE-TEST', 'HF-SV-PUMP': '9010-SVC-PMP-TEST'}
+save('01_Product2.csv', [{'RPDemo_Key__c': k, 'Name': n, 'ProductCode': CODES[code], 'Description': n, 'IsActive': 'true', 'Heiman_Product_Line_RPDemo__c': line}
                          for code, (k, n, line, _) in PROD.items()])
 save('02_Account.csv', [{'RPDemo_Key__c': a['key'], 'Name': a['name'], 'Phone': a['phone'],
                          'BillingStreet': a['street'], 'BillingCity': a['city'], 'BillingStateCode': a['state'], 'BillingPostalCode': a['zip'], 'BillingCountryCode': 'US',
@@ -404,7 +435,7 @@ plan = {
         {'file': '02_Account.csv', 'object': 'Account', 'mode': 'upsert', 'recordType': 'Heiman_Fire_Department_RPDemo'},
         {'file': '03_Contact.csv', 'object': 'Contact', 'mode': 'upsert', 'recordType': 'Heiman_Contact_RPDemo'},
         {'file': '04_Sales_Order.csv', 'object': 'Heiman_Sales_Order_RPDemo__c', 'mode': 'upsert'},
-        {'file': '05_Order_Line.csv', 'object': 'Heiman_Order_Line_RPDemo__c', 'mode': 'upsert'},
+        {'file': '05_Order_Line.csv', 'object': 'Heiman_Order_Line_RPDemo__c', 'mode': 'replace', 'replaceWhere': "RPDemo_Key__c LIKE 'heiman-ol-%'"},   # replace: a regenerated file never leaves old lines behind
         {'file': '06_Task_Visit.csv', 'object': 'Task', 'mode': 'replace', 'replaceWhere': "RPDemo_Key__c LIKE 'heiman-visit-%'"},
         {'file': '07_Task_Follow_Up.csv', 'object': 'Task', 'mode': 'replace', 'replaceWhere': "RPDemo_Key__c LIKE 'heiman-task-%'"},
     ],

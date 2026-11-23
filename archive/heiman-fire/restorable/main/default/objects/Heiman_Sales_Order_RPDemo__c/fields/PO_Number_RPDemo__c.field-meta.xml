@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>PO_Number_RPDemo__c</fullName>
-    <label>PO Number</label>
+    <label>Customer PO</label>
     <length>40</length>
     <required>false</required>
     <type>Text</type>

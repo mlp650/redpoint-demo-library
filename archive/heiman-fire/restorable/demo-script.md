@@ -18,8 +18,8 @@ Open from the **Heiman Fire** app. Have the route saved and the dashboard refres
   sales, and the focus line ("Gear shipped 2 weeks ago: confirm fit. Meet Cody...").
 - Open the record > Related > **Who We Know**: Chief Kessler and the board treasurer are known. Cody Vanderwal, the
   new training officer, is **Not Yet Met**. "That's who to ask for today."
-- **Orders and Invoices**: the turnout gear order (Shipped, entered by Sales Support), the hose order (Paid,
-  invoice #). "Read-only for the rep, at the touch of a button," which is what Ben asked for.
+- **Orders and Invoices**: the turnout gear order (Activated, entered by Sales Support), the hose order with its
+  invoice #. "Read-only for the rep, at the touch of a button," which is what Ben asked for.
 
 ## 3. A station we've never sold to (1 min)
 
@@ -31,7 +31,7 @@ Open from the **Heiman Fire** app. Have the route saved and the dashboard refres
 - Stop 3, **Prairie Ridge** (Harrisburg): **Check In**, then **Check Out**. Fill in the form as in maps-setup step 7:
   spoke with Megan Ruiz, Chief Olander is retiring, wants SCBA cylinder pricing, **Send to Sales Support**.
 - "Thirty seconds in the truck. The rep doesn't build the quote; this goes to your sales support coordinator."
-- Open Reports > **Quote Requests for Sales Support**: the request is on top, next to the three already waiting.
+- Open Reports > **Quote Requests for Sales Support**: the request is on top, next to the two already waiting.
 - **Contact Changes from Visits**: the retirement is there for the coordinator and for marketing. Ben's
   customer-change form, done from the field.
 

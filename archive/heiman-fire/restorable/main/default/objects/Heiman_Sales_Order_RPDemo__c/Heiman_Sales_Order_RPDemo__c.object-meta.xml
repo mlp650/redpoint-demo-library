@@ -15,7 +15,7 @@
     <enableStreamingApi>true</enableStreamingApi>
     <label>Sales Order</label>
     <nameField>
-        <label>Sage Order #</label>
+        <label>Sage Order Number</label>
         <type>Text</type>
     </nameField>
     <pluralLabel>Sales Orders</pluralLabel>

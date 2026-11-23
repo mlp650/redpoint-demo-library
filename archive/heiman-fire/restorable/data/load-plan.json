@@ -33,7 +33,8 @@
     {
       "file": "05_Order_Line.csv",
       "object": "Heiman_Order_Line_RPDemo__c",
-      "mode": "upsert"
+      "mode": "replace",
+      "replaceWhere": "RPDemo_Key__c LIKE 'heiman-ol-%'"
     },
     {
       "file": "06_Task_Visit.csv",

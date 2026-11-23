@@ -8,6 +8,14 @@
     <picklistValues>
         <picklist>Heiman_Product_Line_RPDemo__c</picklist>
         <values>
+            <fullName>Gear Cleaning and Inspection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apparatus Fabrication</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>SCBA and Respiratory</fullName>
             <default>false</default>
         </values>

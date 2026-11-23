@@ -9,6 +9,16 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
+                <fullName>Gear Cleaning and Inspection</fullName>
+                <default>false</default>
+                <label>Gear Cleaning and Inspection</label>
+            </value>
+            <value>
+                <fullName>Apparatus Fabrication</fullName>
+                <default>false</default>
+                <label>Apparatus Fabrication</label>
+            </value>
+            <value>
                 <fullName>SCBA and Respiratory</fullName>
                 <default>false</default>
                 <label>SCBA and Respiratory</label>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Sage_Status_RPDemo__c</fullName>
-    <label>Sage Status</label>
+    <label>Status</label>
     <required>false</required>
     <type>Picklist</type>
     <valueSet>
@@ -9,24 +9,14 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>Open</fullName>
+                <fullName>Draft</fullName>
                 <default>false</default>
-                <label>Open</label>
+                <label>Draft</label>
             </value>
             <value>
-                <fullName>Shipped</fullName>
+                <fullName>Activated</fullName>
                 <default>false</default>
-                <label>Shipped</label>
-            </value>
-            <value>
-                <fullName>Invoiced</fullName>
-                <default>false</default>
-                <label>Invoiced</label>
-            </value>
-            <value>
-                <fullName>Paid</fullName>
-                <default>false</default>
-                <label>Paid</label>
+                <label>Activated</label>
             </value>
         </valueSetDefinition>
     </valueSet>
