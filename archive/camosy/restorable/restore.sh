@@ -12,10 +12,14 @@ sf project deploy start --metadata-dir "$DIR/package" --target-org "$ORG" --dry-
 grep -q "Status: Succeeded" "$DIR/restore-validate.txt" || { echo "Validation failed. Nothing was deployed."; exit 1; }
 rm -f "$DIR/restore-validate.txt"
 echo "2/4  Deploying"
-sf project deploy start --metadata-dir "$DIR/package" --target-org "$ORG" --wait 30 || exit 1
+# Judge the deploy by what it prints, not its exit code: on Windows the CLI can exit non-zero after a deploy that
+# succeeded (an update notice is enough), which used to stop the restore here with no message.
+sf project deploy start --metadata-dir "$DIR/package" --target-org "$ORG" --wait 30 2>&1 | tee "$DIR/restore-deploy.txt"
+grep -q "Status: Succeeded" "$DIR/restore-deploy.txt" || { echo "DEPLOY FAILED. See the table above (saved to $DIR/restore-deploy.txt)."; exit 1; }
+rm -f "$DIR/restore-deploy.txt"
 echo "3/4  Access"
 sf org assign permset --target-org "$ORG" --name Camosy_Archive_Access >/dev/null 2>&1 && echo "     assigned" || echo "     already assigned"
 echo "4/4  Sample records"
-"$NODE" "$DIR/data/load-sample.js" "$ORG"
+"$NODE" "$DIR/data/load-sample.js" "$ORG" || { echo "SAMPLE RECORDS DID NOT LOAD. See the message above."; exit 1; }
 echo
 echo "Camosy restored into $ORG. App Launcher > Camosy > Opportunities > 'Camosy Opportunities' list view."
