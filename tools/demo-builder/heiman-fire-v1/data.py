@@ -180,7 +180,7 @@ def add_order(acct, days_ago, summary, items, po=None, entered=None):
         total += unit * qty
     if entered is None:   # the sales support coordinator started about six weeks ago
         entered = 'Sales Support' if days_ago <= 45 and rnd.random() < 0.85 else 'Sales Rep'
-    orders.append({'RPDemo_Key__c': key, 'Name': f'0{781000 + n * 37}', 'Account_RPDemo__c@Account': acct,
+    orders.append({'RPDemo_Key__c': key, 'Name': f'{9100 + n * 7:08d}', 'Account_RPDemo__c@Account': acct,
                    'Order_Date_RPDemo__c': f'D-{days_ago}', 'Sage_Status_RPDemo__c': status,
                    'PO_Number_RPDemo__c': po if po is not None else (f'{rnd.randint(1000, 9999)}' if rnd.random() < 0.6 else ''),
                    'Invoice_Number_RPDemo__c': f'{180000 + n * 11}' if inv_date is not None else '',

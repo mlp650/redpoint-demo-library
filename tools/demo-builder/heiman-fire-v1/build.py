@@ -94,7 +94,7 @@ field(A, 'Heiman_Customer_Status_RPDemo__c', 'Customer Status', 'Picklist', valu
       help='Active: bought in the last 12 months. Lapsed: bought before, nothing in 12 months. Prospect: never bought.')
 field(A, 'Heiman_Department_Type_RPDemo__c', 'Department Type', 'Picklist', values=DEPT_TYPES)
 field(A, 'Heiman_Territory_RPDemo__c', 'Territory', 'Picklist', values=TERRITORIES)
-field(A, 'Heiman_Last_Purchase_RPDemo__c', 'Last Purchase', 'Date', help='Date of the most recent order in Sage.')
+field(A, 'Heiman_Last_Purchase_RPDemo__c', 'Last Purchase', 'Date', help='Date of the most recent order.')
 field(A, 'Heiman_Sales_12_Months_RPDemo__c', 'Sales (Last 12 Months)', 'Currency', precision=14, scale=0)
 field(A, 'Heiman_Sales_Prior_12_Months_RPDemo__c', 'Sales (Prior 12 Months)', 'Currency', precision=14, scale=0)
 field(A, 'Heiman_Sales_Trend_RPDemo__c', 'Sales Trend', 'Formula', returns='Text', formula=(
@@ -147,14 +147,14 @@ def cobj(api, label, plural, name_label, desc, compact, autonum=None, controlled
     write(f'{P}/objects/{api}/{api}.object-meta.xml', wrap('CustomObject', body))
     add('CustomObject', api)
 
-cobj(ORD, 'Sales Order', 'Sales Orders', 'Sage Order Number', 'Orders and invoices synced from Sage (Heiman Fire, RPDemo).', 'Heiman_Sales_Order_RPDemo')
-cobj(LINE, 'Order Line', 'Order Lines', 'Line', 'Line items on a Sage order (Heiman Fire, RPDemo).', 'Heiman_Order_Line_RPDemo',
+cobj(ORD, 'Sales Order', 'Sales Orders', 'Order Number', 'Orders and invoices (Heiman Fire, RPDemo).', 'Heiman_Sales_Order_RPDemo')
+cobj(LINE, 'Order Line', 'Order Lines', 'Line', 'Line items on an order (Heiman Fire, RPDemo).', 'Heiman_Order_Line_RPDemo',
      autonum='OL-{00000}', controlled=True)
 
 for o in (ORD, LINE):
     field(o, 'RPDemo_Key__c', 'RPDemo Key', 'Text', length=100, external=True)
 field(ORD, 'Account_RPDemo__c', 'Fire Department', 'Lookup', to='Account', rlabel='Sales Orders', rname='Heiman_Sales_Orders')
-field(ORD, 'Order_Date_RPDemo__c', 'Order Start Date', 'Date')
+field(ORD, 'Order_Date_RPDemo__c', 'Order Date', 'Date')
 field(ORD, 'Sage_Status_RPDemo__c', 'Status', 'Picklist', values=ORDER_STATUS)
 field(ORD, 'PO_Number_RPDemo__c', 'Customer PO', 'Text', length=40)
 field(ORD, 'Invoice_Number_RPDemo__c', 'Invoice #', 'Text', length=30)
@@ -337,8 +337,8 @@ record_page('Heiman_Fire_Department_RPDemo', 'Heiman Fire Department (RPDemo)', 
     [('Before You Walk In', [('Heiman_Next_Visit_Focus_RPDemo__c', N), ('Heiman_Customer_Status_RPDemo__c', N), ('Heiman_Days_Since_Contact_RPDemo__c', RO)],
                             [('Heiman_Last_Purchase_RPDemo__c', N), ('Heiman_Sales_Trend_RPDemo__c', RO), ('Heiman_Visit_Due_RPDemo__c', RO)]),
      ('Department', [('Name', N), ('Heiman_Department_Type_RPDemo__c', N), ('Phone', N), ('BillingAddress', N)],
-                    [('Heiman_Sage_Customer_No_RPDemo__c', N), ('Heiman_Territory_RPDemo__c', N), ('OwnerId', N)]),
-     ('Sales History (Sage)', [('Heiman_Sales_12_Months_RPDemo__c', N)], [('Heiman_Sales_Prior_12_Months_RPDemo__c', N)])],
+                    [('Heiman_Territory_RPDemo__c', N), ('OwnerId', N)]),
+     ('Sales History', [('Heiman_Sales_12_Months_RPDemo__c', N)], [('Heiman_Sales_Prior_12_Months_RPDemo__c', N)])],
     lambda pg: [drl(pg, 'Account', 'Contacts', 'Who We Know',
                     ['FULL_NAME', 'Heiman_Department_Role_RPDemo__c', 'Heiman_Relationship_RPDemo__c', 'CONTACT.PHONE1'], actions=['NewContact']),
                 drl(pg, 'Account', 'Heiman_Sales_Orders__r', 'Orders and Invoices',
@@ -372,7 +372,7 @@ RTS = {'Account': RT_ACC, 'Contact': RT_CON}
 overrides = [ao('Heiman_Home_RPDemo', 'standard-home', 'Large')] + [ao(c, o, ff) for o, c in PAGES.items() for ff in ('Large', 'Small')]
 app = '\n'.join(overrides) + '\n' + '\n'.join([
     '    <brand>\n        <headerColor>#B22222</headerColor>\n        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>\n    </brand>',
-    x('description', 'Heiman Fire Equipment: fire departments, Sage orders and invoices, and sales visits run from Salesforce Maps.'),
+    x('description', 'Heiman Fire Equipment: fire departments, orders and invoices, and sales visits run from Salesforce Maps.'),
     x('formFactors', 'Small'), x('formFactors', 'Large'),
     x('isNavAutoTempTabsDisabled', 'false'), x('isNavPersonalizationDisabled', 'false'), x('isNavTabPersistenceDisabled', 'false'),
     x('label', 'Heiman Fire'), x('navType', 'Standard')]) + '\n' + \
@@ -413,7 +413,7 @@ ACC_RT_COLS = ['Name', 'Owner', 'RecordType', 'BillingCity', 'BillingState', 'La
 c = ''.join(f'\n        <columns>\n            <checkedByDefault>false</checkedByDefault>\n            <field>{f}</field>\n            <table>Account</table>\n        </columns>' for f in ACC_RT_COLS)
 write(f'{P}/reportTypes/Heiman_Departments_RPDemo.reportType-meta.xml', wrap('ReportType', '\n'.join([
     x('baseObject', 'Account'), x('category', 'other'), x('deployed', 'true'),
-    x('description', 'Heiman Fire departments with the Sage sales summary and visit planning fields (RPDemo).'), x('label', 'Heiman Fire Departments')]) +
+    x('description', 'Heiman Fire departments with the sales summary and visit planning fields (RPDemo).'), x('label', 'Heiman Fire Departments')]) +
     f'\n    <sections>{c}\n        <masterLabel>Fire Departments</masterLabel>\n    </sections>'))
 add('ReportType', 'Heiman_Departments_RPDemo')
 
@@ -470,7 +470,7 @@ report('Heiman_Departments_Due_RPDemo', 'Fire Departments Due for a Visit', 'Hei
 report('Heiman_Sales_by_Rep_RPDemo', 'Sales by Rep (Last 12 Months)', 'Heiman_Departments_RPDemo__c',
        [('Account$Name', None), ('Account$Heiman_Customer_Status_RPDemo__c', None), ('Account$Heiman_Sales_Trend_RPDemo__c', None),
         ('Account$Heiman_Sales_12_Months_RPDemo__c', 'Sum'), ('Account$Heiman_Sales_Prior_12_Months_RPDemo__c', 'Sum')],
-       [AR], 'Sage sales for the last 12 months by rep.',
+       [AR], 'Sales for the last 12 months by rep.',
        group='Account$Owner', params=(('co', '1'),), tf='Account$Heiman_Last_Purchase_RPDemo__c')
 
 def dcomp(col, row, span, ctype, header, rep, group, summary, agg=None):

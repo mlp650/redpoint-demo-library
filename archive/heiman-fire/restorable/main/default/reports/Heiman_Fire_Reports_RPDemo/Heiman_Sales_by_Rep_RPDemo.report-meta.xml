@@ -18,7 +18,7 @@
         <field>Account$Heiman_Sales_Prior_12_Months_RPDemo__c</field>
     </columns>
     <currency>USD</currency>
-    <description>Sage sales for the last 12 months by rep.</description>
+    <description>Sales for the last 12 months by rep.</description>
     <filter>
         <criteriaItems>
             <column>Account$RecordType</column>

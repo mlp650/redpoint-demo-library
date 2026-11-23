@@ -3,7 +3,7 @@
     <allowInChatterGroups>false</allowInChatterGroups>
     <compactLayoutAssignment>Heiman_Order_Line_RPDemo</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>Line items on a Sage order (Heiman Fire, RPDemo).</description>
+    <description>Line items on an order (Heiman Fire, RPDemo).</description>
     <enableActivities>false</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>

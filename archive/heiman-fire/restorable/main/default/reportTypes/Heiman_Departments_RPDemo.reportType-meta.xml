@@ -3,7 +3,7 @@
     <baseObject>Account</baseObject>
     <category>other</category>
     <deployed>true</deployed>
-    <description>Heiman Fire departments with the Sage sales summary and visit planning fields (RPDemo).</description>
+    <description>Heiman Fire departments with the sales summary and visit planning fields (RPDemo).</description>
     <label>Heiman Fire Departments</label>
     <sections>
         <columns>

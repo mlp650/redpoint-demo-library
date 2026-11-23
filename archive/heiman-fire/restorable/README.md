@@ -33,9 +33,9 @@ the Heiman Sales Visits dashboard and today's tasks.
 
 | Object | Records | Fields (labels; API names start `Heiman_` or end `_RPDemo__c`) |
 |---|---|---|
-| Account, record type **Fire Department** | 45 departments: 30 active, 8 lapsed, 7 never purchased, across 5 territories | Sage Customer Number, Customer Status, Department Type, Territory, Last Purchase, Sales (Last 12 Months), Sales (Prior 12 Months), Next Visit Focus; formulas Sales Trend, Days Since Last Contact, Visit Due |
+| Account, record type **Fire Department** | 45 departments: 30 active, 8 lapsed, 7 never purchased, across 5 territories | Customer Status, Department Type, Territory, Last Purchase, Sales (Last 12 Months), Sales (Prior 12 Months), Next Visit Focus; formulas Sales Trend, Days Since Last Contact, Visit Due |
 | Contact, record type **Fire Department Contact** | 133 | Department Role, Relationship (Met / Not Yet Met / No Longer There) |
-| **Sales Order** (custom, labelled like Heiman's own orders) | 164 orders over two years | Sage Order Number (name), Fire Department, Order Start Date, Status (Draft / Activated, Heiman's real statuses), Customer PO, Invoice #, Invoice Date, Entered By (Sales Rep / Sales Support), Order Summary, Order Amount (roll-up) |
+| **Sales Order** (custom, labelled like Heiman's own orders) | 164 orders over two years | Order Number (name), Fire Department, Order Date, Status (Draft / Activated, Heiman's real statuses), Customer PO, Invoice #, Invoice Date, Entered By (Sales Rep / Sales Support), Order Summary, Order Amount (roll-up) |
 | **Order Line** (custom, child of Sales Order) | 259 | Product, Quantity, Unit Price, Line Total, Product Line |
 | Product, record type **Fire Equipment** | 35, named and coded the way Heiman's catalog is (`4519-CAC` Coat, Advanced Cleaning; `1810-ART.500.102.2` Kodiak VSS Deluxe Kit) | Product Line |
 | Task: past station visits | 127 over the last year | The check-out fields below, filled in |

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Heiman_Last_Purchase_RPDemo__c</fullName>
-    <inlineHelpText>Date of the most recent order in Sage.</inlineHelpText>
+    <inlineHelpText>Date of the most recent order.</inlineHelpText>
     <label>Last Purchase</label>
     <required>false</required>
     <type>Date</type>

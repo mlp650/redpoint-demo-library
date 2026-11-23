@@ -3,7 +3,7 @@
     <allowInChatterGroups>false</allowInChatterGroups>
     <compactLayoutAssignment>Heiman_Sales_Order_RPDemo</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>Orders and invoices synced from Sage (Heiman Fire, RPDemo).</description>
+    <description>Orders and invoices (Heiman Fire, RPDemo).</description>
     <enableActivities>true</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>
@@ -15,7 +15,7 @@
     <enableStreamingApi>true</enableStreamingApi>
     <label>Sales Order</label>
     <nameField>
-        <label>Sage Order Number</label>
+        <label>Order Number</label>
         <type>Text</type>
     </nameField>
     <pluralLabel>Sales Orders</pluralLabel>

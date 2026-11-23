@@ -60,7 +60,7 @@
         <headerColor>#B22222</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
-    <description>Heiman Fire Equipment: fire departments, Sage orders and invoices, and sales visits run from Salesforce Maps.</description>
+    <description>Heiman Fire Equipment: fire departments, orders and invoices, and sales visits run from Salesforce Maps.</description>
     <formFactors>Small</formFactors>
     <formFactors>Large</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>

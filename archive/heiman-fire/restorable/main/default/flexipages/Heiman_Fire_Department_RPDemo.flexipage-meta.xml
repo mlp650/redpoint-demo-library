@@ -161,16 +161,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Heiman_Sage_Customer_No_RPDemo__c</fieldItem>
-                <identifier>RecordHeimanSageCustomerNoRPDemocField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Heiman_Territory_RPDemo__c</fieldItem>
                 <identifier>RecordHeimanTerritoryRPDemocField</identifier>
             </fieldInstance>
@@ -313,7 +303,7 @@
             </componentInstanceProperties>
             <componentInstanceProperties>
                 <name>label</name>
-                <value>Sales History (Sage)</value>
+                <value>Sales History</value>
             </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection_20</identifier>
