@@ -11,7 +11,8 @@ Camosy Construction, a Wisconsin/Illinois general contractor. Two demos built Se
 | `data/` | Export of the Camosy records: 99 accounts, 416 contacts, 206 opportunities, 230 contact roles, tasks, events |
 | `restorable/` | A copy that deploys into a fresh SDO in one command, with its own app and 5 sample records |
 
-The data export contains real Camosy staff names. It stays in this archive and is never loaded as demo data.
+The data export contains real Camosy staff names (contacts, activities, PM and superintendent fields). Those stay in
+this archive and are never loaded; the restorable copy loads only the accounts (public bodies) and pursuits.
 
 ## Not captured as configuration
 

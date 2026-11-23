@@ -7,3 +7,4 @@ node_modules/.install-backup/
 *.zip
 *-failed-records.csv
 *-success-records.csv
+__pycache__/

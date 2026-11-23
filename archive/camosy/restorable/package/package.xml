@@ -61,10 +61,13 @@
         <name>CustomNotificationType</name>
     </types>
     <types>
+        <members>CamoseyDashboards</members>
         <members>CamoseyDashboards/</members>
+        <members>CamoseyDashboards/Camosy_Pipeline_Review</members>
         <name>Dashboard</name>
     </types>
     <types>
+        <members>Camosy_Home</members>
         <members>IET_Systems_Home_Page</members>
         <members>Opportunity_Record_Page</members>
         <name>FlexiPage</name>

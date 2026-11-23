@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Loads five sample Camosy opportunities (and their accounts) into an org where the restorable
+// Loads the Camosy pursuits (and their accounts; no people) into an org where the restorable
 // Camosy package is deployed. Safe to rerun: upserts on External_ID__c.
 //   node archive/camosy/restorable/data/load-sample.js <org-alias>
 'use strict';
@@ -61,6 +61,7 @@ if (!rt.Account || !rt.Opportunity) { console.error('Camosy record types not fou
 console.log(`Loading Camosy sample records into ${ORG}...`);
 upsert('Account', adapt('Account', parseCsv(fs.readFileSync(path.join(DIR, '01_Account.csv'), 'utf8'))).map(r => ({ ...r, RecordTypeId: rt.Account })));
 upsert('Opportunity', adapt('Opportunity', parseCsv(fs.readFileSync(path.join(DIR, '02_Opportunity.csv'), 'utf8'))).map(r => ({ ...r, RecordTypeId: rt.Opportunity })));
+const expected = parseCsv(fs.readFileSync(path.join(DIR, '02_Opportunity.csv'), 'utf8')).length;
 const n = query("SELECT Id FROM Opportunity WHERE RecordType.DeveloperName = 'Camosey_Contruction_Record'").length;
-console.log(`\nCamosy opportunities in the org: ${n} (expected 5)`);
-if (n === 5) fs.rmSync(TMP, { recursive: true, force: true }); else console.log(`(kept ${TMP} for troubleshooting)`);
+console.log(`\nCamosy opportunities in the org: ${n} (expected ${expected})`);
+if (n >= expected) fs.rmSync(TMP, { recursive: true, force: true }); else { console.log(`(kept ${TMP} for troubleshooting)`); process.exit(1); }

@@ -22,7 +22,7 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
-            <value>Awarded,Lost</value>
+            <value>Awarded,Closed Lost</value>
         </criteriaItems>
         <criteriaItems>
             <column>RECORDTYPE</column>

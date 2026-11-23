@@ -1,7 +1,7 @@
 """The opportunity record page from the Honc demo (July 9, 2026 recording, 21:04 - 23:37), as a generator.
 
 Header (Amount, Close Date, Opportunity Owner; Follow only), the stage path across the top, Details and Related
-tabs, Activity on the right with Files under it. Details holds two sections: "Opportunity Summary" (the same for
+tabs (Related holds only the Quotes list), Activity on the right with Files under it. Details holds two sections: "Opportunity Summary" (the same for
 everyone) and a second section of the demo's own job fields.
 
 Used by tools/demo-builder/honc-restorable/build.py (Honc's dock fields, exactly as shown) and
@@ -32,7 +32,7 @@ def _field(f, behavior):
             '                <identifier>Record%sField</identifier>\n            </fieldInstance>\n        </itemInstances>\n' % (behavior, f, re.sub(r'\W', '', f)))
 
 
-def opportunity_page(label, description, summary, job_title, job_left, job_right, read_only=()):
+def opportunity_page(label, description, summary, job_title, job_left, job_right, read_only=(), related=('Quotes',)):
     """summary = (left fields, right fields); job_* = field API names. Fields in read_only show without a pencil."""
     def fields(names):
         return ''.join(_field(f, 'readonly' if f in read_only else 'required' if f in ('Name', 'StageName', 'CloseDate') else 'none') for f in names)
@@ -48,7 +48,10 @@ def opportunity_page(label, description, summary, job_title, job_left, job_right
                                + _comp('flexipage:column', 'column%dR' % n, _prop('body', 'Facet-s%dR' % n)), 'Facet'))
         sections += _comp('flexipage:fieldSection', 'section%d' % n, _prop('columns', 'Facet-s%dcols' % n) + _prop('horizontalAlignment', 'false') + _prop('label', title))
     regions.append(_region('Facet-details', sections, 'Facet'))
-    regions.append(_region('Facet-related', _comp('force:relatedListContainer', 'relatedLists', _prop('relatedListComponentOverride', 'NONE')), 'Facet'))
+    # Related tab: just the lists named (the Honc demo showed Quotes and nothing else)
+    regions.append(_region('Facet-related', ''.join(
+        _comp('force:relatedListSingleContainer', 'related%s' % name, _prop('parentFieldApiName', 'Opportunity.Id') + _prop('relatedListApiName', name)
+              + _prop('relatedListComponentOverride', 'NONE') + _prop('rowsToDisplay', '10') + _prop('showActionBar', 'true')) for name in related), 'Facet'))
     regions.append(_region('Facet-tabs',
                            _comp('flexipage:tab', 'detailTab', _prop('active', 'true') + _prop('body', 'Facet-details') + _prop('title', 'Standard.Tab.detail'))
                            + _comp('flexipage:tab', 'relatedTab', _prop('body', 'Facet-related') + _prop('title', 'Standard.Tab.relatedLists')), 'Facet'))

@@ -21,13 +21,16 @@ deploys cleanly into a fresh SDO. Restored and verified in a fresh SDO on Oct 29
   record types are visible.
 
 - Added: a **Camosy** app (App Launcher > Camosy) and a **Camosy Opportunities** list view.
-- Added: five sample records from the archive data (with their accounts), loaded by `data/load-sample.js`:
-  Nippersink / Spring Grove (Identified), Barrington Public Safety Facility (RFP Received), Crystal Lake Public
-  Works (Estimating), Village of Pleasant Prairie Village Hall (Go / No Go), Kenosha Fire Station 4 (Awarded).
+- Added (Nov 23, 2026): the **Camosy Pipeline Review** dashboard, rebuilt from screenshots of it (the original sits in a
+  private folder and can't be retrieved), on a **Camosy Home** page in the Camosy app. Its Win/Loss report counts
+  Closed Lost (it filtered on a "Lost" stage the process doesn't have). Built by `tools/demo-builder/camosy-dashboard/build.py`.
+- Added: the pursuit data, loaded by `data/load-sample.js`: 94 accounts and 193 opportunities, dates as exported.
+  Left out: 13 pursuits at Shortlisted/Interview (not in the restored process), and every contact, contact role,
+  activity and person field (real Camosy staff names).
 
 ## Not included
 
-The full data set, the Camosy Pipeline Review dashboard, Easy Gantt, Maps layers.
+Contacts and activities (real names), Easy Gantt, Maps layers.
 
 **Nov 19:** the Awarded Bidder lookup's relationship name changed from "Projects" to "Awarded_Projects", so it can
 share an org with the Honc archive (whose Project object also names its Account relationship "Projects"). Added the

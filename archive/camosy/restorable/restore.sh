@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Restores the Camosy demo into an SDO: configuration, the Camosy app, and five sample records.
-# (No dashboard, no Easy Gantt, no Maps.)
+# Restores the Camosy demo into an SDO: configuration, the Camosy app with its Home dashboard, and the pursuit data
+# (accounts and opportunities; no contacts or activities). No Easy Gantt, no Maps.
 #   bash archive/camosy/restorable/restore.sh <org-alias>
 set -uo pipefail
 ORG="${1:-}"; [[ -n "$ORG" ]] || { echo "Usage: bash archive/camosy/restorable/restore.sh <org-alias>"; exit 2; }
@@ -19,7 +19,7 @@ grep -q "Status: Succeeded" "$DIR/restore-deploy.txt" || { echo "DEPLOY FAILED. 
 rm -f "$DIR/restore-deploy.txt"
 echo "3/4  Access"
 sf org assign permset --target-org "$ORG" --name Camosy_Archive_Access >/dev/null 2>&1 && echo "     assigned" || echo "     already assigned"
-echo "4/4  Sample records"
+echo "4/4  Accounts and pursuits"
 "$NODE" "$DIR/data/load-sample.js" "$ORG" || { echo "SAMPLE RECORDS DID NOT LOAD. See the message above."; exit 1; }
 echo
 echo "Camosy restored into $ORG. App Launcher > Camosy > Opportunities > 'Camosy Opportunities' list view."
