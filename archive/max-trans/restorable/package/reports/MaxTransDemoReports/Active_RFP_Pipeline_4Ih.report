@@ -28,7 +28,7 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
-            <value></value>
+            <value>Opportunity.Max_Trans_Opportunity_Record</value>
         </criteriaItems>
         <criteriaItems>
             <column>CLOSED</column>

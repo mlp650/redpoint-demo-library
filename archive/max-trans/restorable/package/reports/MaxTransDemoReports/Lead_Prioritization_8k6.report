@@ -21,6 +21,16 @@
         <field>Lead.Lane_Compatibility__c</field>
     </columns>
     <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>RECORDTYPE</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Lead.Max_Trans_Lead_Record</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
     <format>Tabular</format>
     <name>Lead Prioritization</name>
     <params>

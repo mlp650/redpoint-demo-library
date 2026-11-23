@@ -100,3 +100,7 @@ a lead, Unclaimed Leads, the GLBS RFP, the Chicago to Atlanta spot quote, the Sa
 - **Path order in a shared org:** Opportunity Stage and Quote Status keep Max Trans's order (RFP Identified, RFP
   Received, Bid Preparation, Submitted; Sent, Countered, Accepted, Rejected). Only Max Trans's own open values move,
   next to the anchor value (RFP Received / Accepted), so other demos' paths keep their order (`merge-values.js`).
+- **Reports limited to Max Trans records:** in demo-org every lead, RFP and quote was Max Trans's, so eight dashboard
+  reports had no record type filter (two had it captured blank). In a shared org they counted every demo's records.
+  They now filter on the Max Trans record types (`tools/demo-builder/max-trans-report-scope/build.py`). Quote Volume
+  Over Time is left as is: its report type has no account record type to filter on.

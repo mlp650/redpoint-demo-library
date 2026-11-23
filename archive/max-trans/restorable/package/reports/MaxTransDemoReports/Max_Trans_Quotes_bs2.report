@@ -12,6 +12,13 @@
             <operator>equals</operator>
             <value>Accepted,Rejected</value>
         </criteriaItems>
+        <criteriaItems>
+            <column>Quote$QuoteAccount.RecordType</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Account.Max_Trans_Account_Record</value>
+        </criteriaItems>
         <language>en_US</language>
     </filter>
     <format>Summary</format>

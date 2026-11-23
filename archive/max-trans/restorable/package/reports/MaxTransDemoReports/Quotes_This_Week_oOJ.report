@@ -17,6 +17,16 @@
         <field>Quote$CreatedDate</field>
     </columns>
     <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>Quote$QuoteAccount.RecordType</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Account.Max_Trans_Account_Record</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
     <format>Tabular</format>
     <name>Quotes This Week</name>
     <params>
