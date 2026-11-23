@@ -142,9 +142,9 @@ wr(os.path.join(M, 'pathAssistants/Logistics_RFP_Path_RPDemo.pathAssistant-meta.
 
 # ---------------------------------------------------------------- Quote Status keeps Logistics' order
 p = os.path.join(M, 'standardValueSets/QuoteStatus.standardValueSet-meta.xml'); t = rd(p)
-if 'rpdemo:keep-order' not in t:
-    t = t.replace('<StandardValueSet xmlns="%s">\n' % NS, '<StandardValueSet xmlns="%s">\n    <!-- rpdemo:keep-order -->\n' % NS, 1)
-assert 'rpdemo:keep-order' in t
+t = re.sub(r'\n    <!-- rpdemo:keep-order[^>]*-->', '', t)
+t = t.replace('<StandardValueSet xmlns="%s">\n' % NS, '<StandardValueSet xmlns="%s">\n    <!-- rpdemo:keep-order anchor="Accepted" -->\n' % NS, 1)
+assert 'anchor="Accepted"' in t
 wr(p, t)
 
 # ---------------------------------------------------------------- app: the pages, set like the account page

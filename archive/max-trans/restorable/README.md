@@ -91,3 +91,12 @@ and events. The app, fields and pages stay; they are not visible outside the Max
 
 Compare against the reference screenshots in `archive/max-trans/screens/` (Home, Great Lakes Bar & Steel,
 a lead, Unclaimed Leads, the GLBS RFP, the Chicago to Atlanta spot quote, the Sales Overview dashboard).
+
+## Added Nov 23, 2026
+
+- **RFP page** (`Max_Trans_RFP_Page`): demo-org's own opportunity page wasn't captured, so a restore opened RFPs on the
+  SDO's busy page. Rebuilt from the demo: header (Amount, Close Date, Bid Due Date), stage path, one "Opportunity
+  Summary" section, Related, Activity. Built by `tools/demo-builder/max-trans-rfp-page/build.py`.
+- **Path order in a shared org:** Opportunity Stage and Quote Status keep Max Trans's order (RFP Identified, RFP
+  Received, Bid Preparation, Submitted; Sent, Countered, Accepted, Rejected). Only Max Trans's own open values move,
+  next to the anchor value (RFP Received / Accepted), so other demos' paths keep their order (`merge-values.js`).

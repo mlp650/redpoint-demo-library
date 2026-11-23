@@ -32,24 +32,27 @@ def _field(f, behavior):
             '                <identifier>Record%sField</identifier>\n            </fieldInstance>\n        </itemInstances>\n' % (behavior, f, re.sub(r'\W', '', f)))
 
 
-def opportunity_page(label, description, summary, job_title, job_left, job_right, read_only=(), related=('Quotes',)):
-    """summary = (left fields, right fields); job_* = field API names. Fields in read_only show without a pencil."""
+def opportunity_page(label, description, summary, job_title, job_left, job_right, read_only=(), related=('Quotes',), files=True, sections=None):
+    """summary = (left fields, right fields); job_* = field API names. Fields in read_only show without a pencil.
+    sections, if given, replaces the two default sections: [(title, left, right), ...]. related=None shows the
+    layout's related lists; files=False leaves the Files card out of the side column."""
     def fields(names):
         return ''.join(_field(f, 'readonly' if f in read_only else 'required' if f in ('Name', 'StageName', 'CloseDate') else 'none') for f in names)
     regions = [_region('header', _comp('force:highlightsPanel', 'highlightsPanel',
                        _prop('collapsed', 'false') + _prop('enableActionsConfiguration', 'true') + _prop('hideChatterActions', 'false')
                        + _prop('numVisibleActions', '3'))),
                _region('subheader', _comp('runtime_sales_pathassistant:pathAssistant', 'path', _prop('hideUpdateButton', 'false') + _prop('variant', 'linear')))]
-    sections = ''
-    for n, (title, left, right) in enumerate((('Opportunity Summary',) + tuple(summary), (job_title, job_left, job_right)), 1):
+    section_xml = ''
+    for n, (title, left, right) in enumerate(sections or (('Opportunity Summary',) + tuple(summary), (job_title, job_left, job_right)), 1):
         regions.append(_region('Facet-s%dL' % n, fields(left), 'Facet'))
         regions.append(_region('Facet-s%dR' % n, fields(right), 'Facet'))
         regions.append(_region('Facet-s%dcols' % n, _comp('flexipage:column', 'column%dL' % n, _prop('body', 'Facet-s%dL' % n))
                                + _comp('flexipage:column', 'column%dR' % n, _prop('body', 'Facet-s%dR' % n)), 'Facet'))
-        sections += _comp('flexipage:fieldSection', 'section%d' % n, _prop('columns', 'Facet-s%dcols' % n) + _prop('horizontalAlignment', 'false') + _prop('label', title))
-    regions.append(_region('Facet-details', sections, 'Facet'))
+        section_xml += _comp('flexipage:fieldSection', 'section%d' % n, _prop('columns', 'Facet-s%dcols' % n) + _prop('horizontalAlignment', 'false') + _prop('label', title))
+    regions.append(_region('Facet-details', section_xml, 'Facet'))
     # Related tab: just the lists named (the Honc demo showed Quotes and nothing else)
-    regions.append(_region('Facet-related', ''.join(
+    regions.append(_region('Facet-related', _comp('force:relatedListContainer', 'relatedLists', _prop('relatedListComponentOverride', 'NONE')), 'Facet')
+                   if related is None else _region('Facet-related', ''.join(
         _comp('force:relatedListSingleContainer', 'related%s' % name, _prop('parentFieldApiName', 'Opportunity.Id') + _prop('relatedListApiName', name)
               + _prop('relatedListComponentOverride', 'NONE') + _prop('rowsToDisplay', '10') + _prop('showActionBar', 'true')) for name in related), 'Facet'))
     regions.append(_region('Facet-tabs',
@@ -58,9 +61,9 @@ def opportunity_page(label, description, summary, job_title, job_left, job_right
     regions.append(_region('main', _comp('flexipage:tabset', 'tabs', _prop('tabs', 'Facet-tabs'))))
     regions.append(_region('sidebar',
                            _comp('runtime_sales_activities:activityPanel', 'activityPanel', _prop('showLegacyActivityComposer', 'false'))
-                           + _comp('force:relatedListSingleContainer', 'files', _prop('parentFieldApiName', 'Opportunity.Id')
+                           + ('' if not files else _comp('force:relatedListSingleContainer', 'files', _prop('parentFieldApiName', 'Opportunity.Id')
                                    + _prop('relatedListApiName', 'AttachedContentDocuments') + _prop('relatedListComponentOverride', 'NONE')
-                                   + _prop('rowsToDisplay', '10') + _prop('showActionBar', 'true'))))
+                                   + _prop('rowsToDisplay', '10') + _prop('showActionBar', 'true')))))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<FlexiPage xmlns="%s">\n%s    <description>%s</description>\n    <masterLabel>%s</masterLabel>\n'
             '    <sobjectType>Opportunity</sobjectType>\n    <template>\n        <name>flexipage:recordHomeWithSubheaderTemplateDesktop</name>\n'
             '    </template>\n    <type>RecordPage</type>\n</FlexiPage>\n' % (NS, ''.join(regions), description, label))

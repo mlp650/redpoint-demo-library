@@ -30,6 +30,28 @@ const find = (dir, name) => {
 const BLOCK = /[ \t]*<standardValue>[\s\S]*?<\/standardValue>\r?\n?/g;
 const nameOf = b => ((b.match(/<fullName>([^<]*)<\/fullName>/) || [])[1] || '').trim();
 
+function keepOrder(text, demoOrder, anchor) {
+  const blocks = (text.match(BLOCK) || []).map(b => (b.endsWith('\n') ? b : b + '\n'));
+  if (!blocks.length) return { text, changed: false };
+  const key = n => n.toLowerCase();
+  const byName = new Map(blocks.map(b => [key(nameOf(b)), b]));
+  if (!byName.has(key(anchor))) return { text, changed: false };
+  const isClosed = b => /<closed>true<\/closed>/.test(b);
+  const order = demoOrder.filter(n => byName.has(key(n)) && !isClosed(byName.get(key(n))));
+  const ai = order.findIndex(n => key(n) === key(anchor));
+  if (ai < 0) return { text, changed: false };
+  const moving = new Set(order.filter(n => key(n) !== key(anchor)).map(key));
+  const rest = blocks.filter(b => !moving.has(key(nameOf(b))));
+  const at = rest.findIndex(b => key(nameOf(b)) === key(anchor));
+  const out = [...rest.slice(0, at), ...order.slice(0, ai).map(n => byName.get(key(n))), rest[at],
+               ...order.slice(ai + 1).map(n => byName.get(key(n))), ...rest.slice(at + 1)];
+  const first = text.search(BLOCK);
+  const all = text.match(BLOCK); const lastB = all[all.length - 1];
+  const end = text.lastIndexOf(lastB) + lastB.length;
+  const result = text.slice(0, first) + out.join('') + text.slice(end);
+  return { text: result, changed: blocks.map(nameOf).join('|') !== out.map(nameOf).join('|') };
+}
+
 let failed = false;
 for (const file of fs.readdirSync(DEMO_DIR).filter(f => f.endsWith('.standardValueSet-meta.xml')).sort()) {
   const label = file.replace('.standardValueSet-meta.xml', '');
@@ -60,21 +82,16 @@ for (const file of fs.readdirSync(DEMO_DIR).filter(f => f.endsWith('.standardVal
     const at = firstClosed ? orgText.indexOf(firstClosed) : orgText.indexOf(orgBlocks[orgBlocks.length - 1]) + orgBlocks[orgBlocks.length - 1].length;
     merged = orgText.slice(0, at) + add.join('') + orgText.slice(at);
   }
-  // Opt-in, for a picklist a Path shows (Quote Status): <!-- rpdemo:keep-order --> in the demo's file puts this demo's
-  // values in the order the demo lists them. Only those values swap places, among the slots they already hold;
-  // every other value stays where it is and nothing is removed.
+  // Opt-in, for a picklist a Path shows: <!-- rpdemo:keep-order anchor="X" --> in the demo's file. The anchor stays
+  // where the org has it; this demo's other open values are moved next to it in the demo's order (those listed before
+  // the anchor just before it, the rest just after). Closed values and every other value stay put, nothing is
+  // removed, so another demo's path keeps its order (e.g. Construction's Presented > Accepted > Denied).
   let reordered = false;
-  if (demoText.includes('rpdemo:keep-order')) {
-    const want = demoBlocks.map(b => nameOf(b).toLowerCase());
-    const byName = new Map((merged.match(BLOCK) || []).map(b => [nameOf(b).toLowerCase(), b]));
-    const queue = want.filter(n => byName.has(n)).map(n => byName.get(n));
-    const before = (merged.match(BLOCK) || []).map(nameOf).join('|');
-    merged = merged.replace(BLOCK, b => (want.includes(nameOf(b).toLowerCase()) ? queue.shift() : b));
-    reordered = before !== (merged.match(BLOCK) || []).map(nameOf).join('|');
-  }
+  const ko = demoText.match(/rpdemo:keep-order\s+anchor="([^"]+)"/);
+  if (ko) { const r = keepOrder(merged, demoBlocks.map(nameOf), ko[1]); merged = r.text; reordered = r.changed; }
   fs.writeFileSync(path.join(DEMO_DIR, file), merged);
   console.log(`     ${label}: kept the org's ${orgBlocks.length} values, added ${add.length}` + (add.length ? ` (${add.map(nameOf).join(', ')})` : '') +
     (reactivated.length ? `; switched back on ${reactivated.join(', ')}` : '') +
-    (reordered ? `; put ${demoBlocks.map(nameOf).join(', ')} in this demo's order` : ''));
+    (reordered ? `; ordered ${demoBlocks.map(nameOf).filter(n => !/^Closed /.test(n)).join(', ')} for this demo's path` : ''));
 }
 process.exit(failed ? 1 : 0);
