@@ -303,7 +303,7 @@ def balance_columns(x):
 
 def _items(fields):
     return ''.join('            <layoutItems>\n                <behavior>%s</behavior>\n                <field>%s</field>\n            </layoutItems>\n'
-                   % ('Readonly' if f in ('WorkOrderNumber', 'CreatedById', 'LastModifiedById') else 'Edit', f) for f in fields)
+                   % ('Readonly' if f in ('WorkOrderNumber', 'CreatedById', 'LastModifiedById', 'FSL__Scheduling_Priority__c') else 'Edit', f) for f in fields)
 def _section(label, left, right=None, custom=True):
     cols = '        <layoutColumns>\n%s        </layoutColumns>\n' % _items(left)
     if right is not None: cols += '        <layoutColumns>\n%s        </layoutColumns>\n' % _items(right)
