@@ -91,6 +91,20 @@
         <pageOrSobjectType>ServiceAppointment</pageOrSobjectType>
         <type>Flexipage</type>
     </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Quote_RPDemo</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Quote</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Commercial_Quote_RPDemo</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Quote</pageOrSobjectType>
+        <type>Flexipage</type>
+    </actionOverrides>
     <brand>
         <headerColor>#1F4E79</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>

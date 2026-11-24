@@ -28,6 +28,10 @@
         <layout>WorkOrder-ExServ Work Order</layout>
         <recordType>WorkOrder.ExServ_Work_Order</recordType>
     </layoutAssignments>
+    <layoutAssignments>
+        <layout>Quote-ExServ Quote</layout>
+        <recordType>Quote.ExServ_Quote</recordType>
+    </layoutAssignments>
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Account.ExServ_Building</recordType>

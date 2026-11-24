@@ -300,4 +300,8 @@
         <recordType>WorkOrder.Commercial_Work_Order_RPDemo</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Quote.Commercial_Quote_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
 </PermissionSet>

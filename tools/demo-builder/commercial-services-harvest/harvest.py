@@ -102,6 +102,7 @@ RELATED_LISTS = {'Accounts__r': 'CS_Tenants__r', 'Accounts1__r': 'CS_Managed_Bui
 RT_BUILDING, RT_TENANT, RT_COMPANY = 'Commercial_Building_RPDemo', 'Commercial_Tenant_RPDemo', 'Commercial_Company_RPDemo'
 RT_OPP = 'Commercial_Project_RPDemo'
 RT_CONTACT, RT_LEAD, RT_WO = 'Commercial_Contact_RPDemo', 'Commercial_Lead_RPDemo', 'Commercial_Work_Order_RPDemo'
+RT_QUOTE = 'Commercial_Quote_RPDemo'
 # Service Appointment can't have record types (no RecordTypeId on the object): its page is assigned in the app only.
 PROCESS = 'Commercial Services RPDemo'
 APP, HOME, UTIL = 'Commercial_Services_RPDemo', 'Commercial_Home_RPDemo', 'Commercial_UtilityBar_RPDemo'
@@ -117,7 +118,8 @@ LAYOUTS = {'Account-Building Layout': 'Account-Commercial Building (RPDemo)',
            'Opportunity-Opportunity Layout': 'Opportunity-Commercial Project (RPDemo)',
            'Contact-System Administrator Contact Layout': 'Contact-Commercial Contact (RPDemo)',
            'Lead-Lead Layout': 'Lead-Commercial Lead (RPDemo)',
-           'WorkOrder-System Administrator Work Order Demo Layout': 'WorkOrder-Commercial Work Order (RPDemo)'}
+           'WorkOrder-System Administrator Work Order Demo Layout': 'WorkOrder-Commercial Work Order (RPDemo)',
+           'Quote-Quote Layout': 'Quote-Commercial Quote (RPDemo)'}
 COMPANY_LAYOUT = 'Account-Property Company (RPDemo)'
 FLOWS = {'Opp_I_Create_WOLI_on_Won': ('Commercial_Won_to_Work_Order_RPDemo', 'Commercial: Closed Won to Work Order'),
          'Building_Address_to_Work_Order': ('Commercial_Building_Address_RPDemo', 'Commercial: Building Address to Work Order'),
@@ -231,11 +233,23 @@ for obj, rt, label, desc, extra in (
         '    <fullName>%s</fullName>\n    <active>true</active>\n%s    <compactLayoutAssignment>Commercial_%s_Compact_RPDemo</compactLayoutAssignment>\n'
         '    <description>%s</description>\n    <label>%s</label>\n' % (rt, extra, {'Contact': 'Contact', 'Lead': 'Lead', 'WorkOrder': 'Work_Order'}[obj], desc, label),
         'RecordType'))
+# Quote (Marc's review, Nov 24: as the BluePeak quote looked in the ExServ demo). Statuses = Salesforce's standard
+# quote statuses, so the path reads Draft ... Presented, Accepted, Denied as it did there.
+QUOTE_STATUSES = ['Draft', 'Needs Review', 'In Review', 'Approved', 'Rejected', 'Presented', 'Accepted', 'Denied']
+out('objects/Quote/recordTypes/%s.recordType-meta.xml' % RT_QUOTE, xml(
+    '    <fullName>%s</fullName>\n    <active>true</active>\n    <compactLayoutAssignment>Commercial_Quote_Compact_RPDemo</compactLayoutAssignment>\n'
+    '    <description>A move or installation quote, built from the site-visit estimate.</description>\n    <label>Commercial Quote</label>\n%s'
+    % (RT_QUOTE, picklist_block('Status', QUOTE_STATUSES)), 'RecordType'))
+out('pathAssistants/Commercial_Quote_Path_RPDemo.pathAssistant-meta.xml', xml(
+    '    <active>true</active>\n    <entityName>Quote</entityName>\n    <fieldName>Status</fieldName>\n'
+    '    <masterLabel>Commercial Quote (RPDemo)</masterLabel>\n    <recordTypeName>%s</recordTypeName>\n' % RT_QUOTE, 'PathAssistant'))
 def compact(obj, name, label, fields):
     out('objects/%s/compactLayouts/%s.compactLayout-meta.xml' % (obj, name), xml(
         '    <fullName>%s</fullName>\n%s    <label>%s</label>\n' % (name, ''.join('    <fields>%s</fields>\n' % f for f in fields), label), 'CompactLayout'))
 compact('Contact', 'Commercial_Contact_Compact_RPDemo', 'Commercial Contact', ['Name', 'AccountId', 'Title', 'Phone', 'Email'])
 compact('Lead', 'Commercial_Lead_Compact_RPDemo', 'Commercial Lead', ['Name', 'Company', 'Status', 'LeadSource', 'CoStar_Property_Id_RPDemo__c'])
+compact('Quote', 'Commercial_Quote_Compact_RPDemo', 'Commercial Quote',
+        ['Name', 'QuoteNumber', 'ExpirationDate', 'IsSyncing', 'OpportunityId', 'AccountId', 'GrandTotal'])
 compact('WorkOrder', 'Commercial_Work_Order_Compact_RPDemo', 'Commercial Work Order',
         ['WorkOrderNumber', 'Subject', 'Status', 'Completion_Outcome_RPDemo__c', 'StartDate'])
 out('objects/Opportunity/businessProcesses/%s.businessProcess-meta.xml' % PROCESS, xml(
@@ -287,6 +301,29 @@ def balance_columns(x):
         return sec[:start] + new_cols[0] + between + new_cols[1] + sec[end:]
     return re.sub(r'    <layoutSections>.*?</layoutSections>\n', lambda m: fix(m.group(0)) if 'TwoColumns' in m.group(0) else m.group(0), x, flags=re.S)
 
+def _items(fields):
+    return ''.join('            <layoutItems>\n                <behavior>%s</behavior>\n                <field>%s</field>\n            </layoutItems>\n'
+                   % ('Readonly' if f in ('WorkOrderNumber', 'CreatedById', 'LastModifiedById') else 'Edit', f) for f in fields)
+def _section(label, left, right=None, custom=True):
+    cols = '        <layoutColumns>\n%s        </layoutColumns>\n' % _items(left)
+    if right is not None: cols += '        <layoutColumns>\n%s        </layoutColumns>\n' % _items(right)
+    return ('    <layoutSections>\n        <customLabel>%s</customLabel>\n        <detailHeading>true</detailHeading>\n        <editHeading>true</editHeading>\n'
+            '        <label>%s</label>\n%s        <style>%s</style>\n    </layoutSections>\n'
+            % ('true' if custom else 'false', label, cols, 'OneColumn' if right is None else 'TwoColumnsTopToBottom'))
+def work_order_sections(x):
+    """The work order as shown in the ExServ demo (WO 00000032, Marc's screenshots Nov 24): who and what up top, then the
+    job description with the building details under it, the address, and system information."""
+    secs = (_section('Information', ['WorkOrderNumber', 'WorkTypeId', 'Status', 'Opportunity_RPDemo__c', 'LocationId', 'Completion_Outcome_RPDemo__c'],
+                     ['OwnerId', 'FSL__Scheduling_Priority__c', 'Priority', 'AccountId', 'ContactId', 'AssetId'], custom=False)
+            + _section('Description', ['Subject', 'Description', 'Technician_Notes_RPDemo__c', 'Number_of_Floors_RPDemo__c',
+                                       'Loading_Dock_Access_RPDemo__c', 'Elevator_Dimensions_RPDemo__c', 'Security_Requirements_RPDemo__c'])
+            + _section('Address', ['Address'])
+            + _section('System Information', ['CreatedById'], ['LastModifiedById'], custom=False))
+    blocks = re.findall(r'    <layoutSections>.*?</layoutSections>\n', x, flags=re.S)
+    keep = [b for b in blocks if '<style>CustomLinks</style>' in b]
+    start = x.index(blocks[0]); end = x.index(blocks[-1]) + len(blocks[-1])
+    return x[:start] + secs + ''.join(keep) + x[end:]
+
 for old, new in LAYOUTS.items():
     x = strip_foreign(rename(src('layouts/%s.layout-meta.xml' % old)))
     # Related lists on objects or lookups the demo doesn't ship (ExServ's Job Items).
@@ -298,7 +335,10 @@ for old, new in LAYOUTS.items():
         return parts[-1].endswith('__c') and parts[-1] not in KEPT_NEW and '__' not in parts[-1][:-3]
     x = drop_blocks(x, 'relatedLists', foreign_list)
     x = drop_actions(x)
-    if new.startswith('WorkOrder-'): x = balance_columns(x)
+    if new.startswith('WorkOrder-'): x = work_order_sections(x)
+    if new.startswith('Quote-'):   # ExServ's quote layout carried empty Address and System Information sections
+        x = re.sub(r'    <layoutSections>(?:(?!</layoutSections>).)*?<style>TwoColumnsTopToBottom</style>\n    </layoutSections>\n',
+                   lambda m: m.group(0) if '<field>' in m.group(0) else '', x, flags=re.S)
     out('layouts/%s.layout-meta.xml' % new, x)
 x = rd(os.path.join(DMAIN, 'layouts', LAYOUTS['Account-Customer Layout'] + '.layout-meta.xml'))
 x = drop_blocks(x, 'layoutItems', lambda b: any(f in b for f in ('Current_Building_RPDemo__c', 'Current_Suite_RPDemo__c',
@@ -441,6 +481,23 @@ for old, (new, label) in PAGES.items():
     x = re.sub(r'<masterLabel>[^<]*', '<masterLabel>' + label, x)
     x = drop_actions(x)
     out('flexipages/%s.flexipage-meta.xml' % new, x)
+def _p(n, v): return '                <componentInstanceProperties>\n                    <name>%s</name>\n                    <value>%s</value>\n                </componentInstanceProperties>\n' % (n, v)
+def _c(name, ident, props=''):
+    return ('        <itemInstances>\n            <componentInstance>\n%s                <componentName>%s</componentName>\n'
+            '                <identifier>%s</identifier>\n            </componentInstance>\n        </itemInstances>\n' % (props, name, ident))
+def _r(name, items, kind='Region'): return '    <flexiPageRegions>\n%s        <name>%s</name>\n        <type>%s</type>\n    </flexiPageRegions>\n' % (items, name, kind)
+# The quote page as in the demo: header, status path, Related (line items, PDFs) first, Details, Activity
+out('flexipages/Commercial_Quote_RPDemo.flexipage-meta.xml', xml(
+    _r('header', _c('force:highlightsPanel', 'highlights', _p('collapsed', 'false') + _p('hideChatterActions', 'false') + _p('numVisibleActions', '3')))
+    + _r('subheader', _c('runtime_sales_pathassistant:pathAssistant', 'path', _p('hideUpdateButton', 'false') + _p('variant', 'linear')))
+    + _r('Facet-related', _c('force:relatedListContainer', 'relatedLists', _p('relatedListComponentOverride', 'NONE')), 'Facet')
+    + _r('Facet-details', _c('force:detailPanel', 'details'), 'Facet')
+    + _r('Facet-tabs', _c('flexipage:tab', 'relatedTab', _p('active', 'true') + _p('body', 'Facet-related') + _p('title', 'Standard.Tab.relatedLists'))
+         + _c('flexipage:tab', 'detailTab', _p('body', 'Facet-details') + _p('title', 'Standard.Tab.detail')), 'Facet')
+    + _r('main', _c('flexipage:tabset', 'tabs', _p('tabs', 'Facet-tabs')))
+    + _r('sidebar', _c('runtime_sales_activities:activityPanel', 'activity', _p('showLegacyActivityComposer', 'false')))
+    + '    <masterLabel>Commercial Quote</masterLabel>\n    <sobjectType>Quote</sobjectType>\n    <template>\n'
+      '        <name>flexipage:recordHomeWithSubheaderTemplateDesktop</name>\n    </template>\n    <type>RecordPage</type>\n', 'FlexiPage'))
 x = src('flexipages/Sales_Home_Page.flexipage-meta.xml').replace('jJdItccVbQopsRQxBJcTflvIGUktZV', DASH)
 x = re.sub(r'<masterLabel>[^<]*', '<masterLabel>Commercial Services Home', x)
 out('flexipages/%s.flexipage-meta.xml' % HOME, x)
@@ -459,11 +516,14 @@ def override(obj, page, rt=None):
     return s
 ov = (override('Account', 'Commercial_Building_RPDemo') + override('Opportunity', 'Commercial_Project_RPDemo')
       + override('WorkOrder', 'Commercial_Work_Order_RPDemo') + override('Contact', 'Commercial_Contact_RPDemo')
-      + override('Lead', 'Commercial_Lead_RPDemo') + override('ServiceAppointment', 'Commercial_Appointment_RPDemo'))
+      + override('Lead', 'Commercial_Lead_RPDemo') + override('ServiceAppointment', 'Commercial_Appointment_RPDemo')
+      + override('Quote', 'Commercial_Quote_RPDemo'))
 pov = (override('Account', 'Commercial_Building_RPDemo', RT_BUILDING) + override('Account', 'Commercial_Tenant_RPDemo', RT_TENANT)
        + override('Account', 'Commercial_Tenant_RPDemo', RT_COMPANY) + override('Opportunity', 'Commercial_Project_RPDemo', RT_OPP)
        + override('Contact', 'Commercial_Contact_RPDemo', RT_CONTACT) + override('Lead', 'Commercial_Lead_RPDemo', RT_LEAD)
        + override('WorkOrder', 'Commercial_Work_Order_RPDemo', RT_WO))
+# Quote: app default only. A per-record-type override for a quote record type the profile can't see is refused
+# (Construction, Nov 20: "The value you specified for RecordType is invalid").
 home = ('    <actionOverrides>\n        <actionName>Tab</actionName>\n        <content>%s</content>\n        <formFactor>Large</formFactor>\n'
         '        <pageOrSobjectType>standard-home</pageOrSobjectType>\n        <type>Flexipage</type>\n    </actionOverrides>\n' % HOME)
 tabs = ['standard-home', 'standard-Account', 'standard-Contact', 'standard-Lead', 'standard-Opportunity', 'standard-Quote',
@@ -572,14 +632,14 @@ for obj, label in (('WorkType', 'Work Types'), ('OperatingHours', 'Operating Hou
 la = [('Account-Commercial Building (RPDemo)', 'Account.' + RT_BUILDING), ('Account-Commercial Tenant (RPDemo)', 'Account.' + RT_TENANT),
       (COMPANY_LAYOUT, 'Account.' + RT_COMPANY), ('Opportunity-Commercial Project (RPDemo)', 'Opportunity.' + RT_OPP),
       ('Contact-Commercial Contact (RPDemo)', 'Contact.' + RT_CONTACT), ('Lead-Commercial Lead (RPDemo)', 'Lead.' + RT_LEAD),
-      ('WorkOrder-Commercial Work Order (RPDemo)', 'WorkOrder.' + RT_WO)]
+      ('WorkOrder-Commercial Work Order (RPDemo)', 'WorkOrder.' + RT_WO), ('Quote-Commercial Quote (RPDemo)', 'Quote.' + RT_QUOTE)]
 out('profiles/Admin.profile-meta.xml', xml(
     ''.join('    <layoutAssignments>\n        <layout>%s</layout>\n        <recordType>%s</recordType>\n    </layoutAssignments>\n' % p for p in la)
     + ''.join('    <recordTypeVisibilities>\n        <default>false</default>\n        <recordType>%s</recordType>\n'
               '        <visible>true</visible>\n    </recordTypeVisibilities>\n' % r for _, r in la
               # An org with no Work Order record types keeps master as the default; Salesforce then refuses a visible,
               # non-default one in the profile. The permission set grants it, and the flow sets it on create.
-              if not r.startswith('WorkOrder.')), 'Profile'))
+              if not r.startswith(('WorkOrder.', 'Quote.'))), 'Profile'))
 fields = set()
 for root, _, files in os.walk(os.path.join(DMAIN, 'objects')):
     for f in files:
@@ -916,9 +976,18 @@ write('29_WorkStep.csv', ['WorkPlanId@WorkPlan', 'Name', 'ExecutionOrder', 'Stat
       [{'WorkPlanId@WorkPlan': 'cs-wp-0001', 'Name': STEPS[int(st['ExecutionOrder']) - 1][0], 'ExecutionOrder': st['ExecutionOrder'],
         'Status': st['Status'], 'Description': STEPS[int(st['ExecutionOrder']) - 1][1]}
        for st in sorted((x for x in load('29_work_steps') if x['WorkPlanId'] == arch_plan['Id']), key=lambda x: int(x['ExecutionOrder']))])
+# Building details on every work order, as the Closed Won flow copies them (the hero's as they were in the demo)
+WO_BLD = {'Number_of_Floors_RPDemo__c': 'Building_Class__c', 'Elevator_Dimensions_RPDemo__c': 'Elevator_Dimensions__c',
+          'Loading_Dock_Access_RPDemo__c': 'Loading_Dock_Access__c', 'Security_Requirements_RPDemo__c': 'Security_Requirements__c'}
+by_street = {r['BillingStreet']: r for r in buildings}
+for r in wo_rows:
+    if r['RPDemo_Key__c'] == HW:
+        r.update({k: clean(arch_wo.get(v.replace('Building_Class__c', 'Number_of_Floors__c'), '')) for k, v in WO_BLD.items()})
+    elif r['Street'] in by_street:
+        r.update({k: clean(by_street[r['Street']].get(v, '')) for k, v in WO_BLD.items()})
 WO_COLS = ['RPDemo_Key__c', 'AccountId@Account', 'Opportunity_RPDemo__c@Opportunity', 'WorkTypeId@WorkType', 'ServiceTerritoryId@ServiceTerritory',
            'Status', 'Priority', 'Subject', 'Description', 'StartDate', 'EndDate', 'Completion_Outcome_RPDemo__c', 'Technician_Notes_RPDemo__c',
-           'Street', 'City', 'State', 'PostalCode', 'Country']
+           'Street', 'City', 'State', 'PostalCode', 'Country'] + list(WO_BLD)
 write('22_WorkOrder.csv', WO_COLS, wo_rows)
 write('23_WorkOrderLineItem.csv', ['WorkOrderId@WorkOrder', 'Subject', 'Description', 'Status', 'Quantity_RPDemo__c'], woli_rows)
 write('24_ServiceAppointment.csv', ['RPDemo_Key__c', 'ParentRecordId@', 'Status', 'Subject', 'EarliestStartTime', 'DueDate', 'SchedStartTime',
@@ -972,7 +1041,7 @@ plan = {'keyPrefix': PREFIX, 'steps': [
     {'file': '10_Opportunity.csv', 'object': 'Opportunity', 'mode': 'upsert', 'recordType': RT_OPP, 'blankUnknownPicklists': ['Type', 'LeadSource']},
     {'file': '11_OpportunityLineItem.csv', 'object': 'OpportunityLineItem', 'mode': 'replace',
      'replaceWhere': "Opportunity.RPDemo_Key__c LIKE '{prefix}%'"},
-    {'file': '12_Quote.csv', 'object': 'Quote', 'mode': 'upsert', 'blankUnknownPicklists': ['Status']},
+    {'file': '12_Quote.csv', 'object': 'Quote', 'mode': 'upsert', 'recordType': RT_QUOTE, 'blankUnknownPicklists': ['Status']},
     {'file': '13_QuoteLineItem.csv', 'object': 'QuoteLineItem', 'mode': 'upsert'},
     {'file': '14_OperatingHours.csv', 'object': 'OperatingHours', 'mode': 'upsert'},
     {'file': '15_TimeSlot.csv', 'object': 'TimeSlot', 'mode': 'replace', 'replaceWhere': "OperatingHours.RPDemo_Key__c LIKE '{prefix}%'"},

@@ -9,6 +9,7 @@
         <members>Account.ExServ_Tenant_Compact</members>
         <members>Contact.ExServ_Contact_Compact</members>
         <members>Lead.ExServ_Lead_Compact</members>
+        <members>Quote.ExServ_Quote_Compact</members>
         <members>WorkOrder.ExServ_Work_Order_Compact</members>
         <name>CompactLayout</name>
     </types>
@@ -74,6 +75,7 @@
         <members>ExServ_Home</members>
         <members>ExServ_Lead</members>
         <members>ExServ_Project</members>
+        <members>ExServ_Quote</members>
         <members>ExServ_Tenant</members>
         <members>ExServ_UtilityBar</members>
         <members>ExServ_Work_Order</members>
@@ -94,6 +96,7 @@
         <members>Contact-ExServ Contact</members>
         <members>Lead-ExServ Lead</members>
         <members>Opportunity-ExServ Project</members>
+        <members>Quote-ExServ Quote</members>
         <members>WorkOrder-ExServ Work Order</members>
         <name>Layout</name>
     </types>
@@ -119,6 +122,7 @@
     </types>
     <types>
         <members>ExServ_Project_Path</members>
+        <members>ExServ_Quote_Path</members>
         <name>PathAssistant</name>
     </types>
     <types>
@@ -142,6 +146,7 @@
         <members>Contact.ExServ_Contact</members>
         <members>Lead.ExServ_Lead</members>
         <members>Opportunity.ExServ_Project</members>
+        <members>Quote.ExServ_Quote</members>
         <members>WorkOrder.ExServ_Work_Order</members>
         <name>RecordType</name>
     </types>

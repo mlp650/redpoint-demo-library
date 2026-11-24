@@ -97,6 +97,7 @@
       "file": "12_Quote.csv",
       "object": "Quote",
       "mode": "upsert",
+      "recordType": "ExServ_Quote",
       "blankUnknownPicklists": [
         "Status"
       ]

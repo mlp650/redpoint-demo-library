@@ -97,6 +97,7 @@
       "file": "12_Quote.csv",
       "object": "Quote",
       "mode": "upsert",
+      "recordType": "Commercial_Quote_RPDemo",
       "blankUnknownPicklists": [
         "Status"
       ]

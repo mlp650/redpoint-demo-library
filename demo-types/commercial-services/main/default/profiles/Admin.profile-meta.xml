@@ -28,6 +28,10 @@
         <layout>WorkOrder-Commercial Work Order (RPDemo)</layout>
         <recordType>WorkOrder.Commercial_Work_Order_RPDemo</recordType>
     </layoutAssignments>
+    <layoutAssignments>
+        <layout>Quote-Commercial Quote (RPDemo)</layout>
+        <recordType>Quote.Commercial_Quote_RPDemo</recordType>
+    </layoutAssignments>
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Account.Commercial_Building_RPDemo</recordType>

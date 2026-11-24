@@ -9,6 +9,7 @@
         <members>Account.Commercial_Tenant_Compact_RPDemo</members>
         <members>Contact.Commercial_Contact_Compact_RPDemo</members>
         <members>Lead.Commercial_Lead_Compact_RPDemo</members>
+        <members>Quote.Commercial_Quote_Compact_RPDemo</members>
         <members>WorkOrder.Commercial_Work_Order_Compact_RPDemo</members>
         <name>CompactLayout</name>
     </types>
@@ -74,6 +75,7 @@
         <members>Commercial_Home_RPDemo</members>
         <members>Commercial_Lead_RPDemo</members>
         <members>Commercial_Project_RPDemo</members>
+        <members>Commercial_Quote_RPDemo</members>
         <members>Commercial_Tenant_RPDemo</members>
         <members>Commercial_UtilityBar_RPDemo</members>
         <members>Commercial_Work_Order_RPDemo</members>
@@ -94,6 +96,7 @@
         <members>Contact-Commercial Contact (RPDemo)</members>
         <members>Lead-Commercial Lead (RPDemo)</members>
         <members>Opportunity-Commercial Project (RPDemo)</members>
+        <members>Quote-Commercial Quote (RPDemo)</members>
         <members>WorkOrder-Commercial Work Order (RPDemo)</members>
         <name>Layout</name>
     </types>
@@ -119,6 +122,7 @@
     </types>
     <types>
         <members>Commercial_Project_Path_RPDemo</members>
+        <members>Commercial_Quote_Path_RPDemo</members>
         <name>PathAssistant</name>
     </types>
     <types>
@@ -142,6 +146,7 @@
         <members>Contact.Commercial_Contact_RPDemo</members>
         <members>Lead.Commercial_Lead_RPDemo</members>
         <members>Opportunity.Commercial_Project_RPDemo</members>
+        <members>Quote.Commercial_Quote_RPDemo</members>
         <members>WorkOrder.Commercial_Work_Order_RPDemo</members>
         <name>RecordType</name>
     </types>

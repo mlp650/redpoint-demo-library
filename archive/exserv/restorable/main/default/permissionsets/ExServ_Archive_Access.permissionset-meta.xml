@@ -300,4 +300,8 @@
         <recordType>WorkOrder.ExServ_Work_Order</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Quote.ExServ_Quote</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
 </PermissionSet>
