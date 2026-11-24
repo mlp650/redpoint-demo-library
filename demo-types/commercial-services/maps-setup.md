@@ -11,10 +11,10 @@ ExServ demo used (`archive/exserv/data/33_maps_marker_layers.csv`), rebuilt for 
 | 3 | Lease Expirations | Account | Record Type = Tenant AND Lease Expiration = NEXT 180 DAYS | Purple. Tooltip: Lease Expiration, Current Building, Target Move Date |
 | 4 | Open Pipeline | Opportunity | Record Type = Commercial Project AND Closed = False | Red. Tooltip: Stage, Amount, Crew Size, Estimated Days, Trucks Required. Plot on: Building's billing address |
 | 5 | Projects In Delivery | Work Order | Status not equal to Completed, Closed | Orange square (so it sits next to the building pin, not on top). Tooltip: Subject, Status, Start Date |
-| 6 | CoStar Leads | Lead | Lead Source = CoStar AND Status starts with Open | Green. Tooltip: Company, CoStar Property Id, Status |
+| 6 | Listing Service Leads | Lead | Lead Source = Listing Service AND Status starts with Open | Green. Tooltip: Company, Property Listing Id, Status |
 
 Save each layer in a folder named **Commercial Services**. Then turn layers on in this order for the story:
-Buildings → Tenants by Grade → Open Pipeline → Projects In Delivery → CoStar Leads → Lease Expirations.
+Buildings → Tenants by Grade → Open Pipeline → Projects In Delivery → Listing Service Leads → Lease Expirations.
 
 **The zoom:** downtown Dallas. A crew working at one tower, and one block over a building with leads nobody has
 called, a tenant whose lease is ending, and open deals: "now you have a reason to go next door."

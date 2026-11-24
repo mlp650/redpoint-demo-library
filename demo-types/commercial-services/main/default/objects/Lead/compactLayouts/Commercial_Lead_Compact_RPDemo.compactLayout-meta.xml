@@ -5,6 +5,6 @@
     <fields>Company</fields>
     <fields>Status</fields>
     <fields>LeadSource</fields>
-    <fields>CoStar_Property_Id_RPDemo__c</fields>
+    <fields>Property_Listing_Id_RPDemo__c</fields>
     <label>Commercial Lead</label>
 </CompactLayout>

@@ -61,8 +61,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.CoStar_Property_Id_RPDemo__c</fieldItem>
-                <identifier>RecordCoStar_Property_Id_cField</identifier>
+                <fieldItem>Record.Property_Listing_Id_RPDemo__c</fieldItem>
+                <identifier>RecordProperty_Listing_Id_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

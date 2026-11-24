@@ -998,6 +998,21 @@ plan = {'keyPrefix': PREFIX, 'steps': [
               'fields': ['StageName', 'Building_RPDemo__c@Account', 'Crew_Size_RPDemo__c', 'Trucks_Required_RPDemo__c']}]}
 wr(os.path.join(DEST, 'data', 'load-plan.json'), json.dumps(plan, indent=2, ensure_ascii=False) + '\n')
 
+# No CoStar in the demo type (Marc, Nov 24: too close to ExServ). The archive's CoStar field, lead source and report
+# become a generic listing service; the ExServ restorable build maps these back to CoStar.
+GENERIC = [('CoStar_Property_Id_RPDemo__c', 'Property_Listing_Id_RPDemo__c'), ('CoStar_Property_Id_cField', 'Property_Listing_Id_cField'),
+           ('CoStar Property Id', 'Property Listing Id'), ('Commercial_CoStar_Leads_RPDemo', 'Commercial_Listing_Leads_RPDemo'),
+           ('CoStar Leads By Status', 'Listing Service Leads By Status'), ('CoStar', 'Listing Service')]
+def generic(t):
+    for a, b in GENERIC: t = t.replace(a, b)
+    return t
+for root, _, files in os.walk(DEST, topdown=False):
+    for f in files:
+        if f in ('README.md', 'demo.json', 'maps-setup.md', 'demo-script.md'): continue
+        p_ = os.path.join(root, f); t = open(p_, encoding='utf-8').read()
+        if 'CoStar' in t: open(p_, 'w', encoding='utf-8', newline='\n').write(generic(t))
+        if 'CoStar' in f: os.rename(p_, os.path.join(root, generic(f)))
+
 # =============================================================== 4. checks
 BANNED = re.compile(r'ex\s*serv|anchor medical|bayfront|riverstone office holdings llc', re.I)
 for root, _, files in os.walk(DEST):

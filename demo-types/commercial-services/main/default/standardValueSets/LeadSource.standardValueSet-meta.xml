@@ -2,9 +2,9 @@
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <sorted>false</sorted>
     <standardValue>
-        <fullName>CoStar</fullName>
+        <fullName>Listing Service</fullName>
         <default>false</default>
-        <label>CoStar</label>
+        <label>Listing Service</label>
     </standardValue>
     <standardValue>
         <fullName>Web</fullName>

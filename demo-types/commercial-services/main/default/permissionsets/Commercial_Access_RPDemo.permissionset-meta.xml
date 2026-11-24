@@ -22,7 +22,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Account.CoStar_Property_Id_RPDemo__c</field>
+        <field>Account.Property_Listing_Id_RPDemo__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -107,7 +107,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.CoStar_Property_Id_RPDemo__c</field>
+        <field>Lead.Property_Listing_Id_RPDemo__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

@@ -16,7 +16,7 @@
         <field>EMAIL</field>
     </columns>
     <columns>
-        <field>Lead.CoStar_Property_Id_RPDemo__c</field>
+        <field>Lead.Property_Listing_Id_RPDemo__c</field>
     </columns>
     <filter>
         <criteriaItems>
@@ -39,7 +39,7 @@
         <field>RATING</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>CoStar Leads By Status</name>
+    <name>Listing Service Leads By Status</name>
     <params>
         <name>co</name>
         <value>1</value>

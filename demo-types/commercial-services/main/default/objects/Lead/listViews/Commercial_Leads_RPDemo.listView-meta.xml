@@ -6,7 +6,7 @@
     <columns>LEAD.CITY</columns>
     <columns>LEAD.STATUS</columns>
     <columns>LEAD.LEAD_SOURCE</columns>
-    <columns>CoStar_Property_Id_RPDemo__c</columns>
+    <columns>Property_Listing_Id_RPDemo__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>LEAD.RECORDTYPE</field>

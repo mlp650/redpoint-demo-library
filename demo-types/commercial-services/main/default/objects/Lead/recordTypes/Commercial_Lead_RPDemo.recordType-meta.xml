@@ -4,6 +4,6 @@
     <active>true</active>
     <businessProcess>Sales Lead</businessProcess>
     <compactLayoutAssignment>Commercial_Lead_Compact_RPDemo</compactLayoutAssignment>
-    <description>A prospect tied to a building, often from CoStar.</description>
+    <description>A prospect tied to a building, often from Listing Service.</description>
     <label>Commercial Lead</label>
 </RecordType>

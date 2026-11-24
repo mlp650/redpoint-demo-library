@@ -20,7 +20,7 @@
         <members>Account.Account_Grade_RPDemo__c</members>
         <members>Account.Account_Tier_RPDemo__c</members>
         <members>Account.Building_Owner_RPDemo__c</members>
-        <members>Account.CoStar_Property_Id_RPDemo__c</members>
+        <members>Account.Property_Listing_Id_RPDemo__c</members>
         <members>Account.Current_Building_RPDemo__c</members>
         <members>Account.Current_Suite_RPDemo__c</members>
         <members>Account.Current_Tenant_RPDemo__c</members>
@@ -35,7 +35,7 @@
         <members>AccountContactRelation.Relationship_End_RPDemo__c</members>
         <members>AccountContactRelation.Relationship_Start_RPDemo__c</members>
         <members>AccountContactRelation.Relationship_Status_RPDemo__c</members>
-        <members>Lead.CoStar_Property_Id_RPDemo__c</members>
+        <members>Lead.Property_Listing_Id_RPDemo__c</members>
         <members>OperatingHours.RPDemo_Key__c</members>
         <members>Opportunity.Building_RPDemo__c</members>
         <members>Opportunity.Crew_Size_RPDemo__c</members>
@@ -147,7 +147,7 @@
     </types>
     <types>
         <members>Commercial_Reports_RPDemo</members>
-        <members>Commercial_Reports_RPDemo/Commercial_CoStar_Leads_RPDemo</members>
+        <members>Commercial_Reports_RPDemo/Commercial_Listing_Leads_RPDemo</members>
         <members>Commercial_Reports_RPDemo/Commercial_Lease_Expirations_RPDemo</members>
         <members>Commercial_Reports_RPDemo/Commercial_New_Opportunities_RPDemo</members>
         <members>Commercial_Reports_RPDemo/Commercial_Opps_by_Building_RPDemo</members>

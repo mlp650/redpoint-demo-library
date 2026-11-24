@@ -241,9 +241,9 @@
                         <sortOrder>a</sortOrder>
                     </groupingSorts>
                 </groupingSortProperties>
-                <header>CoStar Leads By Status</header>
+                <header>Listing Service Leads By Status</header>
                 <legendPosition>Right</legendPosition>
-                <report>Commercial_Reports_RPDemo/Commercial_CoStar_Leads_RPDemo</report>
+                <report>Commercial_Reports_RPDemo/Commercial_Listing_Leads_RPDemo</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>

@@ -24,6 +24,10 @@ if r.returncode: print(r.stdout, r.stderr); sys.exit('harvest failed')
 
 # Ordered: specific names first, then the general patterns.
 LITERAL = [
+    # the demo type's generic listing service is CoStar in ExServ's demo (harvest GENERIC, reversed)
+    ('Property_Listing_Id_RPDemo__c', 'CoStar_Property_Id_RPDemo__c'), ('Property_Listing_Id_cField', 'CoStar_Property_Id_cField'),
+    ('Property Listing Id', 'CoStar Property Id'), ('Commercial_Listing_Leads_RPDemo', 'Commercial_CoStar_Leads_RPDemo'),
+    ('Listing Service Leads By Status', 'CoStar Leads By Status'), ('Listing Service', 'CoStar'),
     ('Is_Commercial_Project', 'Is_ExServ_Project'), ('<name>Commercial_Project</name>', '<name>ExServ_Project_Rule</name>'),
     ('Commercial Services Access (RPDemo)', 'ExServ Archive Access'), ('Commercial_Access_RPDemo', 'ExServ_Archive_Access'),
     ('<description>Commercial Services demo:', '<description>ExServ demo:'),
