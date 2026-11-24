@@ -5,7 +5,7 @@
 
 Edits demo-types/logistics in place (it is past the harvest, so the harvest is not rerun):
   - (The Logistics Contact record page is now written by tools/demo-builder/logistics-review/build.py.)
-  - Logistics Contact Layout: who they are, how to reach them, address, notes, system info. No fax, assistant,
+  - Logistics Contact Layout: who they are (with the description), how to reach them, address, system info. No fax, assistant,
     stay-in-touch, birthday, currency or Google links. Related: the RFPs (opportunities) they're on, and files.
   - Logistics Contact compact layout: Title, Account, Phone, Email.
 """
@@ -36,10 +36,9 @@ def action(name, kind, n):
             '            <sortOrder>%d</sortOrder>\n        </platformActionListItems>\n' % (name, kind, n))
 layout = ('<?xml version="1.0" encoding="UTF-8"?>\n<Layout xmlns="%s">\n' % NS
     + section('Contact Information', 'TwoColumnsTopToBottom',
-              col(item('Name', 'Required'), item('AccountId'), item('Title'), item('ReportsToId')),
+              col(item('Name', 'Required'), item('AccountId'), item('Title'), item('ReportsToId'), item('Description')),
               col(item('OwnerId'), item('Phone'), item('MobilePhone'), item('Email')), custom=False)
     + section('Address', 'TwoColumnsTopToBottom', col(item('MailingAddress')), col())
-    + section('Notes', 'OneColumn', col(item('Description')))
     + section('System Information', 'TwoColumnsTopToBottom', col(item('CreatedById', 'Readonly')), col(item('LastModifiedById', 'Readonly')), custom=False)
     + '    <platformActionList>\n        <actionListContext>Record</actionListContext>\n'
     + action('Edit', 'StandardButton', 0) + action('LogACall', 'QuickAction', 1) + action('SendEmail', 'QuickAction', 2)
