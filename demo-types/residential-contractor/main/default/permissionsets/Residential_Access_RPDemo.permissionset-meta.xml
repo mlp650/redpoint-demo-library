@@ -247,6 +247,10 @@
         <visible>true</visible>
     </recordTypeVisibilities>
     <recordTypeVisibilities>
+        <recordType>Quote.Residential_Quote_RPDemo</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
         <recordType>Residential_Project_RPDemo__c.Residential_Project_RPDemo</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>

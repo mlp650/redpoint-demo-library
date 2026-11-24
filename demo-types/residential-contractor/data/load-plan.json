@@ -53,9 +53,22 @@
       "mode": "upsert"
     },
     {
+      "file": "09a_OpportunityContactRole.csv",
+      "object": "OpportunityContactRole",
+      "mode": "replace",
+      "replaceWhere": "Opportunity.RPDemo_Key__c LIKE '{prefix}%'",
+      "blankUnknownPicklists": [
+        "Role"
+      ]
+    },
+    {
       "file": "10_Quote.csv",
       "object": "Quote",
-      "mode": "upsert"
+      "mode": "upsert",
+      "recordType": "Residential_Quote_RPDemo",
+      "blankUnknownPicklists": [
+        "Status"
+      ]
     },
     {
       "file": "11_QuoteLineItem.csv",
@@ -73,7 +86,7 @@
       "label": "Bennett (the hero job)",
       "file": "09_Opportunity.csv",
       "match": {
-        "Name": "Bennett — Kitchen Remodel + Pantry"
+        "Name": "Bennett \u2014 Kitchen Remodel + Pantry"
       },
       "fields": [
         "StageName",

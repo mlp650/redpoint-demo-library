@@ -32,12 +32,12 @@ dashboard once. Maps is optional: see `maps-setup.md`. The walkthrough is in `de
 |---|---|
 | Jobs (Opportunity) | Residential Job and Service Visit record types, Residential Sales process (Prospecting, Qualification, On-Site Scheduled, On-Site Complete, Proposal/Quote, Negotiation/Review) and Path; Line of Work; site-visit fields (Project Dimensions, Approx. Sq Ft, Site Access, Existing Condition, Utilities / Electrical Notes, Notes for Estimating); proposal follow-up (Proposal Sent Date, Days Since Proposal Sent); production hand-off (Handoff Status, Handoff Sent Date, Production Job #, Project Status). Own record page modeled on the Honc demo: header Amount, Close Date, Owner; path; Opportunity Summary and Job Information sections; Related; Activity with Files |
 | Projects | The demo's own Project object with a tab, record page, Path and list views, linked to the job and the customer |
-| Customers | Residential Customer, Contact and Lead record types, layouts and headers; Preferred Contact Channel and Time, Seasonal Resident |
-| Quotes | Estimate Version (A, B, C, Revised) and Estimate Date, for proposal versions; a residential price list |
+| Customers | Residential Customer, Contact and Lead record types, layouts and headers; Preferred Contact Channel and Time, Seasonal Resident. Own lead page (details, no Related tab) and contact page (Details first; Related shows only Opportunities and Related Accounts); every job has its homeowner as primary contact |
+| Quotes | Residential Quote record type, modeled on the Honc quote: header Quote Number, Opportunity, Account, Grand Total; status Path (Draft to Denied); Related first (Quote Line Items, Quote PDFs), then a short Details tab; Activity. Estimate Version (A, B, C, Revised) and Estimate Date, for proposal versions; a residential price list |
 | Site visits | The Site Visit Check-Out field set on Task, for the Maps check-out form |
 | Home and reporting | Residential Home page with the Residential Pipeline & Projects dashboard (open pipeline by stage, customer quoted with no response, active builds, quotes over 60 days, win/loss, service pipeline), 8 reports, 11 list views that all start with "Residential –" |
 | Access | Residential Access permission set (app, fields, Project object, record types) |
-| Demo data | 111 customers, 111 contacts, 110 leads, 136 jobs (111 sales, 25 service visits), 10 projects, 12 products, 5 quotes with 27 lines, 11 tasks. Dates are relative to load day |
+| Demo data | 111 customers, 111 contacts, 110 leads, 136 jobs (111 sales, 25 service visits), 10 projects, 12 products, 4 quotes with 27 lines, 11 tasks. Dates are relative to load day |
 
 **Lines of work:** Kitchen & Bath, Deck & Outdoor Living, Addition, Roofing & Exterior, Service.
 

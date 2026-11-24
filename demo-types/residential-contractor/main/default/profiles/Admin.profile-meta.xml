@@ -27,6 +27,10 @@
         <layout>Residential_Project_RPDemo__c-Project Layout</layout>
         <recordType>Residential_Project_RPDemo__c.Residential_Project_RPDemo</recordType>
     </layoutAssignments>
+    <layoutAssignments>
+        <layout>Quote-Residential Quote (RPDemo)</layout>
+        <recordType>Quote.Residential_Quote_RPDemo</recordType>
+    </layoutAssignments>
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Account.Residential_Customer_RPDemo</recordType>

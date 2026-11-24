@@ -9,6 +9,7 @@
         <members>Contact.Residential_Contact_Compact_RPDemo</members>
         <members>Lead.Residential_Lead_Compact_RPDemo</members>
         <members>Opportunity.Residential_Opportunity_RPDemo</members>
+        <members>Quote.Residential_Quote_Compact_RPDemo</members>
         <members>Residential_Project_RPDemo__c.Residential_Project_Compact_RPDemo</members>
         <name>CompactLayout</name>
     </types>
@@ -69,9 +70,12 @@
         <name>FieldSet</name>
     </types>
     <types>
+        <members>Residential_Contact_RPDemo</members>
         <members>Residential_Home_RPDemo</members>
+        <members>Residential_Lead_RPDemo</members>
         <members>Residential_Opportunity_RPDemo</members>
         <members>Residential_Project_RPDemo</members>
+        <members>Residential_Quote_RPDemo</members>
         <members>Residential_UtilityBar_RPDemo</members>
         <name>FlexiPage</name>
     </types>
@@ -80,6 +84,7 @@
         <members>Contact-Residential Contact (RPDemo)</members>
         <members>Lead-Residential Lead (RPDemo)</members>
         <members>Opportunity-Residential Job (RPDemo)</members>
+        <members>Quote-Residential Quote (RPDemo)</members>
         <members>Residential_Project_RPDemo__c-Project Layout</members>
         <name>Layout</name>
     </types>
@@ -100,6 +105,7 @@
     <types>
         <members>Residential_Job_Path_RPDemo</members>
         <members>Residential_Project_Path_RPDemo</members>
+        <members>Residential_Quote_Path_RPDemo</members>
         <name>PathAssistant</name>
     </types>
     <types>
@@ -116,6 +122,7 @@
         <members>Lead.Residential_Lead_RPDemo</members>
         <members>Opportunity.Residential_Job_RPDemo</members>
         <members>Opportunity.Residential_Service_RPDemo</members>
+        <members>Quote.Residential_Quote_RPDemo</members>
         <members>Residential_Project_RPDemo__c.Residential_Project_RPDemo</members>
         <name>RecordType</name>
     </types>
