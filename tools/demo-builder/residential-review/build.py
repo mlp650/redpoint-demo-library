@@ -9,8 +9,9 @@ Edits demo-types/residential-contractor in place (it is curated, so the harvest 
             Row 1: Open Pipeline by Stage | Win/Loss This Year. Row 2: Customer Quoted - No Response | Quotes From
             Over 60 Days Ago. Row 3: Active Build | Service Pipeline.
   Lead      Its own page: header, path, the details and Activity. No Related tab.
-  Account   Parent Account leaves Account Information. The org requires it on account layouts, so it sits alone in
-            System Information at the bottom of the page.
+  Account   Its own page (Dynamic Forms): Owner, Account Name, Description | Phone, Rating; the addresses. No Parent
+            Account or System Information on the page (the org requires Parent Account on account layouts, so it stays
+            in the layout's System Information, which only New and Edit show). Related: Contacts and Opportunities only.
   Contact   Its own page: Details first, then Related; Activity on the right. The layout is cut to Name, Account,
             Phone, Email | Owner, Preferred Contact Channel, Preferred Contact Time, Seasonal Resident. Related shows
             only Opportunities and Related Accounts. Every opportunity now has its homeowner as primary contact, so
@@ -28,7 +29,7 @@ M = os.path.join(K, 'main', 'default')
 NS = 'http://soap.sforce.com/2006/04/metadata'
 RT_QUOTE = 'Residential_Quote_RPDemo'
 QUOTE_LAYOUT = 'Quote-Residential Quote (RPDemo)'
-PAGES = {'Lead': 'Residential_Lead_RPDemo', 'Contact': 'Residential_Contact_RPDemo', 'Quote': 'Residential_Quote_RPDemo'}
+PAGES = {'Account': 'Residential_Account_RPDemo', 'Lead': 'Residential_Lead_RPDemo', 'Contact': 'Residential_Contact_RPDemo', 'Quote': 'Residential_Quote_RPDemo'}
 
 def rd(p): return open(p, encoding='utf-8').read()
 def wr(p, t):
@@ -73,14 +74,37 @@ def page(label, sobject, main, path):
                  '    </template>\n    <type>RecordPage</type>\n'
                % (label, sobject, 'recordHomeWithSubheaderTemplateDesktop' if path else 'recordHomeTemplateDesktop'), 'FlexiPage')
 
-def tabs(*order):
-    """Details and Related tabs, in the order given; the first one opens."""
-    body = {'details': ('detailTab', 'Standard.Tab.detail', DETAILS), 'related': ('relatedTab', 'Standard.Tab.relatedLists', RELATED)}
-    out = ''.join(region('Facet-' + k, body[k][2], 'Facet') for k in order)
+def field(f, behavior='none'):
+    return ('        <itemInstances>\n            <fieldInstance>\n                <fieldInstanceProperties>\n                    <name>uiBehavior</name>\n'
+            '                    <value>%s</value>\n                </fieldInstanceProperties>\n                <fieldItem>Record.%s</fieldItem>\n'
+            '                <identifier>Record%sField</identifier>\n            </fieldInstance>\n        </itemInstances>\n' % (behavior, f, f))
+
+def sections(*secs):
+    """Dynamic Forms field sections: (label, left fields, right fields); a field is a name or (name, uiBehavior)."""
+    out, items = '', ''
+    for n, (label, left, right) in enumerate(secs, 1):
+        for side, fields in (('L', left), ('R', right)):
+            out += region('Facet-s%d%s' % (n, side), ''.join(field(*((f,) if isinstance(f, str) else f)) for f in fields), 'Facet')
+        out += region('Facet-s%dcols' % n, comp('flexipage:column', 'col%dL' % n, prop('body', 'Facet-s%dL' % n))
+                      + comp('flexipage:column', 'col%dR' % n, prop('body', 'Facet-s%dR' % n)), 'Facet')
+        items += comp('flexipage:fieldSection', 'section%d' % n, prop('columns', 'Facet-s%dcols' % n) + prop('horizontalAlignment', 'false') + prop('label', label))
+    return out, items
+
+def tabs(*order, details=None):
+    """Details and Related tabs, in the order given; the first one opens. details: field sections instead of the layout."""
+    pre, det = (details if details else ('', DETAILS))
+    body = {'details': ('detailTab', 'Standard.Tab.detail', det), 'related': ('relatedTab', 'Standard.Tab.relatedLists', RELATED)}
+    out = pre + ''.join(region('Facet-' + k, body[k][2], 'Facet') for k in order)
     out += region('Facet-tabs', ''.join(comp('flexipage:tab', body[k][0], (prop('active', 'true') if n == 0 else '')
                                              + prop('body', 'Facet-' + k) + prop('title', body[k][1])) for n, k in enumerate(order)), 'Facet')
     return out + region('main', comp('flexipage:tabset', 'tabs', prop('tabs', 'Facet-tabs')))
 
+# Account: Owner, Name, Description | Phone, Rating; the addresses. Parent Account stays on the layout (the org
+# requires it there) but not on the page.
+wr(os.path.join(M, 'flexipages/%s.flexipage-meta.xml' % PAGES['Account']),
+   page('Residential Account (RPDemo)', 'Account', tabs('details', 'related', details=sections(
+       ('Account Information', ['OwnerId', ('Name', 'required'), 'Description'], ['Phone', 'Rating']),
+       ('Address Information', ['BillingAddress'], ['ShippingAddress']))), path=False))
 wr(os.path.join(M, 'flexipages/%s.flexipage-meta.xml' % PAGES['Lead']),
    page('Residential Lead (RPDemo)', 'Lead', region('main', DETAILS), path=True))
 wr(os.path.join(M, 'flexipages/%s.flexipage-meta.xml' % PAGES['Contact']),
@@ -119,12 +143,17 @@ wr(os.path.join(M, 'layouts/%s.layout-meta.xml' % QUOTE_LAYOUT), xml(
     + related('RelatedQuoteDocumentList', 'QUOTE_DOC.NAME', 'QUOTE_DOC.GRANDTOTAL', 'CreatedBy')
     + TAIL, 'Layout'))
 
-# Account: Parent Account out of Account Information, alone in System Information (the org requires it on the layout)
+# Account layout (New and Edit): Description on the left; Parent Account alone in System Information (the org requires
+# it on the layout; the record page leaves it out). Related: Contacts and Opportunities only.
 p = os.path.join(M, 'layouts/Account-Residential Customer (RPDemo).layout-meta.xml'); t = rd(p)
-t = re.sub(r'[ \t]*<layoutItems>\s*<behavior>\w+</behavior>\s*<field>ParentId</field>\s*</layoutItems>\n', '', t)
+t = re.sub(r'(<label>Account Information</label>\n).*?(        <style>)', lambda m: m.group(1)
+           + col(item('OwnerId'), item('Name', 'Required'), item('Description')) + col(item('Phone'), item('Rating')) + m.group(2), t, count=1, flags=re.S)
 t = re.sub(r'(<label>System Information</label>\n).*?(        <style>)', lambda m: m.group(1) + col(item('ParentId')) + '        <layoutColumns/>\n' + m.group(2),
            t, count=1, flags=re.S)
-assert t.count('<field>ParentId</field>') == 1
+t = re.sub(r'[ \t]*<relatedLists>(?:(?!</relatedLists>).)*?<relatedList>([^<]*)</relatedList>\s*</relatedLists>\n',
+           lambda m: m.group(0) if m.group(1) in ('RelatedContactList', 'RelatedOpportunityList') else '', t, flags=re.S)
+assert t.count('<field>ParentId</field>') == 1 and t.count('<field>Description</field>') == 1
+assert re.findall(r'<relatedList>([^<]*)', t) == ['RelatedContactList', 'RelatedOpportunityList'], re.findall(r'<relatedList>([^<]*)', t)
 wr(p, t)
 
 # ================================================================ compact layouts, record type, path

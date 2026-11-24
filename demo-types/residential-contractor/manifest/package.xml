@@ -70,6 +70,7 @@
         <name>FieldSet</name>
     </types>
     <types>
+        <members>Residential_Account_RPDemo</members>
         <members>Residential_Contact_RPDemo</members>
         <members>Residential_Home_RPDemo</members>
         <members>Residential_Lead_RPDemo</members>
