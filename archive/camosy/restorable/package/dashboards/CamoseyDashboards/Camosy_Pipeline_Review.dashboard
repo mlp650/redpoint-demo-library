@@ -82,6 +82,10 @@
                         <showTotal>false</showTotal>
                         <type>detail</type>
                     </flexTableColumn>
+                    <flexTableSortInfo>
+                        <sortColumn>Opportunity.Bid_Due_Date__c</sortColumn>
+                        <sortOrder>1</sortOrder>
+                    </flexTableSortInfo>
                     <hideChatterPhotos>true</hideChatterPhotos>
                 </flexComponentProperties>
                 <groupingSortProperties/>

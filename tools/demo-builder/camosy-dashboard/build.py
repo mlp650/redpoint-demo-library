@@ -66,7 +66,7 @@ H = 10
 components = [
     cell(0, 0, H, chart('Funnel', 'Active Pursuits by Stage', R + 'Active_Pursuits_by_Stage_p68', ['STAGE_NAME'], sort='RowLabelAscending')),
     cell(0, 6, H, table('Upcoming Bid: Next 30 Days', R + 'Upcoming_Bid_Next_30_Days_j0V',
-                        ['OPPORTUNITY_NAME', 'STAGE_NAME', 'AMOUNT', 'PROBABILITY', 'Opportunity.Bid_Due_Date__c'])),
+                        ['OPPORTUNITY_NAME', 'STAGE_NAME', 'AMOUNT', 'PROBABILITY', 'Opportunity.Bid_Due_Date__c'], sort='Opportunity.Bid_Due_Date__c')),
     cell(H, 0, H, chart('Bar', 'New Projects: Last 30 Days', R + 'New_Projects_Last_30_Days_vlc', ['LEAD_SOURCE'], legend='Bottom')),
     cell(H, 6, H, chart('Column', 'Pursuits by Horizon', R + 'Puruits_by_Horizon_78w', ['Opportunity.Expected_RFP_Date__c'], legend='Bottom')),
     cell(2 * H, 0, H, table('Pursuits Awaiting Go / No-Go', R + 'Pursuits_Awaiting_Go_NoGo_B1D',
