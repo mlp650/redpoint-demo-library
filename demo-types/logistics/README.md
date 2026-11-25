@@ -81,7 +81,7 @@ It relies on one thing every SDO ships: the "Sales Lead" lead process.
 ## Status and known limits
 
 - **Installed in `build-sdo` on Nov 17, 2026** (an SDO already holding Construction, Fuel and Manufacturing): passed
-  the dry run first time, every record loaded. Not yet acceptance-tested in a fresh SDO.
+  the dry run first time, every record loaded. Installed in the fresh-SDO test (Nov 2026) and reviewed.
 - Lead conversion does not carry the scoring fields to the account until the field mapping is set (post-install note).
 - Completed tasks show the load day in the activity timeline (Salesforce sets that date).
 

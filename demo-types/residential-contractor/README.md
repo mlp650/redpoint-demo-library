@@ -47,7 +47,7 @@ visit today, estimate next. Johnson Residence carries proposal versions A and C.
 ## Known limits
 
 - Installed in `build-sdo` on Nov 19, 2026 (10 minutes, every record loaded), next to Manufacturing, Logistics and
-  the Honc archive. Not yet installed in a fresh SDO.
+  the Honc archive. Installed in the fresh-SDO test (Nov 2026) and reviewed.
 - It can share an SDO with other demo types. It adds its stages and lead sources to the org's lists instead of
   replacing them, and it does not change any default record type. Nothing else outside its own components changes.
 - The customers are in Southwest Florida and Tampa Bay (the Honc data, with the trades rewritten), so the map shows

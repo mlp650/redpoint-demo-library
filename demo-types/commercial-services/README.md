@@ -54,7 +54,7 @@ seven-step work plan done.
 
 ## Known limits
 
-- Not yet installed in a fresh SDO.
+- Installed in the fresh-SDO test (Nov 2026) and reviewed.
 - Service resources (technicians) are not loaded: they need users with Field Service licenses, and every SDO
   already has some. One post-install step puts one on the demo's territory.
 - Record types: Building, Tenant and Property Company on Account; Commercial Contact, Commercial Lead, Commercial

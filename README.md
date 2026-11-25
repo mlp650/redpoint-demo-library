@@ -22,8 +22,8 @@ Reusable Salesforce demo types for RedPoint pre-sales. Each demo type installs i
 | Honc | Captured (configuration, data, reference screens) | Yes: see `archive/honc/restorable/README.md`. Restored in the fresh-SDO test (Nov 2026) |
 | ExServ | Captured Nov 19 (configuration, data, the BluePeak proposal PDF, and its Maps area in `demo-org`) | Yes: `bash scripts/install.sh archive/exserv/restorable <org>`. Installed in the fresh-SDO test (Nov 2026) |
 | Anchor | Captured Nov 19 with ExServ (same org) | Yes: `bash scripts/install.sh archive/anchor/restorable <org>`. Installed in the fresh-SDO test (Nov 2026) (dashboard table is a hand add, see its README) |
-| MFG Chemical | Captured as shown from `mfg-sdo` (built from a recipe, so the capture installs as is), plus a Maps kit for `demo-org` | Yes: `bash scripts/install.sh archive/mfg-chemical/restorable <org>`, in an org without the Manufacturing demo type (they can't share one). Maps kit: `archive/mfg-chemical/maps-kit`. Restorable copy not yet tested from scratch (needs an org without Manufacturing) |
-| Heiman Fire | Built from a recipe (Nov 23) for a Salesforce Maps demo: fire departments, Sage order history, station visits and the check-out handoff to sales support | Built, not yet installed: `bash scripts/install.sh archive/heiman-fire/restorable <org>`, then `maps-setup.md` |
+| MFG Chemical | Captured as shown from `mfg-sdo` (built from a recipe, so the capture installs as is), plus a Maps kit for `demo-org` | Yes: `bash scripts/install.sh archive/mfg-chemical/restorable <org>`, in an org without the Manufacturing demo type (they can't share one). Maps kit: `archive/mfg-chemical/maps-kit`. Not part of the fresh-SDO test, since that org holds Manufacturing |
+| Heiman Fire | Built from a recipe (Nov 23) for a Salesforce Maps demo: fire departments, Sage order history, station visits and the check-out handoff to sales support | Yes: `bash scripts/install.sh archive/heiman-fire/restorable <org>`, then `maps-setup.md`. Newest archive (Nov 23); not part of the fresh-SDO test |
 
 ## Install a demo type
 
