@@ -207,7 +207,7 @@ and every record loaded. Three things the first look found, all fixed in the scr
 | A Fuel account opened in the Logistics app showed the Logistics page | The app default applies to every record opened in that app, whatever demo it belongs to | Not changed. Open a demo's records from its own app and its own list views |
 | `git pull` stopped with "MERGING" and the install never ran | Two sessions wrote the same script the same night, one committed only on Marc's PC | Combined into one. Push what is committed on the PC before starting work in another session |
 
-Still to do: the acceptance test in a fresh SDO.
+Acceptance test done: installed in the fresh-SDO test (Nov 2026).
 
 
 ## List views for every object a demo loads (Nov 18)
