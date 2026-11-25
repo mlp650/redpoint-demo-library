@@ -30,3 +30,7 @@ see `demo.json` (postInstall) and `maps-setup.md`.
 Captured from `mfg-sdo` on Nov 16, 2026, as it was shown: record pages, layouts, the app, both dashboards, the price
 list, the visit fields and the Visit Check-Out field set. The data in `data/` is the demo-day set (the presenter's
 tasks and visits follow the Maps route). `archive/mfg-chemical/maps-kit` is the light kit used for mobile Maps in `demo-org`.
+
+## One per org
+
+This demo and the Manufacturing demo type (built from it) use the same objects, fields and record types, and together they pass Salesforce's limit of 25 roll-up fields on Account. Install one or the other in an org, not both; the installer stops if the other is already there.

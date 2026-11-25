@@ -56,6 +56,13 @@ echo "1/5  Checking the connection to $ORG"
 USERNAME="$(sf org display --target-org "$ORG" --json 2>/dev/null | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).result.username||"")}catch(e){}})')"
 [[ -n "$USERNAME" ]] || fail "org '$ORG' is not connected. Run: sf org login web --alias $ORG"
 echo "     installing $NAME as $USERNAME"
+# Some demos are versions of each other (same objects, fields and record types) and can't share an org. demo.json
+# "notWith" lists the other demo's permission set; if the org has it, stop before anything changes.
+while IFS= read -r OTHER; do
+  [[ -z "$OTHER" ]] && continue
+  Q="$(sf data query --target-org "$ORG" --query "SELECT Id FROM PermissionSet WHERE Name = '${OTHER%%|*}'" --json 2>/dev/null)"
+  [[ "$Q" == *'"totalSize": 0'* || "$Q" != *'"totalSize"'* ]] || fail "$ORG already has the ${OTHER#*|}. The two are versions of the same demo (same objects, fields and record types) and can't share an org; Salesforce's limit of 25 roll-up fields per object stops the second one. Install $NAME in a different org."
+done < <(cfg notWith)
 
 echo "2/5  Staging this demo and pointing dashboards at this org's user"
 # Build the staged copy: the foundation plus this demo folder, as its own small project. The repo's files are never changed.

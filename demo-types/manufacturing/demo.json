@@ -1,10 +1,15 @@
 {
   "name": "Manufacturing demo",
   "buildOrg": "manufacturing-sdo",
-  "permissionSets": ["Manufacturing_Access_RPDemo"],
+  "permissionSets": [
+    "Manufacturing_Access_RPDemo"
+  ],
   "postInstall": [
     "Lead field mapping: Setup > Object Manager > Lead > Fields & Relationships > Map Lead Fields: Product Interest -> Requested Product.",
     "Open the App Launcher, search \"Manufacturing\" and open it.",
     "Maps (optional): follow demo-types/manufacturing/maps-setup.md."
+  ],
+  "notWith": [
+    "MFG_Chemical_Access_RPDemo|MFG Chemical demo"
   ]
 }

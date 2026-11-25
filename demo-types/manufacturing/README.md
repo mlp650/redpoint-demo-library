@@ -53,6 +53,7 @@ gone quiet), Greenway Minerals (grade C), and the lead Granite Water Services (f
 - Sold by the pound. About 60 fields are per-lb; a unit-based manufacturer would be a separate demo type.
 - The ERP names are labels and picklist values (the API names are ERP1, ERP2, ERP3), so relabeling for a prospect is
   a find-and-replace on labels, not a rebuild.
+- It can't share an org with the MFG Chemical archive: it is built from that demo, so the two use the same objects, fields and record types, and together they pass Salesforce's limit of 25 roll-up fields on Account. The installer stops if the other is already in the org
 - It can share an SDO with other demo types: the installer adds its stages and lead sources to the org's lists
   instead of replacing them. One thing does change for the whole org: the Manufacturing record types become the
   default for System Administrators.
